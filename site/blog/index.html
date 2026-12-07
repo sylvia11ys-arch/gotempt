@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="language" content="en" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Notes from gotempt on methodology and market themes. Not investment advice." />
+<link rel="canonical" href="https://gotempt.com/blog/" />
+<link rel="alternate" hreflang="x-default" href="https://gotempt.com/blog/" />
+<link rel="alternate" hreflang="en" href="https://gotempt.com/blog/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="gotempt" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:url" content="https://gotempt.com/blog/" />
+<meta property="og:title" content="Notes · gotempt" />
+<meta property="og:description" content="Notes from gotempt on methodology and market themes. Not investment advice." />
+<meta property="og:image" content="https://gotempt.com/assets/illustrations/hero-home.jpg" />
+<meta property="og:image:alt" content="gotempt" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Notes · gotempt" />
+<meta name="twitter:description" content="Notes from gotempt on methodology and market themes. Not investment advice." />
+<meta name="twitter:image" content="https://gotempt.com/assets/illustrations/hero-home.jpg" />
+<meta name="theme-color" content="#0a0c10" />
+<title>Notes · gotempt</title>
+<link rel="icon" href="../assets/logo.png?v=7" />
+<script>(function(){try{var k='gotempt-theme',s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=68" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://gotempt.com/blog/#blog",
+  "url": "https://gotempt.com/blog/",
+  "name": "gotempt 笔记",
+  "description": "方法、来源名单、最近主题",
+  "publisher": {"@id": "https://gotempt.com/#organization"},
+  "inLanguage": "zh-CN",
+  "blogPost": [
+    {"@type": "BlogPosting", "headline": "胜率怎么算", "url": "https://gotempt.com/blog/methodology-winrate", "datePublished": "2026-10-15"},
+    {"@type": "BlogPosting", "headline": "最近：光通信 / CPO 与 AI 替代", "url": "https://gotempt.com/blog/digest-2026-10-cpo-ai", "datePublished": "2026-10-15"},
+    {"@type": "BlogPosting", "headline": "我们在跟谁", "url": "https://gotempt.com/blog/monitored-sources", "datePublished": "2026-10-15"}
+  ]
+}
+</script>
+<script>
+(function(){try{var k='gotempt-lang',s=localStorage.getItem(k);var ok={zh:1,en:1,it:1,de:1,ja:1};var m={zh:'zh-CN',en:'en',it:'it',de:'de',ja:'ja'};document.documentElement.setAttribute('lang',ok[s]?m[s]:'en');}catch(e){document.documentElement.setAttribute('lang','en');}})();
+</script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js?v=68"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://gotempt.com/blog/#page","url":"https://gotempt.com/blog/","name":"Notes · gotempt","description":"Notes from gotempt on methodology and market themes. Not investment advice.","isPartOf":{"@id":"https://gotempt.com/#website"},"inLanguage":"en"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="site-logo" src="../assets/logo.png?v=7" alt="tempt">
+      <div class="titles">
+        <div class="brand-title">gotempt <span class="badge" data-i18n="badge.notes">笔记</span></div>
+        <div class="sub">方法 · 近况 · 名单</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Site navigation" data-i18n-aria="nav.aria">
+        <div class="nav-dropdown">
+          <button type="button"><span data-i18n="nav.cat">Categories</span> <span class="caret">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <div class="nav-flyout" role="none">
+              <a href="/categories/stocks" class="nav-flyout-parent" role="menuitem"><span data-i18n="nav.stocks">Stocks</span> <span class="caret">▸</span></a>
+              <div class="nav-flyout-menu" role="menu">
+                <a href="/categories/stocks?mkt=us" role="menuitem"><span data-i18n="nav.us">US</span></a>
+                <a href="/categories/stocks?mkt=ashare" role="menuitem"><span data-i18n="nav.ashare">A-shares</span></a>
+              </div>
+            </div>
+            <a href="/categories/futures" role="menuitem"><span data-i18n="nav.futures">Futures</span></a>
+            <a href="/categories/crypto" role="menuitem"><span data-i18n="nav.crypto">Bitcoin</span></a>
+          </div>
+        </div>
+        <a href="/influencers/"><span data-i18n="nav.influencers">Influencers</span></a>
+        <a href="/news/" class="active"><span data-i18n="nav.news">News</span></a>
+        <a href="/about"><span data-i18n="nav.about">About</span></a>
+      </nav>
+      <form class="header-search" action="/search" method="get" data-site-search>
+        <input type="search" name="q" placeholder="搜索" aria-label="Search" data-i18n-aria="search.aria" />
+        <button type="submit">⌕</button>
+      </form>
+      <div class="lang-switch" data-lang-switch role="group" aria-label="Language"></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="icon">🌙</span> 深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="page-intro">
+    <h1>笔记</h1>
+    <p class="lede">胜率怎么算、在跟谁、账本里最近在聊什么。数字以 <a href="/influencers/">名人观察</a> 和 ledger 为准。</p>
+  </header>
+
+  <section class="hub-list" aria-label="文章列表">
+    <article class="hub-card">
+      <a class="stretched" href="/methodology-winrate">
+        <div class="hub-meta"><span class="hub-tag">方法</span><time datetime="2026-10-15">2026-10-15</time></div>
+        <h2 class="hub-title">胜率怎么算</h2>
+        <p class="hub-excerpt">看多且涨 / 看空且跌才算对；中性和没价格的不算。时间短、来源条数不均，数字容易偏。</p>
+        <span class="hub-cta">阅读 →</span>
+      </a>
+    </article>
+    <article class="hub-card">
+      <a class="stretched" href="/digest-2026-10-cpo-ai">
+        <div class="hub-meta"><span class="hub-tag">近况</span><time datetime="2026-10-15">2026-10-15</time></div>
+        <h2 class="hub-title">最近：光通信 / CPO 与 AI 替代</h2>
+        <p class="hub-excerpt">2026-10-01～10-15：Serenity 多在谈激光与光器件，Leto Bao 多在列 AI 替代 Put 名单。只归纳主题，不编涨跌故事。</p>
+        <span class="hub-cta">阅读 →</span>
+      </a>
+    </article>
+    <article class="hub-card">
+      <a class="stretched" href="/monitored-sources">
+        <div class="hub-meta"><span class="hub-tag">名单</span><time datetime="2026-10-15">2026-10-15</time></div>
+        <h2 class="hub-title">我们在跟谁</h2>
+        <p class="hub-excerpt">Serenity、Leto Bao、Leopold、Trump、Warren Buffett、Ross Cameron——主要在哪发、记什么、常见缺口。</p>
+        <span class="hub-cta">阅读 →</span>
+      </a>
+    </article>
+  </section>
+
+  <section class="section" style="margin-top:var(--section-gap)">
+    <div class="disclaimer"><span class="ico">⚠️</span><span>这里只写方法和观察，不是投资建议。</span></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div><div class="foot-brand"><strong>gotempt</strong> 笔记</div><div><a href="/">首页</a> · <a href="/influencers/">名人观察</a> · <a href="/sources">来源</a></div></div>
+    <div><h4>文章</h4><ul>
+      <li><a href="/methodology-winrate">胜率怎么算</a></li>
+      <li><a href="/monitored-sources">我们在跟谁</a></li>
+      <li><a href="/digest-2026-10-cpo-ai">最近主题</a></li>
+    </ul></div>
+    <div><h4>来源</h4><ul>
+      <li><a href="/sources#serenity">Serenity</a></li>
+      <li><a href="/sources#leto-bao">Leto Bao</a></li>
+      <li><a href="/sources#ross-cameron">Ross Cameron</a></li>
+    </ul></div>
+    <div><h4 data-i18n="foot.contact">Contact</h4><ul>
+      <li><a href="mailto:sylvia11ys@gmail.com">sylvia11ys@gmail.com</a></li>
+    </ul></div>
+  </div>
+</footer>
+</body>
+</html>

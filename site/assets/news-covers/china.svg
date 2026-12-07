@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="CHINA / A-SHARE">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#shine)"/>
+  <!-- soft grid -->
+  <g stroke="#fff" stroke-opacity=".08" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="450"/><line x1="160" y1="0" x2="160" y2="450"/><line x1="240" y1="0" x2="240" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/><line x1="400" y1="0" x2="400" y2="450"/><line x1="480" y1="0" x2="480" y2="450"/><line x1="560" y1="0" x2="560" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/><line x1="720" y1="0" x2="720" y2="450"/>
+    <line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="120" x2="800" y2="120"/><line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="240" x2="800" y2="240"/><line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="360" x2="800" y2="360"/><line x1="0" y1="420" x2="800" y2="420"/>
+  </g>
+  <!-- chart ribbon -->
+  <path d="M0 320 C120 280, 180 340, 280 300 S420 240, 520 270 S680 330, 800 250 L800 450 L0 450 Z" fill="#000" fill-opacity=".18"/>
+  <path d="M40 300 L140 260 L220 290 L320 210 L420 240 L520 180 L620 220 L760 140" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- icon -->
+  <g transform="translate(560,70)" fill="#fff" fill-opacity=".92">
+    <rect x="30" y="40" width="100" height="80" rx="10" fill="#fecaca" fill-opacity=".2" stroke="#fff" stroke-width="3"/><path d="M50 100 L70 55 L90 90 L110 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="40" y="64" fill="#fff" fill-opacity=".9" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="1">CHINA / A-SHARE</text>
+</svg>

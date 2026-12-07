@@ -1,0 +1,20 @@
+# Secrets and local credentials
+CF_WEB_ANALYTICS_TOKEN.txt
+.env
+.env.*
+.dev.vars
+.wrangler/
+.netlify/state.json
+
+# Local scrape / build caches (not needed to run or deploy)
+.firecrawl/
+_build/
+_cf_upload_prev_v22/
+gotempt-site-upload/
+_cf_upload/
+*.zip
+
+# Working screenshots from design passes
+ui-*.png
+preview-*.png
+screenshots/

@@ -1,0 +1,908 @@
+{
+  "updated": "2026-12-07",
+  "note": "Home hero carousel uses carousel[0..2]. When publishing daily news, prepend new articles here and keep carousel as the newest 3; also update NEWS_CATALOG / home featured list / news/index.html. See docs/NEWS_PUBLISH.md.",
+  "carousel": [
+    {
+      "slug": "nasdaq-futures-nvidia-doj-dec7",
+      "href": "/news/nasdaq-futures-nvidia-doj-dec7",
+      "cover": "/assets/news-covers/nasdaq-futures-nvidia-doj-dec7.jpg",
+      "date": "2026-12-07",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指100期货一度涨约0.7%，亚洲股市回升；司法部长布兰奇称目前没有英伟达或黄仁勋犯罪证据；本周加息25基点仍被充分定价",
+        "en": "Nasdaq 100 futures rose as much as 0.7% after Friday’s AI selloff; AG Blanche says DOJ has no evidence Nvidia or Jensen Huang committed a crime; a 25 bp hike remains fully priced",
+        "it": "I future sul Nasdaq 100 salgono fino allo 0,7% dopo il selloff AI di venerdì; il procuratore Blanche: il DOJ non ha prove di reati di Nvidia o Jensen Huang; un rialzo di 25 pb resta pienamente prezzato",
+        "de": "Nasdaq-100-Futures steigen nach dem Freitags-KI-Ausverkauf um bis zu 0,7%; Generalstaatsanwalt Blanche: DOJ hat keine Belege für Straftaten von Nvidia oder Jensen Huang; 25-Bp.-Erhöhung weiter voll eingepreist",
+        "ja": "金曜のAI売りを受けナスダック100先物は最大約0.7%高；ブランシュ司法長官はエヌビディアやジェンセン・フアンの犯罪証拠はないと表明；今週の0.25%利上げはなお完全に織り込み"
+      },
+      "titleKey": "news.nasdaqFuturesNvidiaDojDec7"
+    },
+    {
+      "slug": "btc-steadies-gold-pqc-dec7",
+      "href": "/news/btc-steadies-gold-pqc-dec7",
+      "cover": "/assets/news-covers/btc-steadies-gold-pqc-dec7.jpg",
+      "date": "2026-12-07",
+      "cat": "market",
+      "titles": {
+        "zh": "比特币周一早盘站稳约46403美元，自周日早间约43425美元回升；黄金现货3815.79美元，涨约0.6%；WTI大致持平；OpenAI与Anthropic将后量子加密迁移提前至2027上半年",
+        "en": "Bitcoin steadies around $46,403 after the weekend slide; spot gold $3,815.79, up 0.6%; WTI little changed; OpenAI and Anthropic bring post-quantum migration forward to the first half of 2027",
+        "it": "Bitcoin si stabilizza intorno ai 46.403 $ dopo il calo del weekend; oro spot a 3.815,79 $, +0,6%; WTI poco variato; OpenAI e Anthropic anticipano la migrazione post-quantistica alla prima metà del 2027",
+        "de": "Bitcoin stabilisiert sich nach dem Wochenendrückgang bei etwa 46.403 $; Spotgold 3.815,79 $, +0,6 %; WTI kaum verändert; OpenAI und Anthropic ziehen die Post-Quantum-Migration auf das erste Halbjahr 2027 vor",
+        "ja": "ビットコインは週末安の後、月曜朝方約46,403ドル付近で安定；金スポットは3,815.79ドル、約0.6%高；WTIはほぼ変わらず；OpenAIとAnthropicは耐量子暗号への移行を2027年上半期へ前倒し"
+      },
+      "titleKey": "news.btcSteadiesGoldPqcDec7"
+    },
+    {
+      "slug": "week-ahead-fed-cpi-dec6",
+      "href": "/news/week-ahead-fed-cpi-dec6",
+      "cover": "/assets/news-covers/week-ahead-fed-cpi-dec6.jpg",
+      "date": "2026-12-06",
+      "cat": "market",
+      "titles": {
+        "zh": "下周展望：12月9日美联储议息（加息25基点仍被广泛定价）与沃什主席记者会，10日公布11月CPI；盘后有博通与Adobe财报；11日政府拨款到期",
+        "en": "Week ahead: Dec 9 FOMC (25 bp hike still widely priced) and Chair Warsh’s press conference; Nov CPI Dec 10; Broadcom and Adobe after the close; funding lapses Dec 11",
+        "it": "Settimana: FOMC il 9 dic. (rialzo di 25 pb ancora ampiamente prezzato) e conferenza del presidente Warsh; CPI di novembre il 10; Broadcom e Adobe dopo la chiusura; scadenza del finanziamento l’11",
+        "de": "Woche voraus: FOMC am 9. Dez. (25-Bp.-Erhöhung weiter weitgehend eingepreist) und Pressekonferenz von Chair Warsh; November-VPI am 10.; Broadcom und Adobe nach Börsenschluss; Finanzierung endet am 11.",
+        "ja": "来週展望：12月9日FOMC（0.25%利上げはなお広く織り込み）とウォーシュ議長会見、10日に11月CPI；引け後にブロードコムとアドビ決算；11日に政府資金期限"
+      },
+      "titleKey": "news.weekAheadFedCpiDec6"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "nasdaq-futures-nvidia-doj-dec7",
+      "href": "/news/nasdaq-futures-nvidia-doj-dec7",
+      "cover": "/assets/news-covers/nasdaq-futures-nvidia-doj-dec7.jpg",
+      "date": "2026-12-07",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指100期货一度涨约0.7%，亚洲股市回升；司法部长布兰奇称目前没有英伟达或黄仁勋犯罪证据；本周加息25基点仍被充分定价",
+        "en": "Nasdaq 100 futures rose as much as 0.7% after Friday’s AI selloff; AG Blanche says DOJ has no evidence Nvidia or Jensen Huang committed a crime; a 25 bp hike remains fully priced",
+        "it": "I future sul Nasdaq 100 salgono fino allo 0,7% dopo il selloff AI di venerdì; il procuratore Blanche: il DOJ non ha prove di reati di Nvidia o Jensen Huang; un rialzo di 25 pb resta pienamente prezzato",
+        "de": "Nasdaq-100-Futures steigen nach dem Freitags-KI-Ausverkauf um bis zu 0,7%; Generalstaatsanwalt Blanche: DOJ hat keine Belege für Straftaten von Nvidia oder Jensen Huang; 25-Bp.-Erhöhung weiter voll eingepreist",
+        "ja": "金曜のAI売りを受けナスダック100先物は最大約0.7%高；ブランシュ司法長官はエヌビディアやジェンセン・フアンの犯罪証拠はないと表明；今週の0.25%利上げはなお完全に織り込み"
+      },
+      "titleKey": "news.nasdaqFuturesNvidiaDojDec7"
+    },
+    {
+      "slug": "btc-steadies-gold-pqc-dec7",
+      "href": "/news/btc-steadies-gold-pqc-dec7",
+      "cover": "/assets/news-covers/btc-steadies-gold-pqc-dec7.jpg",
+      "date": "2026-12-07",
+      "cat": "market",
+      "titles": {
+        "zh": "比特币周一早盘站稳约46403美元，自周日早间约43425美元回升；黄金现货3815.79美元，涨约0.6%；WTI大致持平；OpenAI与Anthropic将后量子加密迁移提前至2027上半年",
+        "en": "Bitcoin steadies around $46,403 after the weekend slide; spot gold $3,815.79, up 0.6%; WTI little changed; OpenAI and Anthropic bring post-quantum migration forward to the first half of 2027",
+        "it": "Bitcoin si stabilizza intorno ai 46.403 $ dopo il calo del weekend; oro spot a 3.815,79 $, +0,6%; WTI poco variato; OpenAI e Anthropic anticipano la migrazione post-quantistica alla prima metà del 2027",
+        "de": "Bitcoin stabilisiert sich nach dem Wochenendrückgang bei etwa 46.403 $; Spotgold 3.815,79 $, +0,6 %; WTI kaum verändert; OpenAI und Anthropic ziehen die Post-Quantum-Migration auf das erste Halbjahr 2027 vor",
+        "ja": "ビットコインは週末安の後、月曜朝方約46,403ドル付近で安定；金スポットは3,815.79ドル、約0.6%高；WTIはほぼ変わらず；OpenAIとAnthropicは耐量子暗号への移行を2027年上半期へ前倒し"
+      },
+      "titleKey": "news.btcSteadiesGoldPqcDec7"
+    },
+    {
+      "slug": "week-ahead-fed-cpi-dec6",
+      "href": "/news/week-ahead-fed-cpi-dec6",
+      "cover": "/assets/news-covers/week-ahead-fed-cpi-dec6.jpg",
+      "date": "2026-12-06",
+      "cat": "market",
+      "titles": {
+        "zh": "下周展望：12月9日美联储议息（加息25基点仍被广泛定价）与沃什主席记者会，10日公布11月CPI；盘后有博通与Adobe财报；11日政府拨款到期",
+        "en": "Week ahead: Dec 9 FOMC (25 bp hike still widely priced) and Chair Warsh’s press conference; Nov CPI Dec 10; Broadcom and Adobe after the close; funding lapses Dec 11",
+        "it": "Settimana: FOMC il 9 dic. (rialzo di 25 pb ancora ampiamente prezzato) e conferenza del presidente Warsh; CPI di novembre il 10; Broadcom e Adobe dopo la chiusura; scadenza del finanziamento l’11",
+        "de": "Woche voraus: FOMC am 9. Dez. (25-Bp.-Erhöhung weiter weitgehend eingepreist) und Pressekonferenz von Chair Warsh; November-VPI am 10.; Broadcom und Adobe nach Börsenschluss; Finanzierung endet am 11.",
+        "ja": "来週展望：12月9日FOMC（0.25%利上げはなお広く織り込み）とウォーシュ議長会見、10日に11月CPI；引け後にブロードコムとアドビ決算；11日に政府資金期限"
+      },
+      "titleKey": "news.weekAheadFedCpiDec6"
+    },
+    {
+      "slug": "btc-gold-oil-weekend-dec6",
+      "href": "/news/btc-gold-oil-weekend-dec6",
+      "cover": "/assets/news-covers/btc-gold-oil-weekend-dec6.jpg",
+      "date": "2026-12-06",
+      "cat": "market",
+      "titles": {
+        "zh": "比特币周末一度低见约40811美元（Coinbase），周日早间回升至约43425美元附近；黄金现货约3795美元，周五COMEX结算3783.30美元；WTI 83.15、布油91.63；霍尔木兹F-16事件待周一计价",
+        "en": "Bitcoin near $43,425 after a Coinbase weekend low of $40,810.66; spot gold about $3,795 after Friday’s COMEX settle of $3,783.30; WTI $83.15, Brent $91.63; Hormuz F-16 in focus into Monday",
+        "it": "Bitcoin vicino a 43.425 dollari dopo un minimo weekend di 40.810,66 su Coinbase; oro spot circa 3.795 dollari dopo il regolamento COMEX di venerdì a 3.783,30; WTI 83,15, Brent 91,63; F-16 a Hormuz in vista di lunedì",
+        "de": "Bitcoin nahe 43.425 Dollar nach einem Coinbase-Wochenendtief von 40.810,66; Spotgold etwa 3.795 Dollar nach Freitags-COMEX-Settlement von 3.783,30; WTI 83,15, Brent 91,63; Hormuz-F-16 im Blick auf Montag",
+        "ja": "ビットコインはCoinbaseで週末安値40,810.66ドルの後、約43,425ドル付近；金スポット約3,795ドル、金曜COMEX決済は3,783.30ドル；WTI 83.15、ブレント91.63；ホルムズのF-16は月曜の材料"
+      },
+      "titleKey": "news.btcGoldOilWeekendDec6"
+    },
+    {
+      "slug": "nasdaq-ai-selloff-dec5",
+      "href": "/news/nasdaq-ai-selloff-dec5",
+      "cover": "/assets/news-covers/nasdaq-ai-selloff-dec5.jpg",
+      "date": "2026-12-05",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指跌约2.37%至约24187、标普约跌1.47%：英伟达约跌7.8%并推迟10-Q，芯片与AI股重挫；道指约跌0.77%至约50761",
+        "en": "Nasdaq −2.37% to 24,186.78, S&P −1.47% as Nvidia drops 7.8% on a delayed 10-Q; chips and AI sell off; Dow −0.77% to 50,760.79",
+        "it": "Nasdaq −2,37% a 24.186,78, S&P −1,47%: Nvidia −7,8% e 10-Q rinviato; chip e AI in calo; Dow −0,77% a 50.760,79",
+        "de": "Nasdaq −2,37% auf 24.186,78, S&P −1,47%: Nvidia −7,8% wegen verzögertem 10-Q; Chip- und KI-Aktien schwach; Dow −0,77% auf 50.760,79",
+        "ja": "ナスダックは約2.37%安の24,186.78、S&P約1.47%安：エヌビディアは10-Q提出延期で約7.8%安、半導体・AI株安；ダウは約0.77%安の50,760.79"
+      },
+      "titleKey": "news.nasdaqAiSelloffDec5"
+    },
+    {
+      "slug": "nfp-fed-hike-dec5",
+      "href": "/news/nfp-fed-hike-dec5",
+      "cover": "/assets/news-covers/nfp-fed-hike-dec5.jpg",
+      "date": "2026-12-05",
+      "cat": "market",
+      "titles": {
+        "zh": "11月非农意外减少6000人（预期约增8.6万），失业率降至4.0%；10年期美债收益率约跌6个基点至5.016%；12月9日加息25基点押注仍约94%",
+        "en": "November payrolls unexpectedly −6,000 (vs ~+86,000 expected), unemployment 4.0%; 10-year yield −6 bp to 5.016%; Dec 9 25 bp hike still ~94%",
+        "it": "Payrolls di novembre −6.000 (attesi ~+86.000), disoccupazione al 4,0%; rendimento 10 anni −6 pb a 5,016%; rialzo di 25 pb il 9 dic. ancora ~94%",
+        "de": "November-Stellen unerwartet −6.000 (erwartet ~+86.000), Arbeitslosigkeit 4,0%; 10-Jahres-Rendite −6 Bp. auf 5,016%; 25-Bp.-Erhöhung am 9. Dez. weiter ~94%",
+        "ja": "11月非農業部門雇用者数は予想外の6000人減（市場予想は約8.6万人増）、失業率は4.0%；米10年債利回りは約6bp低下の5.016%；12月9日0.25%利上げ確率はなお約94%"
+      },
+      "titleKey": "news.nfpFedHikeDec5"
+    },
+    {
+      "slug": "nasdaq-cyber-nvidia-dec4",
+      "href": "/news/nasdaq-cyber-nvidia-dec4",
+      "cover": "/assets/news-covers/nasdaq-cyber-nvidia-dec4.jpg",
+      "date": "2026-12-04",
+      "cat": "market",
+      "titles": {
+        "zh": "道指结束七连涨约跌0.2%至约51157；纳指约+0.3%：网络安全股大涨、英伟达国会听证偏弱；12月9日加息押注约91%",
+        "en": "Dow snaps 7-day rally (~−0.2% to 51,157); Nasdaq ~+0.3% as cyber stocks surge, Nvidia slips on Senate testimony; Dec 9 hike odds ~91%",
+        "it": "Dow interrompe 7 rialzi (~−0,2% a 51.157); Nasdaq ~+0,3% con boom della cyber, Nvidia in calo all’audizione al Senato; probabilità rialzo 9 dic. ~91%",
+        "de": "Dow beendet 7-Tage-Rally (~−0,2% auf 51.157); Nasdaq ~+0,3% mit Cyber-Rally, Nvidia weich nach Senatsanhörung; Zinserhöhungs-Wahrscheinlichkeit 9. Dez. ~91%",
+        "ja": "ダウは7日続伸を止め約0.2%安の約51157；ナスダック約+0.3%でサイバー株急騰、エヌビディアは議会証言で軟調；12月9日利上げ確率約91%"
+      },
+      "titleKey": "news.nasdaqCyberNvidiaDec4"
+    },
+    {
+      "slug": "gold-btc-oil-encryption-dec4",
+      "href": "/news/gold-btc-oil-encryption-dec4",
+      "cover": "/assets/news-covers/gold-btc-oil-encryption-dec4.jpg",
+      "date": "2026-12-04",
+      "cat": "market",
+      "titles": {
+        "zh": "金价约涨2.6%至约3756美元创两周高位：比特币约跌13%逼近5.1万美元；原油走弱（WTI约84.36、布油约92.94）",
+        "en": "Gold jumps ~2.6% to ~$3,756 (2-week high) as Bitcoin plunges ~13% toward ~$51k; oil slips (WTI ~$84.36, Brent ~$92.94) on supply glut",
+        "it": "Oro +~2,6% a ~$3.756 (massimo di 2 settimane); Bitcoin −~13% verso ~$51k; petrolio in calo (WTI ~$84,36, Brent ~$92,94)",
+        "de": "Gold ~+2,6% auf ~$3.756 (2-Wochen-Hoch); Bitcoin ~−13% Richtung ~$51k; Öl schwächer (WTI ~$84,36, Brent ~$92,94)",
+        "ja": "金は約2.6%高の約3756ドルで2週間ぶり高値：ビットコイン約13%安で約5.1万ドル付近；原油はWTI約84.36、ブレント約92.94ドル"
+      },
+      "titleKey": "news.goldBtcOilEncryptionDec4"
+    },
+    {
+      "slug": "week-ahead-cpi-tech-nov8",
+      "href": "/news/week-ahead-cpi-tech-nov8",
+      "cover": "/assets/news-covers/week-ahead-cpi-tech-nov8.jpg",
+      "date": "2026-11-08",
+      "cat": "market",
+      "titles": {
+        "zh": "下周展望：周二公布10月CPI、周五PPI；非农偏强后静待通胀，纳指仍处回调；周四七姐妹市值约蒸发1万亿美元",
+        "en": "Week ahead: Oct CPI Tuesday, PPI Friday after strong NFP; Nasdaq still in correction; Mag7 lost ~$1T Thursday",
+        "it": "Prossima settimana: CPI di ottobre martedì, PPI venerdì dopo NFP forte; Nasdaq ancora in correzione; Mag7 −~$1T giovedì",
+        "de": "Woche voraus: Oktober-CPI Dienstag, PPI Freitag nach starkem NFP; Nasdaq weiter in Korrektur; Mag7 −~$1T am Donnerstag",
+        "ja": "来週展望：火曜に10月CPI、金曜にPPI；強い雇用統計の後はインフレ待ち、ナスダックは調整継続；木曜にマグ7時価総額約1兆ドル減"
+      },
+      "titleKey": "news.weekAheadCpiTechNov8"
+    },
+    {
+      "slug": "gold-pboc-oil-btc-nov8",
+      "href": "/news/gold-pboc-oil-btc-nov8",
+      "cover": "/assets/news-covers/gold-pboc-oil-btc-nov8.jpg",
+      "date": "2026-11-08",
+      "cat": "market",
+      "titles": {
+        "zh": "周末：金价约4069美元企稳（全周约+5%），中国央行连续第24个月增持约26吨；油价上周五约91/98；比特币约7.57万美元",
+        "en": "Weekend: gold steadies ~$4,069 after NFP fade (~+5% on week); PBOC buys for 24th month (~26t); oil last ~$91/$98; Bitcoin ~$75.7k",
+        "it": "Weekend: oro stabile ~$4.069 dopo NFP (~+5% nella settimana); PBOC acquista per il 24° mese (~26 t); petrolio ~$91/$98; Bitcoin ~$75,7k",
+        "de": "Wochenende: Gold stabil ~$4.069 nach NFP (~+5% in der Woche); PBOC kauft im 24. Monat (~26 t); Öl zuletzt ~$91/$98; Bitcoin ~$75,7k",
+        "ja": "週末：金は約4069ドルで安定（週間約+5%）、中国人民銀行が24カ月連続で約26トン追加；原油は先金曜約91/98ドル；BTC約7.57万ドル"
+      },
+      "titleKey": "news.goldPbocOilBtcNov8"
+    },
+    {
+      "slug": "nasdaq-ai-rebound-nov7",
+      "href": "/news/nasdaq-ai-rebound-nov7",
+      "cover": "/assets/news-covers/nasdaq-ai-rebound-nov7.jpg",
+      "date": "2026-11-07",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指约涨1.1%收复AI抛售部分失地：标普约+0.3%、道指约−0.5%；AMD约+11%、SOXX约+4.2%，全周仍录四连跌",
+        "en": "Nasdaq ~+1.1% as AI/chips rebound; S&P ~+0.3%, Dow ~−0.5%; AMD ~+11%, SOXX ~+4.2%—but 4th weekly loss",
+        "it": "Nasdaq ~+1,1% con rimbalzo AI/chip; S&P ~+0,3%, Dow ~−0,5%; AMD ~+11%, SOXX ~+4,2%—ma 4ª settimana in calo",
+        "de": "Nasdaq ~+1,1% mit AI/Chip-Rebound; S&P ~+0,3%, Dow ~−0,5%; AMD ~+11%, SOXX ~+4,2%—aber 4. Wochenverlust",
+        "ja": "ナスダック約+1.1%でAI／半導体反発：S&P約+0.3%、ダウ約−0.5%；AMD約+11%、SOXX約+4.2%、週次は4週連続下落"
+      },
+      "titleKey": "news.nasdaqAiReboundNov7"
+    },
+    {
+      "slug": "nfp-gold-btc-nov7",
+      "href": "/news/nfp-gold-btc-nov7",
+      "cover": "/assets/news-covers/nfp-gold-btc-nov7.jpg",
+      "date": "2026-11-07",
+      "cat": "market",
+      "titles": {
+        "zh": "非农约增16.5万超预期推高加息押注：金价约跌1%至约4075；比特币守约7.5–7.6万美元；WTI约91、布油约98",
+        "en": "Strong NFP (~165k) lifts Fed hike odds; gold ~−1% near ~$4,075; Bitcoin steadies ~$75–76k; oil ~flat (WTI ~$91, Brent ~$98)",
+        "it": "NFP forte (~165k) alza scommesse di rialzo Fed; oro ~−1% ~$4.075; Bitcoin stabile ~$75–76k; petrolio piatto (WTI ~$91, Brent ~$98)",
+        "de": "Starkes NFP (~165k) hebt Fed-Hike-Wetten; Gold ~−1% bei ~$4.075; Bitcoin stabil ~$75–76k; Öl flach (WTI ~$91, Brent ~$98)",
+        "ja": "非農業部門雇用約16.5万人増で利上げ観測強まる：金は約−1%で約4075ドル；BTCは約7.5–7.6万ドル；WTI約91・ブレント約98"
+      },
+      "titleKey": "news.nfpGoldBtcNov7"
+    },
+    {
+      "slug": "nasdaq-ai-selloff-nov6",
+      "href": "/news/nasdaq-ai-selloff-nov6",
+      "cover": "/assets/news-covers/nasdaq-ai-selloff-nov6.jpg",
+      "date": "2026-11-06",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指约跌5.5%、标普约跌4.4%：AI抛售重挫华尔街，道指约−3.4%；英伟达约−8%、AMD约−14%，纳指进入技术性回调",
+        "en": "Nasdaq ~−5.5% / S&P ~−4.4% in AI wipeout; Dow ~−3.4%; NVDA ~−8%, AMD ~−14%; Nasdaq enters correction",
+        "it": "Nasdaq ~−5,5% / S&P ~−4,4% nel sell-off AI; Dow ~−3,4%; NVDA ~−8%, AMD ~−14%; Nasdaq in correzione",
+        "de": "Nasdaq ~−5,5% / S&P ~−4,4% im AI-Ausverkauf; Dow ~−3,4%; NVDA ~−8%, AMD ~−14%; Nasdaq in Korrektur",
+        "ja": "ナスダック約−5.5%／S&P約−4.4%：AI売りで急落、ダウ約−3.4%；NVDA約−8%、AMD約−14%、ナスダックは調整入り"
+      },
+      "titleKey": "news.nasdaqAiSelloffNov6"
+    },
+    {
+      "slug": "oil-btc-gold-riskoff-nov6",
+      "href": "/news/oil-btc-gold-riskoff-nov6",
+      "cover": "/assets/news-covers/oil-btc-gold-riskoff-nov6.jpg",
+      "date": "2026-11-06",
+      "cat": "market",
+      "titles": {
+        "zh": "原油反弹（布油约+3.9%至约98美元）；比特币约跌5.5%至约7.6万美元；金价守住约4080美元一带",
+        "en": "Oil rebounds (Brent ~+3.9% ~$98); Bitcoin ~−5.5% to ~$76k; gold holds near ~$4,080 after AI risk-off",
+        "it": "Petrolio rimbalza (Brent ~+3,9% ~$98); Bitcoin ~−5,5% a ~$76k; oro tiene ~$4.080 dopo risk-off AI",
+        "de": "Öl rebound (Brent ~+3,9% ~$98); Bitcoin ~−5,5% auf ~$76k; Gold hält ~$4.080 nach AI-Risk-off",
+        "ja": "原油反発（ブレント約+3.9%で約98ドル）；ビットコイン約−5.5%で約7.6万ドル；金は約4080ドル付近を維持"
+      },
+      "titleKey": "news.oilBtcGoldRiskoffNov6"
+    },
+    {
+      "slug": "dow-midterm-blue-wave-nov5",
+      "href": "/news/dow-midterm-blue-wave-nov5",
+      "cover": "/assets/news-covers/dow-midterm-blue-wave-nov5.jpg",
+      "date": "2026-11-05",
+      "cat": "market",
+      "titles": {
+        "zh": "道指约涨3%大涨1569点至约53356：民主党中期选举横扫国会，标普约+1.6%、纳指约+1.4%；苹果创新高、英伟达偏弱",
+        "en": "Dow ~+3% / +1,569 pts to ~53,356 after Democratic midterm sweep; S&P ~+1.6%, Nasdaq ~+1.4%; Apple ATH, NVDA soft",
+        "it": "Dow ~+3% / +1.569 pt a ~53.356 dopo lo sweep democratico alle midterm; S&P ~+1,6%, Nasdaq ~+1,4%; Apple ATH, NVDA debole",
+        "de": "Dow ~+3% / +1.569 Pkt. auf ~53.356 nach demokratischem Midterm-Sweep; S&P ~+1,6%, Nasdaq ~+1,4%; Apple ATH, NVDA weich",
+        "ja": "ダウ約+3%／+1569ポイントで約53356：民主党が中間選挙で上下院を制し、S&P約+1.6%、ナスダック約+1.4%；アップル最高値・NVDA軟調"
+      },
+      "titleKey": "news.dowMidtermBlueWaveNov5"
+    },
+    {
+      "slug": "gold-oil-btc-post-midterms-nov5",
+      "href": "/news/gold-oil-btc-post-midterms-nov5",
+      "cover": "/assets/news-covers/gold-oil-btc-post-midterms-nov5.jpg",
+      "date": "2026-11-05",
+      "cat": "market",
+      "titles": {
+        "zh": "金价约涨3.3%重返约4060美元：原油约跌9%（WTI约88），比特币中期选举后回升站上约8万美元",
+        "en": "Gold ~+3.3% back above ~$4,060; oil ~−9% (WTI ~$88); Bitcoin reclaims ~$80k after midterm dump",
+        "it": "Oro ~+3,3% di nuovo sopra ~$4.060; petrolio ~−9% (WTI ~$88); Bitcoin riconquista ~$80k dopo il dump midterm",
+        "de": "Gold ~+3,3% zurück über ~$4.060; Öl ~−9% (WTI ~$88); Bitcoin zurück über ~$80k nach Midterm-Dump",
+        "ja": "金は約+3.3%で約4060ドル超え：原油約−9%（WTI約88ドル）、ビットコインは中間選挙後に約8万ドルを回復"
+      },
+      "titleKey": "news.goldOilBtcPostMidtermsNov5"
+    },
+    {
+      "slug": "nasdaq-semis-rebound-nov4",
+      "href": "/news/nasdaq-semis-rebound-nov4",
+      "cover": "/assets/news-covers/nasdaq-semis-rebound-nov4.jpg",
+      "date": "2026-11-04",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指约涨0.8%芯片反弹：标普结束三日连跌，苹果约跌1.9%，SOXX约涨2.6%",
+        "en": "Nasdaq ~+0.8% as chips rebound on Election Day; S&P snaps 3-day skid, Apple ~−1.9%, SOXX ~+2.6%",
+        "it": "Nasdaq ~+0,8% con rimbalzo chip nel giorno delle midterm; S&P interrompe 3 sedute negative, Apple ~−1,9%, SOXX ~+2,6%",
+        "de": "Nasdaq ~+0,8% mit Chip-Rebound am Midterm-Tag; S&P beendet 3-Tage-Verlustserie, Apple ~−1,9%, SOXX ~+2,6%",
+        "ja": "ナスダック約+0.8%で半導体反発：S&Pは3日続落を止め、アップル約−1.9%、SOXX約+2.6%"
+      },
+      "titleKey": "news.nasdaqSemisReboundNov4"
+    },
+    {
+      "slug": "gold-yields-btc-midterms-nov4",
+      "href": "/news/gold-yields-btc-midterms-nov4",
+      "cover": "/assets/news-covers/gold-yields-btc-midterms-nov4.jpg",
+      "date": "2026-11-04",
+      "cat": "market",
+      "titles": {
+        "zh": "金价约跌0.5%至约3925：十年期美债收益率约4.95–4.97%，白银约跌2%，比特币约7.7–7.8万美元静待中期选举",
+        "en": "Gold ~−0.5% near ~$3,925 as 10y yields ~4.95–4.97%; silver ~−2%, Bitcoin steadies ~$77–78k into midterms",
+        "it": "Oro ~−0,5% ~$3.925 con rendimenti 10y ~4,95–4,97%; argento ~−2%, Bitcoin stabile ~$77–78k verso le midterm",
+        "de": "Gold ~−0,5% bei ~$3.925 bei 10J-Renditen ~4,95–4,97%; Silber ~−2%, Bitcoin stabil ~$77–78k vor Midterms",
+        "ja": "金は約−0.5%で約3925ドル：10年債利回り約4.95–4.97%、銀約−2%、BTCは約7.7–7.8万ドルで中間選挙待ち"
+      },
+      "titleKey": "news.goldYieldsBtcMidtermsNov4"
+    },
+    {
+      "slug": "apple-palantir-ah-reaction-nov3",
+      "href": "/news/apple-palantir-ah-reaction-nov3",
+      "cover": "/assets/news-covers/apple-palantir-ah-reaction-nov3.jpg",
+      "date": "2026-11-03",
+      "cat": "market",
+      "titles": {
+        "zh": "苹果与Palantir财报均超预期但盘后约跌2%：道指收涨约0.4%，纳指跌约1.1%，SOXX约−3.4%",
+        "en": "Apple and Palantir beat estimates but slip ~2% after hours; Dow +~0.4%, Nasdaq ~−1.1%, SOXX ~−3.4%",
+        "it": "Apple e Palantir battono le stime ma −~2% after-hours; Dow +~0,4%, Nasdaq ~−1,1%, SOXX ~−3,4%",
+        "de": "Apple und Palantir schlagen Schätzungen, AH ~−2%; Dow +~0,4%, Nasdaq ~−1,1%, SOXX ~−3,4%",
+        "ja": "アップルとPalantirは予想上回るも時間外約−2%：ダウ約+0.4%、ナスダック約−1.1%、SOXX約−3.4%"
+      },
+      "titleKey": "news.applePalantirAhNov3"
+    },
+    {
+      "slug": "oil-plunge-iran-gold-btc-nov3",
+      "href": "/news/oil-plunge-iran-gold-btc-nov3",
+      "cover": "/assets/news-covers/oil-plunge-iran-gold-btc-nov3.jpg",
+      "date": "2026-11-03",
+      "cat": "market",
+      "titles": {
+        "zh": "油价大跌约7–8%：美伊外交缓和预期；金价约涨1.8%至约3945，比特币约7.67万美元",
+        "en": "Oil plunges ~7–8% on US–Iran diplomacy hopes; gold ~+1.8% near ~$3,945, Bitcoin ~$76.7k",
+        "it": "Petrolio −~7–8% su speranze di diplomazia USA–Iran; oro ~+1,8% ~$3.945, Bitcoin ~$76,7k",
+        "de": "Öl −~7–8% auf US–Iran-Diplomatiehoffnung; Gold ~+1,8% bei ~$3.945, Bitcoin ~$76,7k",
+        "ja": "原油約7–8%急落：米イラン外交期待；金は約+1.8%で約3945ドル、BTC約7.67万ドル"
+      },
+      "titleKey": "news.oilPlungeIranNov3"
+    },
+    {
+      "slug": "apple-palantir-week-open-nov1",
+      "href": "/news/apple-palantir-week-open-nov1",
+      "cover": "/assets/news-covers/apple-palantir-week-open-nov1.jpg",
+      "date": "2026-11-01",
+      "cat": "market",
+      "titles": {
+        "zh": "周一开盘前瞻：苹果与Palantir财报将至，Alphabet纪录大跌后AI交易承压；SOXX周五约−9%",
+        "en": "Monday open: Apple and Palantir earnings after Alphabet’s record drop; SOXX Friday ~−9%",
+        "it": "Apertura lunedì: utili Apple e Palantir dopo il crollo record di Alphabet; SOXX ven ~−9%",
+        "de": "Montagsstart: Apple- und Palantir-Zahlen nach Alphabets Rekordabsturz; SOXX Fr ~−9%",
+        "ja": "月曜寄り付き：Alphabet過去最大級下落後にアップル・Palantir決算、SOXX金曜約−9%"
+      },
+      "titleKey": "news.applePalantirNov1"
+    },
+    {
+      "slug": "oil-gold-btc-weekend-nov1",
+      "href": "/news/oil-gold-btc-weekend-nov1",
+      "cover": "/assets/news-covers/oil-gold-btc-weekend-nov1.jpg",
+      "date": "2026-11-01",
+      "cat": "market",
+      "titles": {
+        "zh": "周末商品与加密：油价约104、布油约113；金价约3875企稳，比特币约7.75万美元",
+        "en": "Weekend commodities: oil ~$104 / Brent ~$113; gold steadies near ~$3,875, Bitcoin ~$77.5k",
+        "it": "Weekend materie: petrolio ~$104 / Brent ~$113; oro stabile ~$3.875, Bitcoin ~$77,5k",
+        "de": "Wochenende Rohstoffe: Öl ~$104 / Brent ~$113; Gold stabil ~$3.875, Bitcoin ~$77,5k",
+        "ja": "週末コモディティ：原油約104ドル／ブレント約113ドル、金は約3875ドルで安定、BTC約7.75万ドル"
+      },
+      "titleKey": "news.oilGoldBtcNov1"
+    },
+    {
+      "slug": "china-ashare-hsi-oct31",
+      "href": "/news/china-ashare-hsi-oct31",
+      "cover": "/assets/news-covers/china-ashare-hsi-oct31.jpg",
+      "date": "2026-10-31",
+      "cat": "market",
+      "titles": {
+        "zh": "A股收官走弱：沪指跌约1.4%失守3600，创业板约−4%、科创50约−5%；恒指反弹约1.5%",
+        "en": "China A-shares end October soft: Shanghai ~−1.4% below 3,600, ChiNext ~−4%, STAR50 ~−5%; Hang Seng ~+1.5%",
+        "it": "A-share deboli a fine ottobre: Shanghai ~−1,4% sotto 3.600, ChiNext ~−4%, STAR50 ~−5%; Hang Seng ~+1,5%",
+        "de": "A-Aktien enden Oktober schwach: Shanghai ~−1,4% unter 3.600, ChiNext ~−4%, STAR50 ~−5%; Hang Seng ~+1,5%",
+        "ja": "A株10月終盤軟調：上海総合約−1.4%で3600割れ、創業板約−4%、科創50約−5%；ハンセン約+1.5%"
+      },
+      "titleKey": "news.chinaAshareOct31"
+    },
+    {
+      "slug": "week-ahead-apple-midterms-oct31",
+      "href": "/news/week-ahead-apple-midterms-oct31",
+      "cover": "/assets/news-covers/week-ahead-apple-midterms-oct31.jpg",
+      "date": "2026-10-31",
+      "cat": "market",
+      "titles": {
+        "zh": "周末展望：美联储官员偏鹰、静待苹果财报与中期选举，下周还有非农",
+        "en": "Weekend outlook: hawkish Fed speak, Apple earnings and midterms next—plus NFP",
+        "it": "Weekend: Fed hawkish, utili Apple e midterm in arrivo—poi NFP",
+        "de": "Wochenende: hawkishes Fed-Speak, Apple-Zahlen und Midterms—plus NFP",
+        "ja": "週末展望：FRB高官はタカ派、来週はアップル決算・中間選挙・雇用統計"
+      },
+      "titleKey": "news.weekAheadAppleOct31"
+    },
+    {
+      "slug": "nasdaq-ai-selloff-oct31",
+      "href": "/news/nasdaq-ai-selloff-oct31",
+      "cover": "/assets/news-covers/nasdaq-ai-selloff-oct31.jpg",
+      "date": "2026-10-31",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指跌约2.9%：亚马逊与英特尔财报加深AI开支担忧，十月纳指约跌5%",
+        "en": "Nasdaq ~−2.9% as Amazon and Intel prints deepen AI-spend fears; October ~−5%",
+        "it": "Nasdaq ~−2,9%: Amazon e Intel aggravano i timori sulla spesa AI; ottobre ~−5%",
+        "de": "Nasdaq ~−2,9%: Amazon- und Intel-Zahlen verstärken AI-Ausgaben-Sorgen; Oktober ~−5%",
+        "ja": "ナスダック約−2.9%：アマゾンとインテル決算でAI投資懸念が再燃、10月は約−5%"
+      },
+      "titleKey": "news.nasdaqAiSelloffOct31"
+    },
+    {
+      "slug": "gold-oil-btc-oct31",
+      "href": "/news/gold-oil-btc-oct31",
+      "cover": "/assets/news-covers/gold-oil-btc-oct31.jpg",
+      "date": "2026-10-31",
+      "cat": "market",
+      "titles": {
+        "zh": "金价回落约3875–3890、油价升至约103–104：比特币约7.7万美元，币安遭约63亿美元攻击",
+        "en": "Gold slides toward ~$3,875–$3,890, oil lifts near ~$103–$104; Bitcoin ~$77k after Binance ~$6.3B hack",
+        "it": "Oro verso ~$3.875–$3.890, petrolio vicino ~$103–$104; Bitcoin ~$77k dopo hack Binance ~$6,3 mld",
+        "de": "Gold Richtung ~$3.875–$3.890, Öl nahe ~$103–$104; Bitcoin ~$77k nach Binance-Hack ~$6,3 Mrd.",
+        "ja": "金は約3875–3890ドルへ下落、原油は約103–104ドル：ビットコイン約7.7万ドル、Binanceで約63億ドル規模の攻撃"
+      },
+      "titleKey": "news.oilGoldBtcOct31"
+    },
+    {
+      "slug": "amzn-earnings-market-oct30",
+      "href": "/news/amzn-earnings-market-oct30",
+      "cover": "/assets/news-covers/amzn-earnings-market-oct30.jpg",
+      "date": "2026-10-30",
+      "cat": "market",
+      "titles": {
+        "zh": "亚马逊财报逊预期盘后大跌：Alphabet收跌约13%，纳指跌约1.4%",
+        "en": "Amazon slides after hours on soft Q3 print; Alphabet ~−13%, Nasdaq ~−1.4%",
+        "it": "Amazon in calo AH su utili deboli; Alphabet ~−13%, Nasdaq ~−1,4%",
+        "de": "Amazon AH schwächer nach weichem Q3; Alphabet ~−13%, Nasdaq ~−1,4%",
+        "ja": "アマゾン決算未達で時間外急落：Alphabet約−13%、ナスダック約−1.4%"
+      },
+      "titleKey": "news.amznEarningsOct30"
+    },
+    {
+      "slug": "gold-oil-btc-oct30",
+      "href": "/news/gold-oil-btc-oct30",
+      "cover": "/assets/news-covers/gold-oil-btc-oct30.jpg",
+      "date": "2026-10-30",
+      "cat": "market",
+      "titles": {
+        "zh": "油价约102微跌、金价回落约4020：比特币跌向约7.9万美元",
+        "en": "Oil soft near ~$102, gold slips toward ~$4,020; Bitcoin retreats near ~$79k",
+        "it": "Petrolio molle vicino ~$102, oro verso ~$4.020; Bitcoin indietreggia vicino ~$79k",
+        "de": "Öl weich nahe ~$102, Gold Richtung ~$4.020; Bitcoin zurück nahe ~$79k",
+        "ja": "原油は約102ドルで軟化、金は約4020ドルへ：ビットコインは約7.9万ドル付近へ後退"
+      },
+      "titleKey": "news.oilGoldBtcOct30"
+    },
+    {
+      "slug": "fed-hold-msft-googl-split-oct29",
+      "href": "/news/fed-hold-msft-googl-split-oct29",
+      "cover": "/assets/news-covers/fed-hold-msft-googl-split-oct29.jpg",
+      "date": "2026-10-29",
+      "cat": "market",
+      "titles": {
+        "zh": "联储按兵不动：标普涨约0.3%，微软财报走强、Alphabet盘后大跌，静待亚马逊",
+        "en": "Fed holds: S&P ~+0.3% as Microsoft beats and Alphabet slides after hours; Amazon next",
+        "it": "Fed HOLD: S&P ~+0,3%; Microsoft in rialzo AH, Alphabet in calo; Amazon in arrivo",
+        "de": "Fed hält: S&P ~+0,3%; Microsoft AH fester, Alphabet schwächer; Amazon als Nächstes",
+        "ja": "FRB据え置き：S&amp;P約0.3%高、マイクロソフトが時間外上昇・Alphabet急落、アマゾン待ち"
+      },
+      "titleKey": "news.fedHoldMsftGooglOct29"
+    },
+    {
+      "slug": "oil-rebound-gold-btc-fed-oct29",
+      "href": "/news/oil-rebound-gold-btc-fed-oct29",
+      "cover": "/assets/news-covers/oil-rebound-gold-btc-fed-oct29.jpg",
+      "date": "2026-10-29",
+      "cat": "market",
+      "titles": {
+        "zh": "油价反弹至约102美元一带：金价约4040–4080震荡，比特币站上约8.1万美元",
+        "en": "Oil rebounds toward ~$102 as gold chops near $4,040–$4,080; Bitcoin holds ~$81k after the Fed",
+        "it": "Petrolio rimbalza verso ~$102: oro oscillante ~$4.040–$4.080; Bitcoin tiene ~$81k dopo la Fed",
+        "de": "Öl rebound Richtung ~$102: Gold schwankt nahe $4.040–$4.080; Bitcoin hält ~$81k nach der Fed",
+        "ja": "原油が約102ドル帯へ反発：金は約4040–4080ドルで揉み合い、ビットコインは約8.1万ドルを維持"
+      },
+      "titleKey": "news.oilGoldBtcOct29"
+    },
+    {
+      "slug": "fed-day-chips-earnings-oct28",
+      "href": "/news/fed-day-chips-earnings-oct28",
+      "cover": "/assets/news-covers/fed-day-chips-earnings-oct28.jpg",
+      "date": "2026-10-28",
+      "cat": "market",
+      "titles": {
+        "zh": "联储议息日：标普涨约0.6%、纳指涨约1.2%，芯片领涨静待Alphabet／微软财报",
+        "en": "Fed day: S&P ~+0.6%, Nasdaq ~+1.2% as chips lead into Alphabet/Microsoft earnings",
+        "it": "Giorno Fed: S&P ~+0,6%, Nasdaq ~+1,2%; chip in testa verso utili Alphabet/Microsoft",
+        "de": "Fed-Tag: S&P ~+0,6%, Nasdaq ~+1,2%; Chips führen vor Alphabet/Microsoft-Zahlen",
+        "ja": "FRB決定日：S&P約0.6%高・ナスダック約1.2%高、半導体主導でAlphabet／マイクロソフト決算待ち"
+      },
+      "titleKey": "news.fedDayChipsOct28"
+    },
+    {
+      "slug": "gold-4060-oil-btc-fed-oct28",
+      "href": "/news/gold-4060-oil-btc-fed-oct28",
+      "cover": "/assets/news-covers/gold-4060-oil-btc-fed-oct28.jpg",
+      "date": "2026-10-28",
+      "cat": "market",
+      "titles": {
+        "zh": "金价涨约1.1%至约4060美元：油价再跌、比特币约8万美元一带，联储决议临近",
+        "en": "Gold jumps ~1.1% toward $4,060 as oil slides again; Bitcoin near $80k into the Fed",
+        "it": "Oro ~+1,1% verso $4.060: petrolio ancora in calo; Bitcoin vicino a $80k verso la Fed",
+        "de": "Gold ~+1,1% Richtung $4.060: Öl fällt weiter; Bitcoin nahe $80k vor der Fed",
+        "ja": "金約1.1%高で約4060ドル：原油は再下落、ビットコインは約8万ドル帯でFRB決定へ"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "anthropic-meta-ai-fundraising-oct27",
+      "href": "/news/anthropic-meta-ai-fundraising-oct27",
+      "cover": "/assets/news-covers/anthropic-meta-ai-fundraising-oct27.jpg",
+      "date": "2026-10-27",
+      "cat": "market",
+      "titles": {
+        "zh": "AI融资潮再起：Anthropic递交IPO文件，标普涨约0.7%、费城半导体涨约2.8%",
+        "en": "AI fundraising revival: Anthropic files for IPO as S&P rises ~0.7%, SOX jumps ~2.8%",
+        "it": "Ripresa del fundraising AI: Anthropic deposita l’IPO; S&P ~+0,7%, SOX ~+2,8%",
+        "de": "AI-Fundraising-Revival: Anthropic reicht IPO ein; S&P ~+0,7%, SOX ~+2,8%",
+        "ja": "AI資金調達が再熱：AnthropicがIPO申請、S&P約0.7%高・フィラデルフィア半導体約2.8%高"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "gold-reclaim-4000-oil-btc-oct27",
+      "href": "/news/gold-reclaim-4000-oil-btc-oct27",
+      "cover": "/assets/news-covers/gold-reclaim-4000-oil-btc-oct27.jpg",
+      "date": "2026-10-27",
+      "cat": "market",
+      "titles": {
+        "zh": "金价重返4000上方：油价连跌、比特币徘徊约8万美元，静待联储",
+        "en": "Gold reclaims $4,000 as oil slides a second day; Bitcoin hovers near $80k ahead of the Fed",
+        "it": "Oro torna sopra $4.000: petrolio in calo il secondo giorno; Bitcoin vicino a $80k in attesa della Fed",
+        "de": "Gold zurück über $4.000: Öl fällt den zweiten Tag; Bitcoin nahe $80k vor der Fed",
+        "ja": "金が4000ドル上方を回復：原油は2日続落、ビットコインは約8万ドル付近でFRB待ち"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "week-open-fed-pce-earnings-oct26",
+      "href": "/news/week-open-fed-pce-earnings-oct26",
+      "cover": "/assets/news-covers/week-open-fed-pce-earnings-oct26.jpg",
+      "date": "2026-10-26",
+      "cat": "market",
+      "titles": {
+        "zh": "周一开盘前瞻：美股期货企稳试探，联储／PCE与巨头财报同周登场",
+        "en": "Monday open: futures firm as Fed, PCE and megacap earnings stack the week",
+        "it": "Apertura lunedì: futures in ripresa; Fed, PCE e utili megacap nello stesso stack",
+        "de": "Montagseröffnung: Futures stabilisieren; Fed, PCE und Megacap-Zahlen in einer Woche",
+        "ja": "月曜寄り前：米株先物が持ち直し試探、FRB／PCEとメガキャップ決算が同週"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "gold-oil-spacex-btc-oct26",
+      "href": "/news/gold-oil-spacex-btc-oct26",
+      "cover": "/assets/news-covers/gold-oil-spacex-btc-oct26.jpg",
+      "date": "2026-10-26",
+      "cat": "market",
+      "titles": {
+        "zh": "金价仍处4000下方：油价高位回落，SpaceX称完成400亿美元GPU融资",
+        "en": "Gold stays under $4,000 as oil eases from highs; SpaceX cites $40B GPU debt raise",
+        "it": "Oro ancora sotto $4.000: petrolio in calo dai massimi; SpaceX cita $40B di debito per GPU",
+        "de": "Gold weiter unter $4.000: Öl von Hochs zurück; SpaceX nennt $40B GPU-Schuldenfinanzierung",
+        "ja": "金はなお4000ドル下方：原油が高値から反落、SpaceXが400億ドルGPU債務調達を言及"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "fed-earnings-week-ahead-oct25",
+      "href": "/news/fed-earnings-week-ahead-oct25",
+      "cover": "/assets/news-covers/fed-earnings-week-ahead-oct25.jpg",
+      "date": "2026-10-25",
+      "cat": "market",
+      "titles": {
+        "zh": "联储周前瞻：加息预期降温，Alphabet／微软／亚马逊财报考验AI开支",
+        "en": "Fed week ahead: hike odds fade as Alphabet, Microsoft, Amazon earnings test AI spend",
+        "it": "Settimana Fed: probabilità di rialzo in calo; utili Alphabet, Microsoft e Amazon testano la spesa AI",
+        "de": "Fed-Woche voraus: Zinserhöhungs-Wetten schwinden; Alphabet-, Microsoft- und Amazon-Zahlen prüfen AI-Ausgaben",
+        "ja": "FRB週の先読み：利上げ観測後退、Alphabet／マイクロソフト／アマゾン決算がAI投資を試す"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "apple-nvidia-btc-fed-oct25",
+      "href": "/news/apple-nvidia-btc-fed-oct25",
+      "cover": "/assets/news-covers/apple-nvidia-btc-fed-oct25.jpg",
+      "date": "2026-10-25",
+      "cat": "market",
+      "titles": {
+        "zh": "苹果市值短暂超越英伟达：比特币约8.08万美元，静待联储",
+        "en": "Apple briefly tops Nvidia in market value; Bitcoin near $80.8k ahead of the Fed",
+        "it": "Apple supera brevemente Nvidia per capitalizzazione; Bitcoin vicino a $80,8k in attesa della Fed",
+        "de": "Apple überholt Nvidia kurz bei Marktwert; Bitcoin nahe $80,8k vor der Fed",
+        "ja": "アップル時価総額が一時エヌビディア超え：ビットコイン約8.08万ドル、FRB待ち"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "dow-oil-broad-selloff-oct23",
+      "href": "/news/dow-oil-broad-selloff-oct23",
+      "cover": "/assets/news-covers/dow-oil-broad-selloff-oct23.jpg",
+      "date": "2026-10-23",
+      "cat": "market",
+      "titles": {
+        "zh": "道指跌逾650点：油价再冲高，抛售从科技扩至防御板块",
+        "en": "Dow drops 650+ points as oil climbs; selloff spreads beyond tech",
+        "it": "Dow −650+ punti: petrolio in rialzo, selloff oltre il tech",
+        "de": "Dow −650+ Punkte: Öl steigt; Verkaufswelle über Tech hinaus",
+        "ja": "ダウ650ポイント超安：原油再上昇、売りがテック外へ拡大"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "gold-sub-4000-oil-btc-oct23",
+      "href": "/news/gold-sub-4000-oil-btc-oct23",
+      "cover": "/assets/news-covers/gold-sub-4000-oil-btc-oct23.jpg",
+      "date": "2026-10-23",
+      "cat": "market",
+      "titles": {
+        "zh": "金价跌破约4000美元：布油冲上约117，比特币徘徊8.1万美元",
+        "en": "Gold breaks below ~$4,000 as Brent nears $117; Bitcoin hovers near $81k",
+        "it": "Oro sotto ~$4.000: Brent verso $117; Bitcoin vicino a $81k",
+        "de": "Gold unter ~$4.000: Brent nahe $117; Bitcoin um $81k",
+        "ja": "金が約4000ドル割れ：ブレント約117ドル、ビットコインは約8.1万ドル付近"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "nasdaq-ai-selloff-oct22",
+      "href": "/news/nasdaq-ai-selloff-oct22",
+      "cover": "/assets/news-covers/nasdaq-ai-selloff-oct22.jpg",
+      "date": "2026-10-22",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指跌约2.6%：AI开支疑虑再起，科技与芯片领跌",
+        "en": "Nasdaq drops ~2.6% as AI spend doubts return; tech and chips lead losses",
+        "it": "Nasdaq −~2,6%: tornano i dubbi sulla spesa AI; tech e chip in calo",
+        "de": "Nasdaq −~2,6%: AI-Ausgaben-Zweifel zurück; Tech und Chips führen Verluste",
+        "ja": "ナスダック約2.6%安：AI投資懸念再燃、テック・半導体が主導安"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "oil-mid-east-btc-gold-oct22",
+      "href": "/news/oil-mid-east-btc-gold-oct22",
+      "cover": "/assets/news-covers/oil-mid-east-btc-gold-oct22.jpg",
+      "date": "2026-10-22",
+      "cat": "market",
+      "titles": {
+        "zh": "布油冲上约113美元：中东风险推高油价，比特币与金价承压",
+        "en": "Brent near $113 on Mid-East risk; Bitcoin and gold under pressure",
+        "it": "Brent verso $113 sul rischio Medio Oriente; Bitcoin e oro sotto pressione",
+        "de": "Brent nahe $113 durch Nahost-Risiko; Bitcoin und Gold unter Druck",
+        "ja": "ブレント約113ドル：中東リスクで原油上昇、ビットコインと金は軟調"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "nasdaq-spacex-ai-rally-oct21",
+      "href": "/news/nasdaq-spacex-ai-rally-oct21",
+      "cover": "/assets/news-covers/nasdaq-spacex-ai-rally-oct21.jpg",
+      "date": "2026-10-21",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指涨约1%：SpaceX财报提振AI情绪，标普连涨三日",
+        "en": "Nasdaq jumps ~1% as SpaceX results lift AI mood; S&P logs 3-day win streak",
+        "it": "Nasdaq +~1%: utili SpaceX rilanciano l’AI; S&P in rialzo per il terzo giorno",
+        "de": "Nasdaq +~1%: SpaceX-Zahlen beleben AI-Stimmung; S&P mit 3-Tage-Serie",
+        "ja": "ナスダック約1%高：SpaceX決算がAIムード押し上げ、S&Pは3日続伸"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "meta-tesla-earnings-oct21",
+      "href": "/news/meta-tesla-earnings-oct21",
+      "cover": "/assets/news-covers/meta-tesla-earnings-oct21.jpg",
+      "date": "2026-10-21",
+      "cat": "market",
+      "titles": {
+        "zh": "Meta与特斯拉盘后交卷：广告超预期对决指引再定价",
+        "en": "Meta and Tesla report after hours: ad beat meets guidance repricing",
+        "it": "Meta e Tesla dopo chiusura: battere le stime vs riprezzamento della guidance",
+        "de": "Meta und Tesla after hours: Ad-Beat trifft Guidance-Neubewertung",
+        "ja": "Metaとテスラが時間外発表：広告上振れとガイダンス再評価"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "dow-healthcare-oil-oct20",
+      "href": "/news/dow-healthcare-oil-oct20",
+      "cover": "/assets/news-covers/dow-healthcare-oil-oct20.jpg",
+      "date": "2026-10-20",
+      "cat": "market",
+      "titles": {
+        "zh": "道指大涨与医疗领涨：油价回落、科技承压的分化交易日",
+        "en": "Dow jumps as healthcare leads: oil eases while tech stays soft",
+        "it": "Dow in rialzo con healthcare in testa: petrolio in calo, tech debole",
+        "de": "Dow springt an, Healthcare führt: Öl gibt nach, Tech bleibt weich",
+        "ja": "ダウ急伸・ヘルスケア主導：原油軟化、テックは低調な分化相場"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "oil-retreat-mideast-oct20",
+      "href": "/news/oil-retreat-mideast-oct20",
+      "cover": "/assets/news-covers/oil-retreat-mideast-oct20.jpg",
+      "date": "2026-10-20",
+      "cat": "market",
+      "titles": {
+        "zh": "油价自高位回落：中东外交预期降温油市，WTI与布伦特双双收跌",
+        "en": "Oil retreats from highs on Mid-East diplomacy hopes",
+        "it": "Petrolio indietro dai massimi su speranze diplomatiche in Medio Oriente",
+        "de": "Öl weicht von Hochs: Nahost-Diplomatie dämpft den Markt",
+        "ja": "原油が高値から反落：中東外交期待でWTI・ブレントとも下落"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "gold-dollar-yields-oct20",
+      "href": "/news/gold-dollar-yields-oct20",
+      "cover": "/assets/news-covers/gold-dollar-yields-oct20.jpg",
+      "date": "2026-10-20",
+      "cat": "market",
+      "titles": {
+        "zh": "金价承压：美元与美债收益率抬升，静待联储指引",
+        "en": "Gold under pressure: firmer dollar and yields ahead of Fed guidance",
+        "it": "Oro sotto pressione: dollaro e rendimenti più fermi in attesa della Fed",
+        "de": "Gold unter Druck: festerer Dollar und Renditen vor Fed-Guidance",
+        "ja": "金は圧迫：ドルと利回り上昇、FRB指針を待つ"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "nasdaq-ai-rebound-yields-oct19",
+      "href": "/news/nasdaq-ai-rebound-yields-oct19",
+      "cover": "/assets/news-covers/nasdaq-ai-rebound-yields-oct19.jpg",
+      "date": "2026-10-19",
+      "cat": "market",
+      "titles": {
+        "zh": "纳指反弹与收益率抬升：AI 芯片回暖、财报周考验",
+        "en": "Nasdaq rebound meets rising yields: AI chips bounce into earnings week",
+        "it": "Rimbalzo Nasdaq e rendimenti in salita: chip AI e settimana utili",
+        "de": "Nasdaq-Rebound bei steigenden Renditen: AI-Chips vor der Berichtswoche",
+        "ja": "ナスダック反発と利回り上昇：AIチップ戻り、決算週の試し"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "semi-streak-black-monday-watch",
+      "href": "/news/semi-streak-black-monday-watch",
+      "cover": "/assets/news-covers/semi-streak-black-monday-watch.jpg",
+      "date": "2026-10-19",
+      "cat": "market",
+      "titles": {
+        "zh": "半导体连跌与「黑色星期一」纪念日：AI 芯片股周末波动",
+        "en": "Chip losing streak into Black Monday anniversary: AI semis weekend wobble",
+        "it": "Serie negativa chip e anniversario Black Monday: volatilità weekend AI",
+        "de": "Chip-Verlustserie und Black-Monday-Jahrestag: AI-Halbleiter am Wochenende",
+        "ja": "半導体連落とブラックマンデー記念日：AI関連の週末変動"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "oil-tight-riskoff-oct16",
+      "href": "/news/oil-tight-riskoff-oct16",
+      "cover": "/assets/news-covers/oil-tight-riskoff-oct16.jpg",
+      "date": "2026-10-19",
+      "cat": "market",
+      "titles": {
+        "zh": "油价偏紧与风险抛售：库存去化、运费与股债同遭压",
+        "en": "Tight oil and risk-off: inventory draws, freight, and equity pressure",
+        "it": "Petrolio stretto e risk-off: scorte in calo, noli e pressione azionaria",
+        "de": "Enge Ölmärkte und Risk-off: Lagerabbau, Frachtraten und Aktiendruck",
+        "ja": "原油ひっ迫とリスクオフ：在庫減・運賃・株安の同時進行"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "ppi-inflation-rotation",
+      "href": "/news/ppi-inflation-rotation",
+      "cover": "/assets/news-covers/ppi-inflation-rotation.jpg",
+      "date": "2026-10-16",
+      "cat": "market",
+      "titles": {
+        "zh": "PPI 偏热后的美股：早盘承压、道指领涨与价值轮动",
+        "en": "Hot PPI, early selloff, then Dow-led rotation into value",
+        "it": "PPI caldo, selloff iniziale e rotazione verso value",
+        "de": "Heißer PPI, früher Ausverkauf, dann Dow-geführte Value-Rotation",
+        "ja": "PPI 上振れ後の米株：序盤軟調、ダウ主導のバリュー回帰"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "gold-rebound-after-cpi",
+      "href": "/news/gold-rebound-after-cpi",
+      "cover": "/assets/news-covers/gold-rebound-after-cpi.jpg",
+      "date": "2026-10-16",
+      "cat": "market",
+      "titles": {
+        "zh": "CPI 冲击后金价先抑后扬：美元与美债收益率回落支撑反弹",
+        "en": "Gold sold off on hot inflation, then rebounded as dollar and yields eased",
+        "it": "Oro in calo dopo l’inflazione calda, poi rimbalzo con dollaro e rendimenti in calo",
+        "de": "Gold nach heißer Inflation unter Druck, dann Rebound bei schwächerem Dollar und Renditen",
+        "ja": "CPI ショックで金が一時軟化、ドルと利回り低下で反発"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "digest-cpo-ai",
+      "href": "/news/digest-cpo-ai",
+      "cover": "/assets/news-covers/digest-cpo-ai.jpg",
+      "date": "2026-10-15",
+      "cat": "market",
+      "titles": {
+        "zh": "光通信与 CPO：AI 集群互连升温",
+        "en": "Optical & CPO: AI cluster interconnect heats up",
+        "it": "Ottica e CPO: interconnessione dei cluster AI",
+        "de": "Optik & CPO: AI-Cluster-Interconnect",
+        "ja": "光通信と CPO：AI クラスター相互接続"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "hbm-memory-watch",
+      "href": "/news/hbm-memory-watch",
+      "cover": "/assets/news-covers/hbm-memory-watch.jpg",
+      "date": "2026-10-14",
+      "cat": "market",
+      "titles": {
+        "zh": "HBM 与存储周期：美光、海力士相关主题",
+        "en": "HBM & the memory cycle: Micron and SK Hynix themes",
+        "it": "HBM e ciclo della memoria: temi Micron e SK Hynix",
+        "de": "HBM & Memory-Zyklus: Micron- und SK-Hynix-Themen",
+        "ja": "HBM とメモリ周期：Micron・SK hynix テーマ"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "smallcap-momentum",
+      "href": "/news/smallcap-momentum",
+      "cover": "/assets/news-covers/smallcap-momentum.jpg",
+      "date": "2026-10-14",
+      "cat": "market",
+      "titles": {
+        "zh": "小盘动量：高波动交易日的共性",
+        "en": "Small-cap momentum: what volatile sessions share",
+        "it": "Momentum small-cap: sessioni volatili",
+        "de": "Small-Cap-Momentum: volatile Handelstage",
+        "ja": "小型株モメンタム：高ボラ日の共通点"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "buffett-len-13g",
+      "href": "/news/buffett-len-13g",
+      "cover": "/assets/news-covers/buffett-len-13g.jpg",
+      "date": "2026-10-13",
+      "cat": "market",
+      "titles": {
+        "zh": "Berkshire 与 Lennar（LEN）：住房披露线索",
+        "en": "Berkshire and Lennar (LEN): housing disclosure clues",
+        "it": "Berkshire e Lennar (LEN): indizi dalle disclosure",
+        "de": "Berkshire und Lennar (LEN): Hinweise aus Filings",
+        "ja": "Berkshire と Lennar（LEN）：住宅開示の手がかり"
+      },
+      "titleKey": ""
+    },
+    {
+      "slug": "robotics-spac",
+      "href": "/news/robotics-spac",
+      "cover": "/assets/news-covers/robotics-spac.jpg",
+      "date": "2026-10-12",
+      "cat": "market",
+      "titles": {
+        "zh": "人形机器人与 SPAC：AGLT、CCXI 市场观察",
+        "en": "Humanoid robots & SPACs: AGLT and CCXI market notes",
+        "it": "Robot umanoidi e SPAC: note su AGLT e CCXI",
+        "de": "Humanoide Roboter & SPACs: AGLT und CCXI",
+        "ja": "人型ロボと SPAC：AGLT / CCXI 観察"
+      },
+      "titleKey": ""
+    }
+  ]
+}

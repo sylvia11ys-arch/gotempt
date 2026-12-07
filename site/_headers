@@ -1,0 +1,55 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/data/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=60, must-revalidate
+
+/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/about
+  Cache-Control: public, max-age=60, must-revalidate
+
+/dashboard
+  Cache-Control: public, max-age=60, must-revalidate
+
+/search
+  Cache-Control: public, max-age=60, must-revalidate
+
+/sources
+  Cache-Control: public, max-age=300, must-revalidate
+
+/stats
+  Cache-Control: public, max-age=300, must-revalidate
+
+/site-map
+  Cache-Control: public, max-age=300, must-revalidate
+
+/categories/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/ticker/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/influencers/*
+  Cache-Control: public, max-age=60, must-revalidate
+
+/news/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/blog/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

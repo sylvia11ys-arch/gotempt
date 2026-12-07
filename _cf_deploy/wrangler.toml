@@ -1,0 +1,11 @@
+name = "wispy-hat-7194"
+account_id = "5f0ede66d3d9b8a95135fbbe81837d68"
+compatibility_date = "2026-10-15"
+workers_dev = true
+preview_urls = true
+
+[assets]
+directory = "../_cf_upload"
+# Serve site/404.html for unknown paths (Workers static assets).
+not_found_handling = "404-page"
+# Keep html_handling default so *.html → clean-path 307s continue to work for old bookmarks.

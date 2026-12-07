@@ -1,0 +1,1074 @@
+<!-- Production multi-page site lives in site/ (index=home, dashboard.html=BI). This file is the offline embedded-ledger copy. See SITE_STRUCTURE.md -->
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="gotempt.com · 美股舆情 BI 分析看板（本地离线版）。跟踪意见领袖提及、倾向与涨跌表现。仅供研究，不构成投资建议。" />
+<meta name="theme-color" content="#0b1220" />
+<title>gotempt · 美股舆情 BI 看板（本地）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%2338bdf8'%3Eg%3C/text%3E%3C/svg%3E" />
+<script>
+(function(){
+  try {
+    var k='gotempt-theme', s=localStorage.getItem(k);
+    var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+    document.documentElement.setAttribute('data-theme', t);
+  } catch(e){}
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+
+:root, [data-theme="light"] {
+  --bg: #f4f6fa;
+  --bg2: #eef2f7;
+  --panel: #ffffff;
+  --panel2: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #64748b;
+  --bull: #059669;
+  --bear: #dc2626;
+  --neut: #d97706;
+  --accent: #0284c7;
+  --accent2: #4f46e5;
+  --accent-soft: rgba(2,132,199,.10);
+  --chip: #f1f5f9;
+  --warn-bg: #fff7ed;
+  --warn-bd: #fdba74;
+  --warn-tx: #9a3412;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --header-bg: rgba(255,255,255,.86);
+  --th-bg: #f8fafc;
+  --row-hover: rgba(2,132,199,.04);
+  --nav-active: #0284c7;
+  --toggle-bg: #e2e8f0;
+  --ring: rgba(2,132,199,.35);
+  --grad-a: rgba(2,132,199,.08);
+  --grad-b: rgba(79,70,229,.06);
+  --chart-grid: rgba(148,163,184,.35);
+  --chart-tick: #64748b;
+  --success-soft: rgba(5,150,105,.12);
+  --danger-soft: rgba(220,38,38,.12);
+  --neutral-soft: rgba(217,119,6,.12);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg2: #0f172a;
+  --panel: #141e30;
+  --panel2: #1a2740;
+  --border: #243247;
+  --border-strong: #334155;
+  --text: #e8eef8;
+  --muted: #8fa3bf;
+  --bull: #22c55e;
+  --bear: #ef4444;
+  --neut: #eab308;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --accent-soft: rgba(56,189,248,.12);
+  --chip: #1e2d45;
+  --warn-bg: #2a1f12;
+  --warn-bd: #6b4a28;
+  --warn-tx: #fbbf77;
+  --shadow: 0 8px 24px rgba(0,0,0,.35);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.25);
+  --header-bg: rgba(15,23,42,.88);
+  --th-bg: #1a2740;
+  --row-hover: rgba(56,189,248,.05);
+  --nav-active: #38bdf8;
+  --toggle-bg: #1e2d45;
+  --ring: rgba(56,189,248,.4);
+  --grad-a: rgba(56,189,248,.12);
+  --grad-b: rgba(129,140,248,.10);
+  --chart-grid: rgba(36,50,71,.7);
+  --chart-tick: #8fa3bf;
+  --success-soft: rgba(34,197,94,.15);
+  --danger-soft: rgba(239,68,68,.15);
+  --neutral-soft: rgba(234,179,8,.15);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "PingFang SC","Noto Sans SC","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(1100px 520px at 8% -8%, var(--grad-a), transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, var(--grad-b), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; color: var(--accent); }
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1440px; margin: 0 auto;
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center;
+  font-weight: 800; color: #fff; font-size: 1.15rem;
+  box-shadow: 0 4px 12px var(--ring);
+}
+.brand h1 {
+  margin: 0; font-size: 1.15rem; font-weight: 750; letter-spacing: .01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand .sub { color: var(--muted); font-size: .78rem; margin-top: 1px; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: .7rem; font-weight: 700; margin-left: 6px; vertical-align: middle;
+}
+.header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  background: var(--chip); border: 1px solid var(--border);
+  border-radius: 999px; padding: 3px;
+}
+.nav a {
+  color: var(--muted); font-size: .8rem; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.nav a:hover, .nav a:focus-visible { color: var(--text); background: var(--panel); outline: none; }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--toggle-bg); border: 1px solid var(--border);
+  color: var(--text); border-radius: 999px; padding: 7px 12px;
+  cursor: pointer; font-size: .8rem; font-weight: 650;
+  transition: border-color .15s, box-shadow .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.theme-toggle .icon { font-size: 1rem; line-height: 1; }
+
+.disclaimer-bar {
+  max-width: 1440px; margin: 0 auto; padding: 0 24px 12px;
+}
+.disclaimer {
+  padding: 9px 14px; border-radius: 10px;
+  background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-tx);
+  font-size: .82rem; font-weight: 650;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.disclaimer .ico { flex-shrink: 0; }
+
+.wrap { padding: 18px 24px 56px; max-width: 1440px; margin: 0 auto; }
+.section { scroll-margin-top: 88px; margin-bottom: 22px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin: 4px 0 12px;
+}
+.section-head h2 {
+  margin: 0; font-size: 1.05rem; font-weight: 750;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-head h2 .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+.section-head .meta { color: var(--muted); font-size: .8rem; }
+
+.loading, .error-box {
+  padding: 48px 24px; text-align: center; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px; margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+.error-box { color: var(--warn-tx); border-color: var(--warn-bd); background: var(--warn-bg); }
+
+/* Filters */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm);
+}
+.filters label { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.filt-group { display: flex; align-items: center; gap: 6px; }
+select, input[type="search"] {
+  background: var(--chip); color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 11px; font-size: .86rem; min-width: 128px;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+select:focus, input[type="search"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+input[type="search"] { min-width: 220px; flex: 1; }
+button.reset, button.ghost {
+  background: transparent; color: var(--accent); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 12px; cursor: pointer; font-size: .84rem; font-weight: 600;
+}
+button.reset:hover, button.ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 12px;
+}
+.kpi {
+  background: linear-gradient(165deg, var(--panel), var(--panel2));
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 15px; box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+  transition: transform .15s, border-color .15s;
+}
+.kpi:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+.kpi::after {
+  content: ""; position: absolute; inset: auto -18% -42% auto; width: 84px; height: 84px;
+  border-radius: 50%; background: var(--accent-soft); pointer-events: none;
+}
+.kpi .label { color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .02em; }
+.kpi .value { font-size: 1.45rem; font-weight: 780; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kpi .hint { color: var(--muted); font-size: .7rem; margin-top: 4px; }
+.kpi.win .value { color: var(--bull); }
+.kpi.lose .value { color: var(--bear); }
+
+/* Source score cards (TipRanks-like) */
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.src-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.src-card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.src-card .name { font-weight: 750; font-size: .95rem; }
+.src-card .handle { color: var(--muted); font-size: .75rem; margin-top: 2px; }
+.src-score {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: grid; place-items: center; font-weight: 800; font-size: .95rem;
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.src-score.good { background: var(--success-soft); color: var(--bull); border-color: transparent; }
+.src-score.bad { background: var(--danger-soft); color: var(--bear); border-color: transparent; }
+.src-score.mid { background: var(--neutral-soft); color: var(--neut); border-color: transparent; }
+.src-score.na { background: var(--chip); color: var(--muted); }
+.src-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .76rem; color: var(--muted); }
+.src-stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+.bar-track {
+  height: 6px; border-radius: 999px; background: var(--chip); overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s; }
+.bar-fill.good { background: var(--bull); }
+.bar-fill.bad { background: var(--bear); }
+
+/* Charts */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.chart-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px 10px; box-shadow: var(--shadow-sm); min-height: 300px;
+}
+.chart-card h3 {
+  margin: 0 0 8px; font-size: .9rem; font-weight: 700; color: var(--text);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.chart-card h3 span { color: var(--muted); font-size: .72rem; font-weight: 500; }
+.chart-box { position: relative; height: 240px; }
+.chart-box.tall { height: 280px; }
+
+.gaps-panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 16px; box-shadow: var(--shadow-sm);
+}
+.gaps-panel summary { cursor: pointer; color: var(--muted); font-size: .86rem; font-weight: 650; }
+.gaps-panel ul { margin: 10px 0 4px; padding-left: 18px; color: var(--muted); font-size: .8rem; }
+.gaps-panel li { margin-bottom: 4px; }
+
+.table-wrap {
+  overflow: auto; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel); box-shadow: var(--shadow-sm); max-height: 640px;
+}
+table { width: 100%; border-collapse: collapse; font-size: .845rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  position: sticky; top: 0; background: var(--th-bg); color: var(--muted);
+  font-weight: 650; white-space: nowrap; z-index: 1; cursor: pointer; user-select: none;
+}
+th:hover { color: var(--accent); }
+th .sort { opacity: .4; font-size: .68rem; margin-left: 3px; }
+tr:hover td { background: var(--row-hover); }
+.stance {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700;
+}
+.bullish { background: var(--success-soft); color: var(--bull); }
+.bearish { background: var(--danger-soft); color: var(--bear); }
+.neutral { background: var(--neutral-soft); color: var(--neut); }
+.pos { color: var(--bull); font-variant-numeric: tabular-nums; font-weight: 650; }
+.neg { color: var(--bear); font-variant-numeric: tabular-nums; font-weight: 650; }
+.na { color: var(--muted); }
+.quote {
+  color: var(--muted); max-width: 340px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ticker { font-weight: 750; letter-spacing: .03em; color: var(--accent); }
+.co-zh { font-weight: 650; }
+.co-en { color: var(--muted); font-size: .76rem; display: block; margin-top: 1px; }
+
+.sources-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;
+}
+.src-attr {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; font-size: .82rem; box-shadow: var(--shadow-sm);
+}
+.src-attr strong { display: block; margin-bottom: 2px; }
+.src-attr .note { color: var(--muted); font-size: .76rem; margin-top: 6px; }
+
+footer.page-foot {
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .76rem; text-align: center; line-height: 1.7;
+}
+
+@media (max-width: 960px) {
+  .charts { grid-template-columns: 1fr; }
+  .wrap { padding: 14px 14px 40px; }
+  .header-inner, .disclaimer-bar { padding-left: 14px; padding-right: 14px; }
+  .brand h1 { font-size: 1rem; }
+  .nav { order: 3; width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) {
+  input[type="search"] { min-width: 100%; }
+  .kpi .value { font-size: 1.25rem; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">g</div>
+      <div>
+        <h1>美股舆情分析 <span class="badge">gotempt</span></h1>
+        <div class="sub" id="metaLine">加载中…</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <nav class="nav" aria-label="页面分区">
+        <a href="#overview">总览</a>
+        <a href="#signals">评分</a>
+        <a href="#charts">图表</a>
+        <a href="#table">明细</a>
+        <a href="#sources">来源</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题">
+        <span class="icon">🌙</span> 深色
+      </button>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    <div class="disclaimer"><span class="ico">⚠️</span>
+      <span>非投资建议 · 仅供跟踪研究与模式观察，不构成任何买卖建议。过往「胜率」不代表未来表现。 Not investment advice.</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+<script>
+
+const COMPANY_ZH = {
+  "AAOI":"应用光电","NVDA":"英伟达","LITE":"朗美通","CCXI":"丘吉尔资本十一号","AVGO":"博通",
+  "SKHY":"SK海力士","AMZN":"亚马逊","MU":"美光科技","SIVE":"Sivers半导体","AUO":"友达光电",
+  "AEHL":"羚羊企业控股","AGLT":"Agility机器人","AIXI":"小i机器人","TSLA":"特斯拉","INTC":"英特尔",
+  "COHR":"相干公司","IREN":"Iris能源","MRVL":"美满电子","MNDR":"Mobile-health","WFF":"WF控股",
+  "AXTI":"AXT公司","BIYA":"佰亚国际","AMD":"超威半导体","GOOGL":"谷歌/Alphabet","MSFT":"微软",
+  "ADBE":"Adobe","WIX":"Wix","GETY":"盖蒂图片","SSTK":"Shutterstock","CRM":"赛富时",
+  "DOCU":"DocuSign","TEAM":"Atlassian","MNDY":"monday.com","ASAN":"Asana","TRI":"汤森路透",
+  "RELX":"励讯集团","WKL":"威科集团","IT":"高德纳","ACN":"埃森哲","INFY":"印孚瑟斯",
+  "WIT":"Wipro","CTSH":"高知特","EPAM":"EPAM系统","GLOB":"Globant","CNXC":"Concentrix",
+  "TEP.PA":"Teleperformance","LEN":"莱纳房产","SXTC":"中国SXT药业","VIVK":"Vivakor",
+  "XHG":"XChange TEC","JAGX":"Jaguar Health","AMOD":"Alpha Modus"
+};
+
+
+const STANCE_LABEL = { bullish: '看多', bearish: '看空', neutral: '中性' };
+const THEME_KEY = 'gotempt-theme';
+const charts = {};
+let LEDGER = null;
+let sortKey = 'mentioned_at';
+let sortDir = -1;
+
+/* ---- Theme ---- */
+function systemTheme() {
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+function getTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'light' || saved === 'dark') return saved;
+  return systemTheme();
+}
+function applyTheme(theme, persist) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === 'light' ? '#f4f6fa' : '#0b1220';
+  const btn = document.getElementById('themeToggle');
+  if (btn) {
+    btn.innerHTML = theme === 'dark'
+      ? '<span class="icon">☀️</span> 浅色'
+      : '<span class="icon">🌙</span> 深色';
+    btn.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+  }
+  if (persist) localStorage.setItem(THEME_KEY, theme);
+  if (LEDGER) {
+    // re-tint charts for new palette
+    try { refresh(); } catch (_) {}
+  }
+}
+function initTheme() {
+  applyTheme(getTheme(), false);
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
+    const next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (!localStorage.getItem(THEME_KEY)) applyTheme(systemTheme(), false);
+  });
+}
+
+function companyZh(m) {
+  return m.company_zh || COMPANY_ZH[m.ticker] || m.company || m.ticker;
+}
+function hasReturn(m) {
+  return m.return_pct !== null && m.return_pct !== undefined && !Number.isNaN(Number(m.return_pct));
+}
+/** 胜：看多且涨，或看空且跌；中性不计 */
+function outcome(m) {
+  if (!hasReturn(m)) return null;
+  if (m.stance === 'bullish') return m.return_pct > 0 ? 'win' : 'lose';
+  if (m.stance === 'bearish') return m.return_pct < 0 ? 'win' : 'lose';
+  return null;
+}
+function fmtPct(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+  const n = Number(v);
+  return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+}
+function fmtPrice(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+  return Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+}
+function fmtTime(iso) {
+  if (!iso) return '—';
+  try {
+    return new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+  } catch { return iso; }
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function countBy(rows, key) {
+  const c = {};
+  for (const m of rows) {
+    const k = m[key] || '(空)';
+    c[k] = (c[k] || 0) + 1;
+  }
+  return c;
+}
+function winStats(rows) {
+  let wins = 0, losses = 0;
+  for (const m of rows) {
+    const o = outcome(m);
+    if (o === 'win') wins++;
+    else if (o === 'lose') losses++;
+  }
+  const n = wins + losses;
+  return { wins, losses, n, rate: n ? (wins / n * 100) : null };
+}
+function avgReturn(rows) {
+  const xs = rows.filter(hasReturn).map(m => Number(m.return_pct));
+  if (!xs.length) return null;
+  return xs.reduce((a, b) => a + b, 0) / xs.length;
+}
+function chartColors() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    tick: dark ? '#8fa3bf' : '#64748b',
+    grid: dark ? 'rgba(36,50,71,.7)' : 'rgba(148,163,184,.35)',
+    border: dark ? 'rgba(36,50,71,.8)' : 'rgba(226,232,240,.9)',
+  };
+}
+
+function getFiltered() {
+  const src = document.getElementById('fSource').value;
+  const tk = document.getElementById('fTicker').value;
+  const st = document.getElementById('fStance').value;
+  const q = (document.getElementById('fSearch').value || '').trim().toLowerCase();
+  return LEDGER.mentions.filter(m => {
+    if (src && m.source !== src) return false;
+    if (tk && m.ticker !== tk) return false;
+    if (st && m.stance !== st) return false;
+    if (q) {
+      const hay = [m.ticker, m.company, companyZh(m), m.sector, m.quote_summary, m.source].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderKPIs(rows) {
+  const all = LEDGER.mentions;
+  const bySrcAll = countBy(all, 'source');
+  for (const s of Object.keys(LEDGER.meta.sources || {})) if (!(s in bySrcAll)) bySrcAll[s] = 0;
+  const ws = winStats(rows);
+  const avg = avgReturn(rows);
+  const tickers = new Set(rows.map(m => m.ticker)).size;
+  const filteredNote = rows.length !== all.length ? `筛选 ${rows.length}` : '当前窗口';
+
+  const cards = [];
+  cards.push(`<div class="kpi"><div class="label">总提及</div><div class="value">${rows.length}</div><div class="hint">全库 ${all.length} · 标的 ${tickers} · ${filteredNote}</div></div>`);
+
+  const bySrc = countBy(rows, 'source');
+  for (const s of Object.keys(bySrcAll).sort()) {
+    cards.push(`<div class="kpi"><div class="label">${esc(s)}</div><div class="value">${bySrc[s] || 0}</div><div class="hint">全库 ${bySrcAll[s]}</div></div>`);
+  }
+
+  const rateCls = ws.rate == null ? '' : (ws.rate >= 50 ? 'win' : 'lose');
+  const rateTxt = ws.rate == null ? '—' : ws.rate.toFixed(1) + '%';
+  cards.push(`<div class="kpi ${rateCls}"><div class="label">整体胜率</div><div class="value">${rateTxt}</div><div class="hint">胜 ${ws.wins} / 负 ${ws.losses} · n=${ws.n}</div></div>`);
+
+  const avgCls = avg == null ? '' : (avg >= 0 ? 'win' : 'lose');
+  const avgTxt = avg == null ? '—' : ((avg > 0 ? '+' : '') + avg.toFixed(2) + '%');
+  cards.push(`<div class="kpi ${avgCls}"><div class="label">平均涨跌</div><div class="value">${avgTxt}</div><div class="hint">有价格样本均值</div></div>`);
+
+  document.getElementById('kpiGrid').innerHTML = cards.join('');
+}
+
+function renderSourceScores(rows) {
+  const metaSrc = LEDGER.meta.sources || {};
+  const names = [...new Set([...Object.keys(metaSrc), ...rows.map(r => r.source)])].sort();
+  const el = document.getElementById('sourceScores');
+  if (!names.length) { el.innerHTML = '<div class="empty">无来源</div>'; return; }
+
+  el.innerHTML = names.map(name => {
+    const sub = rows.filter(r => r.source === name);
+    const ws = winStats(sub);
+    const avg = avgReturn(sub);
+    const info = metaSrc[name] || {};
+    let scoreCls = 'na', scoreTxt = '—';
+    if (ws.rate != null) {
+      scoreTxt = ws.rate.toFixed(0);
+      scoreCls = ws.rate >= 55 ? 'good' : (ws.rate < 45 ? 'bad' : 'mid');
+    }
+    const barW = ws.rate == null ? 0 : Math.max(0, Math.min(100, ws.rate));
+    const barCls = scoreCls === 'good' ? 'good' : (scoreCls === 'bad' ? 'bad' : '');
+    const avgTxt = avg == null ? '—' : ((avg > 0 ? '+' : '') + avg.toFixed(1) + '%');
+    return `<div class="src-card">
+      <div class="top">
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="handle">${esc(info.handle || '')}${info.youtube ? ' · YT ' + esc(info.youtube) : ''}</div>
+        </div>
+        <div class="src-score ${scoreCls}" title="胜率 %">${scoreTxt}${ws.rate != null ? '<span style="font-size:.65rem">%</span>' : ''}</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${barW}%"></div></div>
+      <div class="src-stats">
+        <span>提及 <b>${sub.length}</b></span>
+        <span>样本 <b>${ws.n}</b></span>
+        <span>胜/负 <b>${ws.wins}/${ws.losses}</b></span>
+        <span>均涨跌 <b>${avgTxt}</b></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function destroyChart(id) {
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+}
+
+function renderCharts(rows) {
+  const cc = chartColors();
+  Chart.defaults.color = cc.tick;
+  Chart.defaults.borderColor = cc.border;
+  Chart.defaults.font.family = '"PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif';
+
+  // 1) Win rate by source
+  const sources = [...new Set(rows.map(r => r.source))].sort();
+  const winRates = [], winLabels = [], winColors = [];
+  for (const s of sources) {
+    const ws = winStats(rows.filter(r => r.source === s));
+    if (ws.n === 0) continue;
+    winLabels.push(s);
+    winRates.push(+ws.rate.toFixed(1));
+    winColors.push(ws.rate >= 50 ? 'rgba(34,197,94,.75)' : 'rgba(239,68,68,.75)');
+  }
+  destroyChart('win');
+  charts.win = new Chart(document.getElementById('chartWinBySource'), {
+    type: 'bar',
+    data: {
+      labels: winLabels.length ? winLabels : ['无样本'],
+      datasets: [{
+        label: '胜率 %',
+        data: winLabels.length ? winRates : [0],
+        backgroundColor: winLabels.length ? winColors : ['rgba(143,163,191,.4)'],
+        borderRadius: 6, maxBarThickness: 48
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            afterLabel: (ctx) => {
+              const s = winLabels[ctx.dataIndex];
+              if (!s) return '';
+              const ws = winStats(rows.filter(r => r.source === s));
+              return `胜 ${ws.wins} / 负 ${ws.losses}（n=${ws.n}）`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: cc.grid } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // 2) Mentions by ticker top 10 — bilingual
+  const tc = countBy(rows, 'ticker');
+  const top = Object.entries(tc).sort((a,b) => b[1]-a[1]).slice(0, 10);
+  const tickerName = {};
+  for (const m of rows) {
+    if (!tickerName[m.ticker]) tickerName[m.ticker] = companyZh(m);
+  }
+  destroyChart('ticker');
+  charts.ticker = new Chart(document.getElementById('chartMentionsByTicker'), {
+    type: 'bar',
+    data: {
+      labels: top.map(([t]) => `${tickerName[t] || t} (${t})`),
+      datasets: [{
+        label: '提及次数',
+        data: top.map(x => x[1]),
+        backgroundColor: 'rgba(56,189,248,.7)',
+        borderRadius: 6, maxBarThickness: 36
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: cc.grid } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // 3) Stance doughnut
+  const sc = countBy(rows, 'stance');
+  const stanceOrder = ['bullish', 'bearish', 'neutral'];
+  const sLabels = [], sData = [], sColors = [];
+  const colorMap = { bullish: 'rgba(34,197,94,.8)', bearish: 'rgba(239,68,68,.8)', neutral: 'rgba(234,179,8,.8)' };
+  for (const k of stanceOrder) {
+    if (sc[k]) {
+      sLabels.push(STANCE_LABEL[k] || k);
+      sData.push(sc[k]);
+      sColors.push(colorMap[k]);
+    }
+  }
+  destroyChart('stance');
+  charts.stance = new Chart(document.getElementById('chartStance'), {
+    type: 'doughnut',
+    data: {
+      labels: sLabels.length ? sLabels : ['无'],
+      datasets: [{ data: sData.length ? sData : [1], backgroundColor: sColors.length ? sColors : ['#334'], borderWidth: 0 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } } },
+      cutout: '58%'
+    }
+  });
+
+  // 4) Return histogram
+  const rets = rows.filter(hasReturn).map(m => Number(m.return_pct));
+  const bins = makeBins(rets, -40, 40, 5);
+  destroyChart('rets');
+  charts.rets = new Chart(document.getElementById('chartReturns'), {
+    type: 'bar',
+    data: {
+      labels: bins.labels,
+      datasets: [{
+        label: '条数',
+        data: bins.counts,
+        backgroundColor: bins.labels.map(lab => {
+          const mid = parseFloat(lab);
+          if (Number.isNaN(mid)) return 'rgba(143,163,191,.5)';
+          return mid >= 0 ? 'rgba(34,197,94,.65)' : 'rgba(239,68,68,.65)';
+        }),
+        borderRadius: 4, maxBarThickness: 28
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { title: (items) => items[0]?.label + ' %' } }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: cc.grid } },
+        x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } }
+      }
+    }
+  });
+
+  // 5) Sector top
+  const sec = countBy(rows, 'sector');
+  const secTop = Object.entries(sec).sort((a,b) => b[1]-a[1]).slice(0, 8);
+  destroyChart('sector');
+  charts.sector = new Chart(document.getElementById('chartSector'), {
+    type: 'bar',
+    data: {
+      labels: secTop.map(x => x[0]),
+      datasets: [{
+        label: '提及',
+        data: secTop.map(x => x[1]),
+        backgroundColor: 'rgba(129,140,248,.75)',
+        borderRadius: 6, maxBarThickness: 36
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: cc.grid } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // 6) Timeline
+  const byDay = {};
+  for (const m of rows) {
+    const d = (m.mentioned_at || '').slice(0, 10);
+    if (!d) continue;
+    byDay[d] = (byDay[d] || 0) + 1;
+  }
+  const days = Object.keys(byDay).sort();
+  destroyChart('timeline');
+  charts.timeline = new Chart(document.getElementById('chartTimeline'), {
+    type: 'line',
+    data: {
+      labels: days,
+      datasets: [{
+        label: '每日提及',
+        data: days.map(d => byDay[d]),
+        borderColor: 'rgba(56,189,248,.9)',
+        backgroundColor: 'rgba(56,189,248,.15)',
+        fill: true, tension: 0.25, pointRadius: 3, pointHoverRadius: 5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: cc.grid } },
+        x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+function makeBins(values, minB, maxB, step) {
+  const edges = [];
+  for (let x = minB; x < maxB; x += step) edges.push(x);
+  const labels = edges.map(e => `${e}~${e + step}`);
+  labels.unshift(`<${minB}`);
+  labels.push(`≥${maxB}`);
+  const counts = new Array(labels.length).fill(0);
+  for (const v of values) {
+    let idx;
+    if (v < minB) idx = 0;
+    else if (v >= maxB) idx = labels.length - 1;
+    else idx = 1 + Math.floor((v - minB) / step);
+    counts[idx]++;
+  }
+  return { labels, counts };
+}
+
+function sortRows(rows) {
+  const key = sortKey, dir = sortDir;
+  return [...rows].sort((a, b) => {
+    let va = a[key], vb = b[key];
+    if (key === 'company') { va = companyZh(a); vb = companyZh(b); }
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+    return String(va).localeCompare(String(vb), 'zh') * dir;
+  });
+}
+
+function renderTable(rows) {
+  const sorted = sortRows(rows);
+  const tbody = document.getElementById('tbody');
+  if (!sorted.length) {
+    tbody.innerHTML = `<tr><td colspan="12" class="empty" style="text-align:center;padding:28px;color:var(--muted)">当前筛选无数据</td></tr>`;
+    document.getElementById('tableMeta').textContent = '0 条';
+    return;
+  }
+  document.getElementById('tableMeta').textContent = `显示 ${sorted.length} 条 · 点击表头排序`;
+  tbody.innerHTML = sorted.map(m => {
+    const o = outcome(m);
+    let result = '<span class="na">—</span>';
+    if (o === 'win') result = '<span class="pos">✓ 胜</span>';
+    else if (o === 'lose') result = '<span class="neg">✗ 负</span>';
+    else if (m.stance === 'neutral' && hasReturn(m)) result = '<span class="na">中性不计</span>';
+    const retCls = !hasReturn(m) ? 'na' : (m.return_pct > 0 ? 'pos' : (m.return_pct < 0 ? 'neg' : 'na'));
+    const zh = companyZh(m);
+    const en = m.company || '';
+    return `<tr>
+      <td>${esc(fmtTime(m.mentioned_at))}</td>
+      <td>${esc(m.source)}</td>
+      <td class="ticker">${esc(m.ticker)}</td>
+      <td><span class="co-zh">${esc(zh)}</span>${en && en !== zh ? `<span class="co-en">${esc(en)}</span>` : ''}</td>
+      <td>${esc(m.sector || '')}</td>
+      <td><span class="stance ${esc(m.stance)}">${esc(STANCE_LABEL[m.stance] || m.stance)}</span></td>
+      <td>${fmtPrice(m.price_at_mention)}</td>
+      <td>${fmtPrice(m.price_now)}</td>
+      <td class="${retCls}">${fmtPct(m.return_pct)}</td>
+      <td>${result}</td>
+      <td class="quote" title="${esc(m.quote_summary || '')}">${esc(m.quote_summary || '')}</td>
+      <td>${m.post_url ? `<a href="${esc(m.post_url)}" target="_blank" rel="noopener">原文</a>` : '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderSourcesPanel() {
+  const src = LEDGER.meta.sources || {};
+  const el = document.getElementById('sourcesPanel');
+  el.innerHTML = Object.entries(src).map(([name, info]) => {
+    const bits = [];
+    if (info.handle) bits.push(`X ${esc(info.handle)}`);
+    if (info.youtube) bits.push(`YouTube ${esc(info.youtube)}`);
+    if (info.primary) bits.push(esc(info.primary));
+    return `<div class="src-attr">
+      <strong>${esc(name)}</strong>
+      <div>${bits.join(' · ') || '—'}</div>
+      ${info.note ? `<div class="note">${esc(info.note)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function refresh() {
+  const rows = getFiltered();
+  renderKPIs(rows);
+  renderSourceScores(rows);
+  renderCharts(rows);
+  renderTable(rows);
+}
+
+function buildUI(dataModeLabel) {
+  const gaps = (LEDGER.meta.gaps || []);
+  const gapsHtml = gaps.length
+    ? `<details class="gaps-panel"><summary>数据缺口与说明（${gaps.length}）</summary><ul>${gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>`
+    : '';
+
+  document.getElementById('app').innerHTML = `
+  <section class="section" id="overview">
+    <div class="section-head">
+      <h2><span class="dot"></span>筛选与总览</h2>
+      <div class="meta" id="filterMeta"></div>
+    </div>
+    <div class="filters" id="filters">
+      <div class="filt-group">
+        <label for="fSource">来源</label>
+        <select id="fSource"><option value="">全部</option></select>
+      </div>
+      <div class="filt-group">
+        <label for="fTicker">股票</label>
+        <select id="fTicker"><option value="">全部</option></select>
+      </div>
+      <div class="filt-group">
+        <label for="fStance">倾向</label>
+        <select id="fStance">
+          <option value="">全部</option>
+          <option value="bullish">看多</option>
+          <option value="bearish">看空</option>
+          <option value="neutral">中性</option>
+        </select>
+      </div>
+      <input type="search" id="fSearch" placeholder="搜索 中文名 / 英文名 / ticker / 摘要 / 板块…" />
+      <button type="button" class="reset" id="btnReset">重置筛选</button>
+    </div>
+    <div class="kpi-grid" id="kpiGrid" style="margin-top:14px"></div>
+  </section>
+
+  <section class="section" id="signals">
+    <div class="section-head">
+      <h2><span class="dot"></span>来源评分面板</h2>
+      <div class="meta">胜率 = 看多且涨 / 看空且跌（有收益样本）</div>
+    </div>
+    <div class="source-grid" id="sourceScores"></div>
+    <div style="margin-top:14px">${gapsHtml}</div>
+  </section>
+
+  <section class="section" id="charts">
+    <div class="section-head">
+      <h2><span class="dot"></span>分析图表</h2>
+      <div class="meta">随筛选实时更新</div>
+    </div>
+    <div class="charts">
+      <div class="chart-card">
+        <h3>来源胜率 <span>看多且涨 / 看空且跌</span></h3>
+        <div class="chart-box"><canvas id="chartWinBySource"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>提及次数 Top 10 <span>中文名 + ticker</span></h3>
+        <div class="chart-box tall"><canvas id="chartMentionsByTicker"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>立场分布 <span>看多 / 看空 / 中性</span></h3>
+        <div class="chart-box"><canvas id="chartStance"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>收益分布 <span>return_pct 直方图（%）</span></h3>
+        <div class="chart-box"><canvas id="chartReturns"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>板块提及 Top 8 <span>按 sector</span></h3>
+        <div class="chart-box tall"><canvas id="chartSector"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>每日提及趋势 <span>按提及日</span></h3>
+        <div class="chart-box"><canvas id="chartTimeline"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="table">
+    <div class="section-head">
+      <h2><span class="dot"></span>信号明细</h2>
+      <div class="meta" id="tableMeta"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="mentioned_at">提及时间 <span class="sort">↕</span></th>
+            <th data-sort="source">来源 <span class="sort">↕</span></th>
+            <th data-sort="ticker">代码 <span class="sort">↕</span></th>
+            <th data-sort="company">公司（中文+英文）</th>
+            <th data-sort="sector">板块</th>
+            <th data-sort="stance">倾向 <span class="sort">↕</span></th>
+            <th data-sort="price_at_mention">提及价 <span class="sort">↕</span></th>
+            <th data-sort="price_now">现价 <span class="sort">↕</span></th>
+            <th data-sort="return_pct">涨跌% <span class="sort">↕</span></th>
+            <th>结果</th>
+            <th>摘要</th>
+            <th>链接</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="section-head">
+      <h2><span class="dot"></span>来源归因</h2>
+      <div class="meta">跟踪账号与披露渠道</div>
+    </div>
+    <div class="sources-list" id="sourcesPanel"></div>
+  </section>
+
+  <footer class="page-foot" id="footerNote"></footer>`;
+
+  initFilters();
+  initMeta(dataModeLabel);
+  renderSourcesPanel();
+  refresh();
+}
+
+function initFilters() {
+  const sources = [...new Set(LEDGER.mentions.map(m => m.source))].sort();
+  const tickers = [...new Set(LEDGER.mentions.map(m => m.ticker))].sort();
+  const fs = document.getElementById('fSource');
+  const ft = document.getElementById('fTicker');
+  for (const s of sources) {
+    const o = document.createElement('option');
+    o.value = s; o.textContent = s; fs.appendChild(o);
+  }
+  for (const t of tickers) {
+    const sample = LEDGER.mentions.find(m => m.ticker === t);
+    const o = document.createElement('option');
+    o.value = t;
+    o.textContent = sample ? `${companyZh(sample)} (${t})` : t;
+    ft.appendChild(o);
+  }
+  ['fSource','fTicker','fStance'].forEach(id => {
+    document.getElementById(id).addEventListener('change', refresh);
+  });
+  document.getElementById('fSearch').addEventListener('input', refresh);
+  document.getElementById('btnReset').addEventListener('click', () => {
+    document.getElementById('fSource').value = '';
+    document.getElementById('fTicker').value = '';
+    document.getElementById('fStance').value = '';
+    document.getElementById('fSearch').value = '';
+    refresh();
+  });
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.getAttribute('data-sort');
+      if (sortKey === k) sortDir *= -1;
+      else { sortKey = k; sortDir = (k === 'mentioned_at' || k === 'return_pct') ? -1 : 1; }
+      refresh();
+    });
+  });
+}
+
+function initMeta(dataModeLabel) {
+  const m = LEDGER.meta || {};
+  document.getElementById('metaLine').innerHTML =
+    `窗口 ${esc(m.window_start || '?')} ~ ${esc(m.window_end || '?')} · 生成 ${esc(m.generated_at || '?')} · ${dataModeLabel}`;
+  const handles = Object.entries(m.sources || {}).map(([name, info]) => {
+    const h = info.handle || '';
+    return `${name} ${h}`;
+  }).join(' · ');
+  const sh = document.getElementById('sourceHandles');
+  if (sh) sh.textContent = handles;
+  document.getElementById('footerNote').innerHTML =
+    `<div><strong>gotempt.com</strong> · 美股舆情跟踪 · 非投资建议</div>
+     <div>胜率定义：看多且 return_pct&gt;0，或看空且 return_pct&lt;0；中性与无价格样本不计入。过往表现不代表未来结果。</div>
+     <div>${esc(m.disclaimer || '仅供跟踪研究，不构成投资建议。')}</div>`;
+}
+
+
+initTheme();
+LEDGER = {"meta": {"generated_at": "2026-10-15T08:20:00+08:00", "window_start": "2026-10-01", "window_end": "2026-10-15", "disclaimer": "仅供跟踪研究，不构成投资建议。Not investment advice.", "sources": {"Serenity": {"handle": "@aleabitoreddit", "user_id": "1940360837547565056"}, "Leto Bao": {"handle": "@leto_bao", "user_id": "1279731337578967040"}, "Leopold": {"handle": "@leopoldasch", "user_id": "2989966781", "note": "近7日及更长窗口均无帖"}, "Trump": {"handle": "@realDonaldTrump", "user_id": "25073877", "note": "近7日多为视频帖，无明确个股代码；Truth Social页面为JS渲染，未能抓取正文，暂仅X"}, "Warren Buffett": {"handle": "@WarrenBuffett", "user_id": "1364930179", "youtube": null, "primary": "Berkshire SEC filings / annual letters / occasional CNBC", "note": "X账号官方但基本停更（仅约10帖）；近窗主要靠13G/13F等披露，非社交发帖"}, "Ross Cameron": {"handle": "@WarriorTrading", "user_id": "3063418949", "youtube": "@DaytradeWarrior", "youtube_channel_id": "UCBayuhgYpKNbhJxfExYkPfA", "note": "@rosscameron 为僵尸号（约21粉）；官方X为@WarriorTrading；主阵地YouTube @DaytradeWarrior（约212万粉）。近窗X几乎无$TICKER，个股来自YouTube标题+Bobalor索引"}}, "gaps": ["Warren Buffett：@WarrenBuffett 长期停更；近14日无X发帖。窗口内可核对标的主要来自Berkshire 2026-10-07 LEN Schedule 13G/A；Q2 13F（2026-08-14）已超出~14日窗故未整表入库；10/14–10/15无新13G/13D", "Ross Cameron：官方X @WarriorTrading 10/14–10/15无帖。YouTube RSS 404；频道页可见新视频 2RozFNg-Z6I（标题+247% halt），字幕/描述被429拦截；AEHL由标题涨幅与当日停牌追踪交叉推断", "Leopold (@leopoldasch) 近窗仍无帖，0条提及", "Trump 10/14多为视频帖/治安议题，无$TICKER或明确美股点名；Truth Social未取到正文", "Leto Bao 10/14多为上海/新加坡税负与社保对比，无明确个股代码", "Serenity 10/14仅1条CPO澄清帖（AUO MicroLED路径）；原CPO主帖(2110315297374937103)API Not Found，疑删除", "AGLT尚未独立交易，价格空白", "SKHY用000660.KS韩元；SIVE用SIVE.ST瑞典克朗；AUO用2409.TW台币", "TEP.PA / WKL 等欧股报价仍不稳定", "涨跌为近似：用提及日或之前最近收盘 vs 现价，非精确盘中点价", "胜率统计需后续有足够持有期后再算，当前看板为占位", "小盘动量股（BIYA/SXTC/MNDR/AEHL等）波动极大，提及价为日收盘近似，盘中点价可能差一个数量级"]}, "mentions": [{"id": "ser-20261014-auo", "source": "Serenity", "ticker": "AUO", "company": "AU Optronics", "sector": "显示面板/光互连(CPO)", "stance": "bearish", "mentioned_at": "2026-10-14T11:36:18Z", "post_url": "https://x.com/aleabitoreddit/status/2110333876144881903", "quote_summary": "澄清CPO帖：AUO等提出的MicroLED+多模光纤进CPO方案，援引大立光董事长称“不太可能”落地、客户未当真；对CW激光更偏支持。对AUO该路径偏空/怀疑。", "price_at_mention": 36.25, "price_now": 36.25, "return_pct": 0.0, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "Yahoo代码2409.TW，台币计价", "company_zh": "友达光电"}, {"id": "ross-20261014-aehl", "source": "Ross Cameron", "ticker": "AEHL", "company": "Antelope Enterprise Holdings", "sector": "小盘动量/电商直播", "stance": "bullish", "mentioned_at": "2026-10-14T20:00:00Z", "post_url": "https://www.youtube.com/watch?v=2RozFNg-Z6I", "quote_summary": "YouTube《My Prediction On A Stock Halted Up +247%….》；与10/14 AEHL波动暂停时约+247%吻合（字幕/描述被YouTube拦截，代码按标题涨幅与当日停牌追踪交叉推断）。动量复盘语境偏多。", "price_at_mention": 8.55, "price_now": 11.49, "return_pct": 34.39, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "代码由视频标题+247%与StockTitan 10/14 AEHL LULD +247.37%交叉推断；YouTube正文不可用", "company_zh": "羚羊企业控股"}, {"id": "ser-20261013-skhy2", "source": "Serenity", "ticker": "SKHY", "company": "SK Hynix", "sector": "存储/HBM", "stance": "neutral", "mentioned_at": "2026-10-13T23:11:48Z", "post_url": "https://x.com/aleabitoreddit/status/2110146513766900019", "quote_summary": "猜测马斯克抨击内存因SKHY/三星大幅涨价；偏事实叙述。", "price_at_mention": 1443000.0, "price_now": 1419000.0, "return_pct": -1.66, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "Yahoo代码000660.KS", "company_zh": "SK海力士"}, {"id": "ser-20261013-nvda3", "source": "Serenity", "ticker": "NVDA", "company": "NVIDIA", "sector": "半导体/AI算力", "stance": "bullish", "mentioned_at": "2026-10-13T23:06:11Z", "post_url": "https://x.com/aleabitoreddit/status/2110145100085150052", "quote_summary": "称持有Agility仓位；NVDA与AMZN大力支持Agility，视为正面。", "price_at_mention": 228.52, "price_now": 221.3, "return_pct": -3.16, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "英伟达"}, {"id": "ser-20261013-amzn", "source": "Serenity", "ticker": "AMZN", "company": "Amazon", "sector": "云/超大规模算力", "stance": "bullish", "mentioned_at": "2026-10-13T23:06:11Z", "post_url": "https://x.com/aleabitoreddit/status/2110145100085150052", "quote_summary": "AMZN backing Agility，视为美国人形机器人项目正面信号。", "price_at_mention": 258.58, "price_now": 254.08, "return_pct": -1.74, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "亚马逊"}, {"id": "ser-20261013-aglt", "source": "Serenity", "ticker": "AGLT", "company": "Agility Robotics", "sector": "人形机器人(拟上市)", "stance": "bullish", "mentioned_at": "2026-10-13T22:56:23Z", "post_url": "https://x.com/aleabitoreddit/status/2110142633716965836", "quote_summary": "Agility经CCXI过SEC审阅，预计11月合并后以AGLT交易；看好美国纯人形机器人标的。", "price_at_mention": null, "price_now": null, "return_pct": null, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "AGLT尚未独立交易，价格留空", "company_zh": "Agility机器人"}, {"id": "ser-20261013-ccxi2", "source": "Serenity", "ticker": "CCXI", "company": "Churchill Capital Corp XI", "sector": "SPAC(拟合并Agility)", "stance": "bullish", "mentioned_at": "2026-10-13T22:56:23Z", "post_url": "https://x.com/aleabitoreddit/status/2110142633716965836", "quote_summary": "Agility通过CCXI上市路径；SEC S-4生效，股东会约11/2。", "price_at_mention": 11.16, "price_now": 10.83, "return_pct": -2.96, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "丘吉尔资本十一号"}, {"id": "ross-20261013-aixi", "source": "Ross Cameron", "ticker": "AIXI", "company": "XIAO-I", "sector": "AI软件/小盘动量", "stance": "bearish", "mentioned_at": "2026-10-13T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=UeNm0A-_3fE", "quote_summary": "近窗复盘多次提到AIXI交易亏损/走势不可持续，整体偏空（“red on squeeze”语境）。", "price_at_mention": 3.01, "price_now": 2.88, "return_pct": -4.32, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "小i机器人"}, {"id": "ser-20261013-ccxi", "source": "Serenity", "ticker": "CCXI", "company": "Churchill Capital Corp XI", "sector": "SPAC(拟合并Agility)", "stance": "bullish", "mentioned_at": "2026-10-13T09:30:54Z", "post_url": "https://x.com/aleabitoreddit/status/2109939928717308203", "quote_summary": "跟踪人形机器人拐点；提到CCXI(Agility)但称非当下股价论点。", "price_at_mention": 11.16, "price_now": 10.83, "return_pct": -2.96, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "丘吉尔资本十一号"}, {"id": "ser-20261013-nvda2", "source": "Serenity", "ticker": "NVDA", "company": "NVIDIA", "sector": "半导体/AI算力", "stance": "bullish", "mentioned_at": "2026-10-13T09:22:20Z", "post_url": "https://x.com/aleabitoreddit/status/2109937773440577755", "quote_summary": "人形机器人/Physical AI帖：引用NVDA CES预测与人形机器人加速。", "price_at_mention": 228.52, "price_now": 221.3, "return_pct": -3.16, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "英伟达"}, {"id": "ser-20261013-tsla", "source": "Serenity", "ticker": "TSLA", "company": "Tesla", "sector": "电动车/人形机器人", "stance": "bullish", "mentioned_at": "2026-10-13T09:22:20Z", "post_url": "https://x.com/aleabitoreddit/status/2109937773440577755", "quote_summary": "引用马斯克十年10亿人形机器人预测；看好具身智能时间表压缩。", "price_at_mention": 375.23, "price_now": 367.16, "return_pct": -2.15, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "特斯拉"}, {"id": "ser-20261013-lite3", "source": "Serenity", "ticker": "LITE", "company": "Lumentum", "sector": "光通信/激光器", "stance": "bullish", "mentioned_at": "2026-10-13T07:19:42Z", "post_url": "https://x.com/aleabitoreddit/status/2109906912989028547", "quote_summary": "LITE订到2029且开始谈2030；强调需求硬逻辑强过短期叙事。", "price_at_mention": 987.99, "price_now": 896.33, "return_pct": -9.28, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "朗美通"}, {"id": "ser-20261013-avgo3", "source": "Serenity", "ticker": "AVGO", "company": "Broadcom", "sector": "半导体", "stance": "bullish", "mentioned_at": "2026-10-13T06:53:38Z", "post_url": "https://x.com/aleabitoreddit/status/2109900353349300590", "quote_summary": "DBS会议材料：AVGO/INTC称AI芯片投资至少再高企2年，供给不足；为OpenAI估值辩护。", "price_at_mention": 357.31, "price_now": 346.25, "return_pct": -3.1, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "博通"}, {"id": "ser-20261013-intc", "source": "Serenity", "ticker": "INTC", "company": "Intel", "sector": "半导体", "stance": "bullish", "mentioned_at": "2026-10-13T06:53:38Z", "post_url": "https://x.com/aleabitoreddit/status/2109900353349300590", "quote_summary": "与AVGO一同表态：AI突破将使芯片投资至少再高2年。", "price_at_mention": 102.81, "price_now": 98.12, "return_pct": -4.56, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "英特尔"}, {"id": "ser-20261013-skhy", "source": "Serenity", "ticker": "SKHY", "company": "SK Hynix", "sector": "存储/HBM", "stance": "bearish", "mentioned_at": "2026-10-13T03:44:04Z", "post_url": "https://x.com/aleabitoreddit/status/2109852646484201736", "quote_summary": "对韩国市场SK海力士/三星暴跌表示难过；情绪偏空短期，但后文仍挺存储基本面。", "price_at_mention": 1443000.0, "price_now": 1419000.0, "return_pct": -1.66, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "Yahoo代码000660.KS，韩元计价", "company_zh": "SK海力士"}, {"id": "ser-20261013-avgo2", "source": "Serenity", "ticker": "AVGO", "company": "Broadcom", "sector": "半导体", "stance": "neutral", "mentioned_at": "2026-10-13T03:44:04Z", "post_url": "https://x.com/aleabitoreddit/status/2109852646484201736", "quote_summary": "初帖指责AVGO CEO给AI投资者浇冷水；后续长帖澄清是被媒体断章取义。", "price_at_mention": 357.31, "price_now": 346.25, "return_pct": -3.1, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "博通"}, {"id": "ser-20261012-cohr", "source": "Serenity", "ticker": "COHR", "company": "Coherent", "sector": "光通信/激光器", "stance": "bullish", "mentioned_at": "2026-10-12T23:42:00Z", "post_url": "https://x.com/aleabitoreddit/status/2109798495838425208", "quote_summary": "回复：否认激光过剩；LITE/COHR/SIVE仍享溢价，中国短期难冲击UHP激光。", "price_at_mention": 288.02, "price_now": 263.32, "return_pct": -8.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "相干公司"}, {"id": "ser-20261012-lite", "source": "Serenity", "ticker": "LITE", "company": "Lumentum", "sector": "光通信/激光器", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "长帖：LITE卖到2029、需求到2031；光器件超级周期2027-2028。", "price_at_mention": 995.41, "price_now": 896.33, "return_pct": -9.95, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "朗美通"}, {"id": "ser-20261012-mu", "source": "Serenity", "ticker": "MU", "company": "Micron Technology", "sector": "存储/内存", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "存储需求可见至2030-2031；认为短期波动后基本面仍强，记忆体风险收益最好。", "price_at_mention": 989.04, "price_now": 914.13, "return_pct": -7.57, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "美光科技"}, {"id": "ser-20261012-iren", "source": "Serenity", "ticker": "IREN", "company": "Iris Energy / IREN", "sector": "AI算力基础设施", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "Anthropic协议后仍下跌；认为过了融资窗口、接近收入拐点后市场会更关注（偏乐观）。", "price_at_mention": 34.8, "price_now": 30.56, "return_pct": -12.18, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Iris能源"}, {"id": "ser-20261012-nvda", "source": "Serenity", "ticker": "NVDA", "company": "NVIDIA", "sector": "半导体/AI算力", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "FY2028约70%收入增长且受供给约束；与AVGO/MRVL同属AI供应链龙头。", "price_at_mention": 226.32, "price_now": 221.3, "return_pct": -2.22, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "英伟达"}, {"id": "ser-20261012-avgo", "source": "Serenity", "ticker": "AVGO", "company": "Broadcom", "sector": "半导体", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "2027/2028约100%同比、供给约束增长；后续澄清CEO言论被媒体歪曲。", "price_at_mention": 354.73, "price_now": 346.25, "return_pct": -2.39, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "博通"}, {"id": "ser-20261012-mrvl", "source": "Serenity", "ticker": "MRVL", "company": "Marvell Technology", "sector": "半导体", "stance": "bullish", "mentioned_at": "2026-10-12T23:33:48Z", "post_url": "https://x.com/aleabitoreddit/status/2109789664622322081", "quote_summary": "FY2031指引上调至700-900亿美元；需求可见度高。", "price_at_mention": 265.86, "price_now": 245.28, "return_pct": -7.74, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "美满电子"}, {"id": "ross-20261012-mndr", "source": "Ross Cameron", "ticker": "MNDR", "company": "Mobile-health Network Solutions", "sector": "移动医疗/动量", "stance": "bullish", "mentioned_at": "2026-10-12T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=mr6KZk0AeQY", "quote_summary": "《We Just Had a 225% Short Squeeze…》窗口内将MNDR作为当日主要领涨/短挤标的强调，情绪偏多（日内动量）。", "price_at_mention": 3.04, "price_now": 1.12, "return_pct": -63.16, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Mobile-health"}, {"id": "ross-20261011-wff", "source": "Ross Cameron", "ticker": "WFF", "company": "WF Holding", "sector": "小盘制造/动量", "stance": "bearish", "mentioned_at": "2026-10-11T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=YofuBiECvyY", "quote_summary": "《Day Trading Watch List for Monday》：讨论WFF近期大涨后回落、周一未必适合继续交易，偏谨慎。", "price_at_mention": 12.29, "price_now": 0.175, "return_pct": -98.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "WF控股"}, {"id": "ser-20261010-axti", "source": "Serenity", "ticker": "AXTI", "company": "AXT Inc", "sector": "InP衬底", "stance": "bullish", "mentioned_at": "2026-10-10T13:46:03Z", "post_url": "https://x.com/aleabitoreddit/status/2108916977616179207", "quote_summary": "称2025年AXTI瓶颈论点基本验证；InP衬底威胁超大规模建设，关注提价空间。", "price_at_mention": 68.46, "price_now": 61.59, "return_pct": -10.04, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "AXT公司"}, {"id": "ser-20261010-sive2", "source": "Serenity", "ticker": "SIVE", "company": "Sivers Semiconductors", "sector": "光子/激光器", "stance": "bullish", "mentioned_at": "2026-10-10T13:14:12Z", "post_url": "https://x.com/aleabitoreddit/status/2108908962397786280", "quote_summary": "详述SIVE三大护城河：产能、认证（定制DFB）、技术；2027Q4约1亿+CW激光产能。", "price_at_mention": 30.04, "price_now": 26.12, "return_pct": -13.05, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "Yahoo代码SIVE.ST", "company_zh": "Sivers半导体"}, {"id": "ser-20261010-lite2", "source": "Serenity", "ticker": "LITE", "company": "Lumentum", "sector": "光通信/激光器", "stance": "bullish", "mentioned_at": "2026-10-10T12:41:48Z", "post_url": "https://x.com/aleabitoreddit/status/2108900808956039390", "quote_summary": "兴奋于LITE卖到2029；称AAOI是其最大仓位之一（非投资建议）。", "price_at_mention": 1103.35, "price_now": 896.33, "return_pct": -18.76, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "朗美通"}, {"id": "ser-20261010-aaoi2", "source": "Serenity", "ticker": "AAOI", "company": "Applied Optoelectronics", "sector": "光模块/激光器", "stance": "bullish", "mentioned_at": "2026-10-10T12:41:48Z", "post_url": "https://x.com/aleabitoreddit/status/2108900808956039390", "quote_summary": "明确称AAOI是当前最大仓位之一，看好2027产能爬坡未被定价。", "price_at_mention": 109.64, "price_now": 86.22, "return_pct": -21.36, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "应用光电"}, {"id": "ser-20261010-aaoi", "source": "Serenity", "ticker": "AAOI", "company": "Applied Optoelectronics", "sector": "光模块/激光器", "stance": "bullish", "mentioned_at": "2026-10-10T12:22:49Z", "post_url": "https://x.com/aleabitoreddit/status/2108896030326682074", "quote_summary": "调侃WSB百万仓位帖；认为市场低估激光护城河与2027Q2盈利拐点，暗示看好。", "price_at_mention": 109.64, "price_now": 86.22, "return_pct": -21.36, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "应用光电"}, {"id": "ross-20261009-biya", "source": "Ross Cameron", "ticker": "BIYA", "company": "Baiya International Group", "sector": "小盘HR科技/动量", "stance": "neutral", "mentioned_at": "2026-10-09T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=qpV3SY2OdTs", "quote_summary": "标题明确点名$BIYA：讨论约100%短挤及Nasdaq取消错误成交（≥$3.05）信息；对取消交易影响偏审慎，未作单向推荐。", "price_at_mention": 1.83, "price_now": 1.39, "return_pct": -24.04, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "佰亚国际"}, {"id": "ser-20261009-nvda", "source": "Serenity", "ticker": "NVDA", "company": "NVIDIA", "sector": "半导体/AI算力", "stance": "bullish", "mentioned_at": "2026-10-09T04:35:55Z", "post_url": "https://x.com/aleabitoreddit/status/2108416144428421459", "quote_summary": "LITE售罄主因NVDA锁定Greensboro产能；强调二阶供给含义。", "price_at_mention": 229.28, "price_now": 221.3, "return_pct": -3.48, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "英伟达"}, {"id": "ser-20261009-amd", "source": "Serenity", "ticker": "AMD", "company": "AMD", "sector": "半导体/AI算力", "stance": "neutral", "mentioned_at": "2026-10-09T04:35:55Z", "post_url": "https://x.com/aleabitoreddit/status/2108416144428421459", "quote_summary": "提到AMD等超大规模客户将被迫向其他激光供应商采购（需求侧含义，非单独看多AMD）。", "price_at_mention": 608.1, "price_now": 570.82, "return_pct": -6.13, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "超威半导体"}, {"id": "ser-20261009-lite", "source": "Serenity", "ticker": "LITE", "company": "Lumentum", "sector": "光通信/激光器", "stance": "bullish", "mentioned_at": "2026-10-09T04:20:16Z", "post_url": "https://x.com/aleabitoreddit/status/2108412203514925165", "quote_summary": "Lumentum CEO称已卖到近2029，需求可见到2030-2031；对光器件/激光供给极度看多。", "price_at_mention": 1103.35, "price_now": 896.33, "return_pct": -18.76, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "朗美通"}, {"id": "ser-20261009-sive", "source": "Serenity", "ticker": "SIVE", "company": "Sivers Semiconductors", "sector": "光子/激光器", "stance": "bullish", "mentioned_at": "2026-10-09T04:20:16Z", "post_url": "https://x.com/aleabitoreddit/status/2108412203514925165", "quote_summary": "LITE售罄背景下，看好具备产能爬坡的激光供应商Sivers等受益。", "price_at_mention": 30.04, "price_now": 26.12, "return_pct": -13.05, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "Yahoo代码SIVE.ST，瑞典克朗计价，涨跌幅按该市场计算", "company_zh": "Sivers半导体"}, {"id": "ser-20261009-aaoi", "source": "Serenity", "ticker": "AAOI", "company": "Applied Optoelectronics", "sector": "光模块/激光器", "stance": "bullish", "mentioned_at": "2026-10-09T04:20:16Z", "post_url": "https://x.com/aleabitoreddit/status/2108412203514925165", "quote_summary": "同帖：AAOI等有产能扩张的光器件商将受益于激光瓶颈。", "price_at_mention": 109.64, "price_now": 86.22, "return_pct": -21.36, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "应用光电"}, {"id": "ser-20261008-amzn2", "source": "Serenity", "ticker": "AMZN", "company": "Amazon", "sector": "云/超大规模算力", "stance": "bullish", "mentioned_at": "2026-10-08T19:26:53Z", "post_url": "https://x.com/aleabitoreddit/status/2108277973598232851", "quote_summary": "超大规模是AI建设最终出资方；AMZN/GOOGL财报显示ROI极具吸引力。", "price_at_mention": 254.06, "price_now": 254.08, "return_pct": 0.01, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "亚马逊"}, {"id": "ser-20261008-googl", "source": "Serenity", "ticker": "GOOGL", "company": "Alphabet", "sector": "云/搜索/AI", "stance": "bullish", "mentioned_at": "2026-10-08T19:26:53Z", "post_url": "https://x.com/aleabitoreddit/status/2108277973598232851", "quote_summary": "同上，GOOGL财报评论显示AI投资ROI很有吸引力。", "price_at_mention": 348.29, "price_now": 347.64, "return_pct": -0.19, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "谷歌/Alphabet"}, {"id": "ser-20261008-msft", "source": "Serenity", "ticker": "MSFT", "company": "Microsoft", "sector": "云/软件", "stance": "bullish", "mentioned_at": "2026-10-08T19:26:53Z", "post_url": "https://x.com/aleabitoreddit/status/2108277973598232851", "quote_summary": "MSFT称建设期仍可FCF为正；降低对手方风险担忧。", "price_at_mention": 522.61, "price_now": 533.69, "return_pct": 2.12, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "微软"}, {"id": "ser-20261008-aaoi3", "source": "Serenity", "ticker": "AAOI", "company": "Applied Optoelectronics", "sector": "光模块/激光器", "stance": "bullish", "mentioned_at": "2026-10-08T19:17:03Z", "post_url": "https://x.com/aleabitoreddit/status/2108275499772649882", "quote_summary": "供应链股不是泡沫；AAOI等相对远期增长估值偏低。", "price_at_mention": 105.9, "price_now": 86.22, "return_pct": -18.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "应用光电"}, {"id": "ser-20261008-aaoi", "source": "Serenity", "ticker": "AAOI", "company": "Applied Optoelectronics", "sector": "光模块/激光器", "stance": "bullish", "mentioned_at": "2026-10-08T19:04:17Z", "post_url": "https://x.com/aleabitoreddit/status/2108272287908860377", "quote_summary": "反驳OpenAI ARR媒体叙事会终结激光/内存短缺；点名AAOI与MU短缺仍在。", "price_at_mention": 105.9, "price_now": 86.22, "return_pct": -18.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "应用光电"}, {"id": "ser-20261008-mu", "source": "Serenity", "ticker": "MU", "company": "Micron Technology", "sector": "存储/内存", "stance": "bullish", "mentioned_at": "2026-10-08T19:04:17Z", "post_url": "https://x.com/aleabitoreddit/status/2108272287908860377", "quote_summary": "同上：媒体ARR新闻不会结束MU内存短缺。", "price_at_mention": 1035.84, "price_now": 914.13, "return_pct": -11.75, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "美光科技"}, {"id": "ser-20261008-ccxi", "source": "Serenity", "ticker": "CCXI", "company": "Churchill Capital Corp XI", "sector": "SPAC(拟合并Agility)", "stance": "bullish", "mentioned_at": "2026-10-08T08:27:00Z", "post_url": "https://x.com/aleabitoreddit/status/2108111907819499646", "quote_summary": "CCXI预计2026Q4上市；希望像OKLO般激发热情；称已加仓一些。", "price_at_mention": 11.04, "price_now": 10.83, "return_pct": -1.9, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "丘吉尔资本十一号"}, {"id": "leto-20261008-adbe", "source": "Leto Bao", "ticker": "ADBE", "company": "Adobe", "sector": "创意软件", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：创意软件，生成式AI直接替代产出，建议长期Put。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 241.05, "price_now": 240.68, "return_pct": -0.15, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Adobe"}, {"id": "leto-20261008-wix", "source": "Leto Bao", "ticker": "WIX", "company": "Wix", "sector": "建站/创意", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：建站/创意，同属生成式AI替代赛道。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 74.13, "price_now": 74.305, "return_pct": 0.24, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Wix"}, {"id": "leto-20261008-gety", "source": "Leto Bao", "ticker": "GETY", "company": "Getty Images", "sector": "素材库", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：素材库，生成式AI替代。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 0.05, "price_now": 0.0156, "return_pct": -68.8, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "盖蒂图片"}, {"id": "leto-20261008-sstk", "source": "Leto Bao", "ticker": "SSTK", "company": "Shutterstock", "sector": "素材库", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：素材库，生成式AI替代。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 4.43, "price_now": 4.04, "return_pct": -8.8, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Shutterstock"}, {"id": "leto-20261008-crm", "source": "Leto Bao", "ticker": "CRM", "company": "Salesforce", "sector": "SaaS", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：按席位收费SaaS，AI agent可绕过界面。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 227.8, "price_now": 235.95, "return_pct": 3.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "赛富时"}, {"id": "leto-20261008-docu", "source": "Leto Bao", "ticker": "DOCU", "company": "DocuSign", "sector": "SaaS", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：电子签名SaaS，AI替代逻辑。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 71.43, "price_now": 75.23, "return_pct": 5.32, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "DocuSign"}, {"id": "leto-20261008-team", "source": "Leto Bao", "ticker": "TEAM", "company": "Atlassian", "sector": "SaaS", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：协作SaaS，AI agent绕过界面。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 203.57, "price_now": 204.66, "return_pct": 0.54, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Atlassian"}, {"id": "leto-20261008-mndy", "source": "Leto Bao", "ticker": "MNDY", "company": "monday.com", "sector": "SaaS", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：monday.com协作SaaS。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 88.91, "price_now": 87.47, "return_pct": -1.62, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "monday.com"}, {"id": "leto-20261008-asan", "source": "Leto Bao", "ticker": "ASAN", "company": "Asana", "sector": "SaaS", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Asana协作SaaS。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 9.87, "price_now": 9.81, "return_pct": -0.61, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Asana"}, {"id": "leto-20261008-tri", "source": "Leto Bao", "ticker": "TRI", "company": "Thomson Reuters", "sector": "法律/信息", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：法律/信息研究服务。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 101.55, "price_now": 105.4, "return_pct": 3.79, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "汤森路透"}, {"id": "leto-20261008-relx", "source": "Leto Bao", "ticker": "RELX", "company": "RELX", "sector": "信息/法律服务", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：法律/信息研究服务。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 35.24, "price_now": 36.93, "return_pct": 4.8, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "励讯集团"}, {"id": "leto-20261008-wkl", "source": "Leto Bao", "ticker": "WKL", "company": "Wolters Kluwer", "sector": "信息/法律服务", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Wolters Kluwer，法律/信息。主张买长期Put而非追AI瓶颈股。", "price_at_mention": null, "price_now": 78.06, "return_pct": null, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "欧股/ADR价格未稳定获取，涨跌可能空白", "company_zh": "威科集团"}, {"id": "leto-20261008-it", "source": "Leto Bao", "ticker": "IT", "company": "Gartner", "sector": "研究咨询", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Gartner研究咨询。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 195.41, "price_now": 195.77, "return_pct": 0.18, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "高德纳"}, {"id": "leto-20261008-acn", "source": "Leto Bao", "ticker": "ACN", "company": "Accenture", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：IT外包/BPO，客服可被AI替代。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 208.36, "price_now": 214.96, "return_pct": 3.17, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "埃森哲"}, {"id": "leto-20261008-infy", "source": "Leto Bao", "ticker": "INFY", "company": "Infosys", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：IT外包。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 10.7, "price_now": 11.48, "return_pct": 7.29, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "印孚瑟斯"}, {"id": "leto-20261008-wit", "source": "Leto Bao", "ticker": "WIT", "company": "Wipro", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Wipro IT外包。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 1.67, "price_now": 1.8, "return_pct": 7.78, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "伟创力/Wipro"}, {"id": "leto-20261008-ctsh", "source": "Leto Bao", "ticker": "CTSH", "company": "Cognizant", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Cognizant IT外包。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 60.01, "price_now": 62.47, "return_pct": 4.1, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "高知特"}, {"id": "leto-20261008-epam", "source": "Leto Bao", "ticker": "EPAM", "company": "EPAM Systems", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：EPAM IT外包。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 113.86, "price_now": 114.63, "return_pct": 0.68, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "EPAM系统"}, {"id": "leto-20261008-glob", "source": "Leto Bao", "ticker": "GLOB", "company": "Globant", "sector": "IT外包", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Globant IT外包。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 37.05, "price_now": 36.87, "return_pct": -0.49, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Globant"}, {"id": "leto-20261008-cnxc", "source": "Leto Bao", "ticker": "CNXC", "company": "Concentrix", "sector": "客服/BPO", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "AI替代清单看空：Concentrix客服/BPO。主张买长期Put而非追AI瓶颈股。", "price_at_mention": 27.07, "price_now": 26.66, "return_pct": -1.51, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Concentrix"}, {"id": "leto-20261008-tep", "source": "Leto Bao", "ticker": "TEP.PA", "company": "Teleperformance", "sector": "客服/BPO", "stance": "bearish", "mentioned_at": "2026-10-08T04:11:16Z", "post_url": "https://x.com/leto_bao/status/2108047550469353734", "quote_summary": "客服中心名单；巴黎交易所代码TEP.PA，主张长期Put。", "price_at_mention": null, "price_now": 74.38, "return_pct": null, "last_checked": "2026-10-15T08:20:00+08:00", "price_note": "巴黎交易所代码，本次未取到可靠报价", "company_zh": "Teleperformance"}, {"id": "buff-20261007-len", "source": "Warren Buffett", "ticker": "LEN", "company": "Lennar", "sector": "住宅建筑", "stance": "bullish", "mentioned_at": "2026-10-08T01:47:30Z", "post_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526417254/0001193125-26-417254-index.html", "quote_summary": "Berkshire/巴菲特提交Lennar Class A Schedule 13G/A：合计受益持有约2603.4万股、约占12.5%（共享投票/处置权）；相对Q2 13F披露的约1311万股明显加仓。被动披露口径（13G），非社交媒体点评。", "price_note": "提及价取10/07收盘近似；披露事件日为09/30、提交日10/07", "price_at_mention": 76.13, "price_now": 73.53, "return_pct": -3.42, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "莱纳房产"}, {"id": "ross-20261007-sxtc", "source": "Ross Cameron", "ticker": "SXTC", "company": "China SXT Pharmaceuticals", "sector": "小盘医药/动量", "stance": "bullish", "mentioned_at": "2026-10-07T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=yVqfP2kFuuU", "quote_summary": "近窗YouTube复盘中SXTC为主要领涨/获利标的之一（与BIYA等同场动量）；Bobalor索引整体偏多。极高波动小盘，仅跟踪提及。", "price_at_mention": 2.83, "price_now": 0.0685, "return_pct": -97.58, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "中国SXT药业"}, {"id": "ross-20261006-vivk", "source": "Ross Cameron", "ticker": "VIVK", "company": "Vivakor", "sector": "小盘能源服务/动量", "stance": "bearish", "mentioned_at": "2026-10-06T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=FUA6a12nrKM", "quote_summary": "《Leading Gainer…》等复盘中提及VIVK：对冲高后回落/顶部影线表示不信任，偏谨慎看空续涨。", "price_at_mention": 4.8, "price_now": 1.65, "return_pct": -65.62, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Vivakor"}, {"id": "ross-20261006-xhg", "source": "Ross Cameron", "ticker": "XHG", "company": "XChange TEC", "sector": "小盘科技/动量", "stance": "bearish", "mentioned_at": "2026-10-06T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=FUA6a12nrKM", "quote_summary": "同视频窗口提及XHG：强调既往波动与当前交易条件不佳，偏谨慎/看空追高。", "price_at_mention": 2.38, "price_now": 1.85, "return_pct": -22.27, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "XChange TEC"}, {"id": "ross-20261006-jagx", "source": "Ross Cameron", "ticker": "JAGX", "company": "Jaguar Health", "sector": "生物科技/动量", "stance": "bearish", "mentioned_at": "2026-10-06T13:30:00Z", "post_url": "https://www.youtube.com/watch?v=FUA6a12nrKM", "quote_summary": "复盘提及JAGX极端波动与主题不匹配风险，对后续可交易性偏怀疑（看空追涨）。", "price_at_mention": 5.62, "price_now": 4.18, "return_pct": -25.62, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Jaguar Health"}, {"id": "ross-20261002-amod", "source": "Ross Cameron", "ticker": "AMOD", "company": "Alpha Modus Holdings", "sector": "小盘动量/科技", "stance": "bullish", "mentioned_at": "2026-10-02T16:00:00Z", "post_url": "https://www.youtube.com/watch?v=sz4wEOLtReg", "quote_summary": "YouTube《+300% Short Squeeze on \"Wild Card Friday\"》：对AMOD当日大幅短挤走势表达强烈兴奋/看多（日内动量，非长线）。", "price_at_mention": 3.49, "price_now": 1.39, "return_pct": -60.17, "last_checked": "2026-10-15T08:20:00+08:00", "company_zh": "Alpha Modus"}]};
+buildUI("内嵌离线数据");
+
+
+</script>
+</body>
+</html>

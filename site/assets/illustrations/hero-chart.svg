@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="areaUp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="areaAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity=".10"/>
+      <stop offset="55%" stop-color="#22c55e" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="220" rx="12" fill="url(#wash)"/>
+  <g stroke="#94a3b8" stroke-opacity=".22" stroke-width="1">
+    <line x1="36" y1="48" x2="608" y2="48"/>
+    <line x1="36" y1="88" x2="608" y2="88"/>
+    <line x1="36" y1="128" x2="608" y2="128"/>
+    <line x1="36" y1="168" x2="608" y2="168"/>
+  </g>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity=".55"
+    points="48,152 100,146 152,150 204,136 256,140 308,126 360,132 412,122 464,126 516,116 568,122 600,114"/>
+  <path fill="url(#areaAccent)" d="M48,164 L100,154 L152,158 L204,134 L256,142 L308,116 L360,124 L412,100 L464,112 L516,86 L568,94 L600,74 L600,200 L48,200 Z"/>
+  <polyline fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+    points="48,164 100,154 152,158 204,134 256,142 308,116 360,124 412,100 464,112 516,86 568,94 600,74"/>
+  <path fill="url(#areaUp)" d="M48,174 L120,162 L190,166 L260,144 L330,152 L400,122 L470,132 L540,102 L600,92 L600,200 L48,200 Z" opacity=".85"/>
+  <polyline fill="none" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity=".95"
+    points="48,174 120,162 190,166 260,144 330,152 400,122 470,132 540,102 600,92"/>
+  <circle cx="600" cy="74" r="4.8" fill="#3b82f6"/>
+  <circle cx="600" cy="74" r="9" fill="#3b82f6" opacity=".22"/>
+  <circle cx="600" cy="92" r="3.8" fill="#16a34a"/>
+  <!-- translucent KPI chips (theme-agnostic) -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">
+    <rect x="44" y="14" width="92" height="26" rx="8" fill="#3b82f6" fill-opacity=".14" stroke="#3b82f6" stroke-opacity=".35"/>
+    <text x="56" y="31" fill="#3b82f6">SPY +0.4%</text>
+    <rect x="146" y="14" width="100" height="26" rx="8" fill="#16a34a" fill-opacity=".14" stroke="#16a34a" stroke-opacity=".35"/>
+    <text x="158" y="31" fill="#16a34a">BTC +1.2%</text>
+    <rect x="256" y="14" width="96" height="26" rx="8" fill="#94a3b8" fill-opacity=".12" stroke="#94a3b8" stroke-opacity=".35"/>
+    <text x="268" y="31" fill="#64748b">GC −0.3%</text>
+  </g>
+</svg>

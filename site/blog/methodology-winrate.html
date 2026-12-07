@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="language" content="en" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="How gotempt scores directional calls: long and up, or short and down. Neutrals and missing prices are excluded. Not investment advice." />
+<link rel="canonical" href="https://gotempt.com/blog/methodology-winrate" />
+<link rel="alternate" hreflang="x-default" href="https://gotempt.com/blog/methodology-winrate" />
+<link rel="alternate" hreflang="en" href="https://gotempt.com/blog/methodology-winrate" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="gotempt" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:url" content="https://gotempt.com/blog/methodology-winrate" />
+<meta property="og:title" content="How win rate is calculated · gotempt" />
+<meta property="og:description" content="How gotempt scores directional calls: long and up, or short and down. Neutrals and missing prices are excluded. Not investment advice." />
+<meta property="article:published_time" content="2026-10-15T08:00:00+08:00" />
+<meta property="article:author" content="gotempt" />
+<meta property="og:image" content="https://gotempt.com/assets/illustrations/hero-home.jpg" />
+<meta property="og:image:alt" content="gotempt" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How win rate is calculated · gotempt" />
+<meta name="twitter:description" content="How gotempt scores directional calls: long and up, or short and down. Neutrals and missing prices are excluded. Not investment advice." />
+<meta name="twitter:image" content="https://gotempt.com/assets/illustrations/hero-home.jpg" />
+<meta name="theme-color" content="#0a0c10" />
+<title>How win rate is calculated · gotempt</title>
+<link rel="icon" href="../assets/logo.png?v=7" />
+<script>(function(){try{var k='gotempt-theme',s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=68" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://gotempt.com/blog/methodology-winrate#article",
+  "headline": "胜率怎么算",
+  "description": "gotempt 胜率怎么算，以及为什么数字容易偏。",
+  "datePublished": "2026-10-15T08:00:00+08:00",
+  "dateModified": "2026-10-15T08:00:00+08:00",
+  "author": {"@type": "Organization", "name": "gotempt", "url": "https://gotempt.com/"},
+  "publisher": {"@id": "https://gotempt.com/#organization"},
+  "mainEntityOfPage": "https://gotempt.com/blog/methodology-winrate",
+  "inLanguage": "zh-CN",
+  "keywords": ["胜率", "gotempt", "看多", "看空"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "胜率怎么计算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有涨跌数字的提及：看多且涨、或看空且跌，算对；其余有方向且有涨跌的算错。中性或没有价格的不进分母。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么整体胜率可能低于 50%？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "时间短、持有期没统一、看多挤在已经涨过的主题、或看空清单短期没兑现，都会压低。我们按账本如实算，不编更高数字。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "return_pct 准吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是盘中点价。一般是提及日附近收盘价，对账本生成时的现价；非美股有汇率和代码差异；未上市可能没价格。"
+      }
+    }
+  ]
+}
+</script>
+<script>
+(function(){try{var k='gotempt-lang',s=localStorage.getItem(k);var ok={zh:1,en:1,it:1,de:1,ja:1};var m={zh:'zh-CN',en:'en',it:'it',de:'de',ja:'ja'};document.documentElement.setAttribute('lang',ok[s]?m[s]:'en');}catch(e){document.documentElement.setAttribute('lang','en');}})();
+</script>
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js?v=68"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="site-logo" src="../assets/logo.png?v=7" alt="tempt">
+      <div class="titles">
+        <div class="brand-title">gotempt <span class="badge" data-i18n="badge.notes">笔记</span></div>
+        <div class="sub">方法</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Site navigation" data-i18n-aria="nav.aria">
+        <div class="nav-dropdown">
+          <button type="button"><span data-i18n="nav.cat">Categories</span> <span class="caret">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <div class="nav-flyout" role="none">
+              <a href="/categories/stocks" class="nav-flyout-parent" role="menuitem"><span data-i18n="nav.stocks">Stocks</span> <span class="caret">▸</span></a>
+              <div class="nav-flyout-menu" role="menu">
+                <a href="/categories/stocks?mkt=us" role="menuitem"><span data-i18n="nav.us">US</span></a>
+                <a href="/categories/stocks?mkt=ashare" role="menuitem"><span data-i18n="nav.ashare">A-shares</span></a>
+              </div>
+            </div>
+            <a href="/categories/futures" role="menuitem"><span data-i18n="nav.futures">Futures</span></a>
+            <a href="/categories/crypto" role="menuitem"><span data-i18n="nav.crypto">Bitcoin</span></a>
+          </div>
+        </div>
+        <a href="/influencers/"><span data-i18n="nav.influencers">Influencers</span></a>
+        <a href="/news/" class="active"><span data-i18n="nav.news">News</span></a>
+        <a href="/about"><span data-i18n="nav.about">About</span></a>
+      </nav>
+      <form class="header-search" action="/search" method="get" data-site-search>
+        <input type="search" name="q" placeholder="搜索" aria-label="Search" data-i18n-aria="search.aria" />
+        <button type="submit">⌕</button>
+      </form>
+      <div class="lang-switch" data-lang-switch role="group" aria-label="Language"></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="icon">🌙</span> 深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article" itemscope itemtype="https://schema.org/BlogPosting">
+    <p class="back-link"><a href="/">← 笔记</a> · <a href="/influencers/">在名人观察里核对 →</a></p>
+    <header>
+      <p class="article-meta">
+        <time datetime="2026-10-15" itemprop="datePublished">2026-10-15</time>
+        · <span itemprop="author">gotempt</span>
+        · 方法
+      </p>
+      <h1 itemprop="headline">胜率怎么算</h1>
+      <p class="lede" itemprop="description">「对」= 看多且事后涨，或看空且事后跌。中性和没有价格的<strong>不算</strong>。数字来自 ledger，不是宣传口径。以前对了不代表以后也对。</p>
+    </header>
+
+    <section aria-labelledby="def">
+      <h2 id="def">规则</h2>
+      <p>每条提及：</p>
+      <ol>
+        <li>读倾向（看多 / 看空 / 中性）和事后涨跌 <code>return_pct</code>。</li>
+        <li>没有有效涨跌 → 不计。</li>
+        <li>中性 → 不计（就算有涨跌）。</li>
+        <li>看多且涨、或看空且跌 → 对；否则 → 错。</li>
+        <li>来源胜率 = 该来源对 / (对+错)；整体同理。</li>
+      </ol>
+      <div class="callout">和 <a href="/influencers/">名人观察</a> 里用的规则一致。</div>
+    </section>
+
+    <section aria-labelledby="bias">
+      <h2 id="bias">数字为什么容易难看</h2>
+      <ul>
+        <li><strong>时间短：</strong>示例大约两周，看空可能还没兑现，看多主题可能已经回撤。</li>
+        <li><strong>来源不均：</strong>Serenity 条数往往远多于 Leopold / Trump，整体会被发得多的带着走。</li>
+        <li><strong>同一主题重复记：</strong>多篇激光供给帖会各算一条，不等于多个独立点子。</li>
+        <li><strong>抓取缺口：</strong>删帖、接口 404、字幕抓不到时写在说明里，不会偷偷抹掉。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">几句答疑</h2>
+      <h3>能不能改成「持有 5 个交易日再算」？</h3>
+      <p>可以，那是下一版的事。现在用「提及价 vs 账本生成时现价」凑合对一下，缺口会写在说明里。</p>
+      <h3>整体胜率低是不是名单没用？</h3>
+      <p>不一定。低本身也是信息：时机不对、主题太挤、或规则偏严。我选择把账本结果摆出来，不单挑好看的例子。</p>
+      <h3>最新数字看哪？</h3>
+      <p><a href="/influencers/">名人观察</a> 和 <code>data/ledger.json</code>；首页数字同源。</p>
+    </section>
+
+    <section aria-labelledby="cite">
+      <h2 id="cite">相关</h2>
+      <ul>
+        <li>数据：<code>ledger.json</code>（时间范围见 meta）</li>
+        <li><a href="/">首页</a> · <a href="/sources">来源</a></li>
+        <li><a href="/digest-2026-10-cpo-ai">最近主题</a> · <a href="/monitored-sources">我们在跟谁</a></li>
+      </ul>
+      <div class="warn-callout">不是投资建议。这是怎么算的说明，不推荐买卖任何证券。</div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div><div class="foot-brand"><strong>gotempt</strong></div><div>© 2026 · 不是投资建议</div></div>
+    <div><h4>继续读</h4><ul>
+      <li><a href="/digest-2026-10-cpo-ai">最近主题</a></li>
+      <li><a href="/influencers/">名人观察</a></li>
+    </ul></div>
+    <div><h4 data-i18n="foot.site">Site</h4><ul>
+      <li><a href="/">首页</a></li>
+      <li><a href="/sources">来源</a></li>
+      <li><a href="mailto:sylvia11ys@gmail.com"><span data-i18n="foot.contact">Contact</span></a></li>
+    </ul></div>
+  </div>
+</footer>
+</body>
+</html>
