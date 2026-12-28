@@ -757,6 +757,19 @@
     .doc .note { margin: 24px 0 8px; padding: 18px 24px; background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 10px; }
     .doc .note p { margin: 0; }
     .doc .note p + p { margin-top: 10px; }
+
+    .cov-status { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; vertical-align: middle; }
+    .cov-status.verified { background: #e7f4ea; color: #1d6b38; border: 1px solid #b7dcc2; }
+    .cov-status.partial { background: #fbf6ea; color: #8a5a10; border: 1px solid #e6d5ad; }
+    .cov-status.unverified { background: #f4f1f8; color: #5b5566; border: 1px solid #ddd4ea; }
+    .cov-summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+    .cov-summary span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: #faf8fc; border: 1px solid #e4deee; font-size: 16px; }
+    .matrix-table { overflow-x: auto; margin: 8px 0 28px; border: 1px solid #e4deee; border-radius: 12px; }
+    .matrix-table table { width: 100%; border-collapse: collapse; }
+    .matrix-table th { text-align: left; font-size: 15px; color: var(--purple-dark); background: #f4f1f8; padding: 12px 14px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .matrix-table td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; line-height: 1.5; vertical-align: top; }
+    .matrix-table tr:last-child td { border-bottom: 0; }
+    .matrix-table td.bank-name { font-weight: 600; color: var(--ink); white-space: nowrap; }
     .doc .related { margin-top: 40px; }
     @media (max-width: 720px) {
       .doc h3 { font-size: 21px; margin-top: 28px; }
@@ -785,138 +798,179 @@
     <div class="wrap">
       <p class="crumb"><a href="/">Converter</a> › Banks</p>
       <h1>Bank statement converter pages</h1>
-      <p class="intro">All banks listed on the homepage appear here. Listed banks are planned coverage, not confirmed support. Where a guide exists, open the bank page for steps, then convert on the homepage. The PDF is read in your browser and is not uploaded.</p>
+      <p class="intro">All banks listed on the homepage appear here. No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified. Where a guide exists, open the bank page for steps, then convert on the homepage. The PDF is read in your browser and is not uploaded.</p>
     </div>
   </div>
 
   <main class="doc">
     <article class="panel-doc">
+      <h2 id="matrix">Coverage matrix</h2>
+      <p>A bank is labeled verified only after a real statement PDF from that bank converts and the opening and closing balances reconcile. Fictional samples can support partial at most. This table covers the banks that have a guide page. Other listed names below are unverified.</p>
+      <div class="cov-summary" aria-label="Coverage counts">
+        <span><strong>0</strong> verified</span>
+        <span><strong>2</strong> partial</span>
+        <span><strong>62</strong> unverified</span>
+      </div>
+      <div class="matrix-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Bank</th>
+              <th>Status</th>
+              <th>Sample source</th>
+              <th>Balance reconcile</th>
+              <th>Public copy</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr><td class="bank-name"><a href="/banks/chase/">Chase</a></td><td><span class="cov-status partial">Partial</span></td><td><a href="/samples/us/chase-sample.pdf">/samples/us/chase-sample.pdf</a> (fictional)</td><td>Pass</td><td>Partial. The fictional Chase-labeled sample converted to 10 rows and the balances reconciled. That file is an educational template, not a Chase statement. A real Chase PDF has not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/monzo/">Monzo</a></td><td><span class="cov-status partial">Partial</span></td><td><a href="/samples/uk/monzo-sample.pdf">/samples/uk/monzo-sample.pdf</a> (fictional)</td><td>Pass</td><td>Partial. The fictional Monzo-labeled sample converted to 10 rows and the balances reconciled. That file is an educational template, not a Monzo statement. A real Monzo PDF has not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/axis-bank/">Axis Bank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/bank-of-america/">Bank of America</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/barclays/">Barclays</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/capital-one/">Capital One</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/citibank/">Citibank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/hdfc-bank/">HDFC Bank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/hsbc-uk/">HSBC UK</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/icici-bank/">ICICI Bank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/lloyds-bank/">Lloyds Bank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/natwest/">NatWest</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/revolut/">Revolut</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/santander-uk/">Santander UK</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/starling-bank/">Starling Bank</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/state-bank-of-india/">State Bank of India</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          <tr><td class="bank-name"><a href="/banks/wells-fargo/">Wells Fargo</a></td><td><span class="cov-status unverified">Unverified</span></td><td>None in repo</td><td>Not run</td><td>Unverified. No sample PDF for this bank is in the repository, so conversion and balance reconcile have not been tested.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Real Chase and Monzo statement PDFs are not in this repository, so those banks stay partial. The other guide pages have no sample PDF, so they stay unverified.</p>
+
       <h2>Listed banks</h2>
-      <p class="banks-note">Listed banks are planned coverage, not confirmed support. Pages below exist only for banks where a dedicated guide is available; other listed banks appear by name only until a page is added.</p>
+      <p class="banks-note">No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified. Pages below exist only for banks where a dedicated guide is available; other listed banks appear by name only until a page is added.</p>
       <h3>Americas</h3>
       <h4>Brazil <span class="meta">(3 banks)</span></h4>
       <ul>
-        <li>Banco do Brasil</li>
-        <li>Bradesco</li>
-        <li>Itaú Unibanco</li>
+        <li>Banco do Brasil <span class="cov-status unverified">Unverified</span></li>
+        <li>Bradesco <span class="cov-status unverified">Unverified</span></li>
+        <li>Itaú Unibanco <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Canada <span class="meta">(5 banks)</span></h4>
       <ul>
-        <li>BMO</li>
-        <li>CIBC</li>
-        <li>RBC</li>
-        <li>Scotiabank</li>
-        <li>TD Canada Trust</li>
+        <li>BMO <span class="cov-status unverified">Unverified</span></li>
+        <li>CIBC <span class="cov-status unverified">Unverified</span></li>
+        <li>RBC <span class="cov-status unverified">Unverified</span></li>
+        <li>Scotiabank <span class="cov-status unverified">Unverified</span></li>
+        <li>TD Canada Trust <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Mexico <span class="meta">(2 banks)</span></h4>
       <ul>
-        <li>Banorte</li>
-        <li>BBVA México</li>
+        <li>Banorte <span class="cov-status unverified">Unverified</span></li>
+        <li>BBVA México <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>United States <span class="meta">(13 banks)</span></h4>
       <ul>
-        <li>Ally Bank</li>
-        <li><a href="/banks/bank-of-america/">Bank of America statement to Excel</a></li>
-        <li><a href="/banks/capital-one/">Capital One statement to Excel</a></li>
-        <li><a href="/banks/chase/">Chase statement to Excel</a></li>
-        <li><a href="/banks/citibank/">Citibank statement to Excel</a></li>
-        <li>Navy Federal Credit Union</li>
-        <li>Payoneer</li>
-        <li>PNC Bank</li>
-        <li>SoFi</li>
-        <li>TD Bank (US)</li>
-        <li>Truist</li>
-        <li>U.S. Bank</li>
-        <li><a href="/banks/wells-fargo/">Wells Fargo statement to Excel</a></li>
+        <li>Ally Bank <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/bank-of-america/">Bank of America statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/capital-one/">Capital One statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/chase/">Chase statement to Excel</a> <span class="cov-status partial">Partial</span></li>
+        <li><a href="/banks/citibank/">Citibank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li>Navy Federal Credit Union <span class="cov-status unverified">Unverified</span></li>
+        <li>Payoneer <span class="cov-status unverified">Unverified</span></li>
+        <li>PNC Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>SoFi <span class="cov-status unverified">Unverified</span></li>
+        <li>TD Bank (US) <span class="cov-status unverified">Unverified</span></li>
+        <li>Truist <span class="cov-status unverified">Unverified</span></li>
+        <li>U.S. Bank <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/wells-fargo/">Wells Fargo statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h3>Europe</h3>
       <h4>France <span class="meta">(1 banks)</span></h4>
       <ul>
-        <li>BNP Paribas</li>
+        <li>BNP Paribas <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Germany <span class="meta">(1 banks)</span></h4>
       <ul>
-        <li>Deutsche Bank</li>
+        <li>Deutsche Bank <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Italy <span class="meta">(1 banks)</span></h4>
       <ul>
-        <li>UniCredit</li>
+        <li>UniCredit <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Netherlands <span class="meta">(1 banks)</span></h4>
       <ul>
-        <li>ING</li>
+        <li>ING <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Switzerland <span class="meta">(1 banks)</span></h4>
       <ul>
-        <li>UBS</li>
+        <li>UBS <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>United Kingdom <span class="meta">(11 banks)</span></h4>
       <ul>
-        <li><a href="/banks/barclays/">Barclays statement to Excel</a></li>
-        <li>Halifax</li>
-        <li><a href="/banks/hsbc-uk/">HSBC UK statement to Excel</a></li>
-        <li><a href="/banks/lloyds-bank/">Lloyds Bank statement to Excel</a></li>
-        <li><a href="/banks/monzo/">Monzo statement to Excel</a></li>
-        <li>Nationwide</li>
-        <li><a href="/banks/natwest/">NatWest statement to Excel</a></li>
-        <li><a href="/banks/revolut/">Revolut statement to Excel</a></li>
-        <li><a href="/banks/santander-uk/">Santander UK statement to Excel</a></li>
-        <li><a href="/banks/starling-bank/">Starling Bank statement to Excel</a></li>
-        <li>Wise</li>
+        <li><a href="/banks/barclays/">Barclays statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li>Halifax <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/hsbc-uk/">HSBC UK statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/lloyds-bank/">Lloyds Bank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/monzo/">Monzo statement to Excel</a> <span class="cov-status partial">Partial</span></li>
+        <li>Nationwide <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/natwest/">NatWest statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/revolut/">Revolut statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/santander-uk/">Santander UK statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/starling-bank/">Starling Bank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li>Wise <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h3>Asia</h3>
       <h4>India <span class="meta">(5 banks)</span></h4>
       <ul>
-        <li><a href="/banks/axis-bank/">Axis Bank statement to Excel</a></li>
-        <li><a href="/banks/hdfc-bank/">HDFC Bank statement to Excel</a></li>
-        <li><a href="/banks/icici-bank/">ICICI Bank statement to Excel</a></li>
-        <li>Kotak Mahindra Bank</li>
-        <li><a href="/banks/state-bank-of-india/">State Bank of India statement to Excel</a></li>
+        <li><a href="/banks/axis-bank/">Axis Bank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/hdfc-bank/">HDFC Bank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/icici-bank/">ICICI Bank statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
+        <li>Kotak Mahindra Bank <span class="cov-status unverified">Unverified</span></li>
+        <li><a href="/banks/state-bank-of-india/">State Bank of India statement to Excel</a> <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Malaysia <span class="meta">(2 banks)</span></h4>
       <ul>
-        <li>CIMB</li>
-        <li>Maybank</li>
+        <li>CIMB <span class="cov-status unverified">Unverified</span></li>
+        <li>Maybank <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Singapore <span class="meta">(3 banks)</span></h4>
       <ul>
-        <li>DBS</li>
-        <li>OCBC</li>
-        <li>UOB</li>
+        <li>DBS <span class="cov-status unverified">Unverified</span></li>
+        <li>OCBC <span class="cov-status unverified">Unverified</span></li>
+        <li>UOB <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h3>Africa</h3>
       <h4>Kenya <span class="meta">(2 banks)</span></h4>
       <ul>
-        <li>Equity Bank</li>
-        <li>KCB Bank</li>
+        <li>Equity Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>KCB Bank <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>Nigeria <span class="meta">(2 banks)</span></h4>
       <ul>
-        <li>Access Bank</li>
-        <li>Zenith Bank</li>
+        <li>Access Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>Zenith Bank <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>South Africa <span class="meta">(2 banks)</span></h4>
       <ul>
-        <li>Absa</li>
-        <li>Standard Bank</li>
+        <li>Absa <span class="cov-status unverified">Unverified</span></li>
+        <li>Standard Bank <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h3>Oceania</h3>
       <h4>Australia <span class="meta">(5 banks)</span></h4>
       <ul>
-        <li>ANZ</li>
-        <li>Commonwealth Bank</li>
-        <li>Macquarie Bank</li>
-        <li>National Australia Bank</li>
-        <li>Westpac</li>
+        <li>ANZ <span class="cov-status unverified">Unverified</span></li>
+        <li>Commonwealth Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>Macquarie Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>National Australia Bank <span class="cov-status unverified">Unverified</span></li>
+        <li>Westpac <span class="cov-status unverified">Unverified</span></li>
       </ul>
       <h4>New Zealand <span class="meta">(4 banks)</span></h4>
       <ul>
-        <li>ANZ New Zealand</li>
-        <li>ASB</li>
-        <li>BNZ</li>
-        <li>Westpac NZ</li>
+        <li>ANZ New Zealand <span class="cov-status unverified">Unverified</span></li>
+        <li>ASB <span class="cov-status unverified">Unverified</span></li>
+        <li>BNZ <span class="cov-status unverified">Unverified</span></li>
+        <li>Westpac NZ <span class="cov-status unverified">Unverified</span></li>
       </ul>
-
+      <div class="cta">
         <p>Have a PDF bank statement to convert?</p>
         <a class="btn btn-primary" href="/">Open the converter</a>
       </div>
