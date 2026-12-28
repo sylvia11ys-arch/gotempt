@@ -1,0 +1,92 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/index.html
+  Content-Type: text/html; charset=utf-8
+
+/404.html
+  Content-Type: text/html; charset=utf-8
+
+/js/*
+  Content-Type: text/javascript; charset=utf-8
+
+/vendor/*
+  Content-Type: text/javascript; charset=utf-8
+
+/banks.json
+  Content-Type: application/json; charset=utf-8
+
+/samples/*
+  Content-Type: application/pdf
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/og-image.png
+  Content-Type: image/png
+
+/favicon.ico
+  Content-Type: image/vnd.microsoft.icon
+
+/favicon.svg
+  Content-Type: image/svg+xml
+
+/blog
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/blog/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/about
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/about/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/disclaimer
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/disclaimer/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/privacy
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/privacy/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/terms
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/terms/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/banks
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/banks/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate

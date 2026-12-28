@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>PDF Bank Statement to Excel Converter | gotempt</title>
+  <meta name="description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://gotempt.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Statement Converter" />
+  <meta property="og:title" content="PDF Bank Statement to Excel Converter | gotempt" />
+  <meta property="og:description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <meta property="og:url" content="https://gotempt.com/" />
+  <meta property="og:image" content="https://gotempt.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bank statement to Excel" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PDF Bank Statement to Excel Converter | gotempt" />
+  <meta name="twitter:description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <meta name="twitter:image" content="https://gotempt.com/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://gotempt.com/#app",
+        "name": "Statement Converter",
+        "url": "https://gotempt.com/",
+        "description": "Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://gotempt.com/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is my bank statement uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is read and converted in your browser, and the file is not uploaded to a server." } },
+          { "@type": "Question", "name": "What does the Excel or CSV file contain?", "acceptedAnswer": { "@type": "Answer", "text": "One row per transaction, with the columns Date, Description, Debit, Credit and Balance. In the Excel file, dates are stored as dates and amounts as numbers." } },
+          { "@type": "Question", "name": "Does it work with every bank?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file." } },
+          { "@type": "Question", "name": "Is the converter free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The converter is free to use." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --purple: #5b3d8f;
+      --purple-dark: #432c6b;
+      --purple-soft: #f6f3fa;
+      --ink: #1d1a24;
+      --text: #2b2833;
+      --muted: #66616f;
+      --line: #dcd9e1;
+      --line-soft: #eceaef;
+      --head: #f6f5f7;
+      --red: #b23a3a;
+      --amber-bg: #fbf6ea;
+      --amber-line: #e6d5ad;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: #f5f3f8; color: var(--text); font-size: 15px; line-height: 1.5; }
+    a { color: var(--purple); }
+    button { font-family: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    h1, h2, h3 { color: var(--ink); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 16px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn-primary:hover { background: var(--purple-dark); border-color: var(--purple-dark); }
+    .btn-primary:disabled { background: #7a62a3; border-color: #7a62a3; color: #fff; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #b9b4c2; }
+    .btn-outline:hover { background: #f6f5f7; }
+    .btn-sm { min-height: 32px; padding: 0 12px; font-size: 13.5px; }
+    .btn:focus-visible, a:focus-visible, .drop:focus-within, .samples button:focus-visible { outline: 2px solid rgba(91,61,143,.45); outline-offset: 2px; }
+
+    /* header */
+    .nav { border-bottom: 1px solid #e4dfeb; background: #fff; }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; font-size: 16px; color: var(--ink); }
+    .brand .logo { width: 26px; height: 26px; border-radius: 5px; background: var(--purple); display: grid; place-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--text); }
+    .nav-links a:hover { color: var(--purple); text-decoration: underline; }
+
+    /* page title */
+    .page-head { padding: 28px 0 18px; }
+    h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; font-weight: 700; }
+    .lead { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    /* converter */
+    .block { padding: 0 0 36px; }
+    .panel { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .workspace { display: grid; grid-template-columns: 372px 1fr; }
+    .left { padding: 22px; border-right: 1px solid #ebe7f0; }
+    .drop { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 24px 16px 22px; border: 1.5px dashed #b3a3cd; border-radius: 8px; background: #f8f6fb; cursor: pointer; position: relative; transition: background .15s, border-color .15s; }
+    .drop:hover, .drop.drag { background: var(--purple-soft); border-color: var(--purple); }
+    .drop .icon { margin-bottom: 10px; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid #e1d9ee; display: grid; place-items: center; }
+    .drop strong { font-size: 15px; color: var(--ink); font-weight: 600; }
+    .drop .fmt { font-size: 12.5px; color: var(--muted); }
+    .drop .browse { margin-top: 12px; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 6px; background: #fff; color: var(--purple-dark); border: 1px solid var(--purple); font-size: 14px; font-weight: 600; }
+    .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .file-row { display: none; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border: 1px solid #e2dceb; border-radius: 6px; background: #f8f6fb; }
+    .file-row.show { display: flex; }
+    .ficon { flex: none; width: 32px; height: 32px; border-radius: 4px; background: #fff; border: 1px solid #e2dceb; color: var(--purple-dark); font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+    .fname { font-weight: 600; color: var(--ink); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fsize { font-size: 12.5px; color: var(--muted); }
+    .actions { display: flex; gap: 8px; margin-top: 14px; }
+    .actions .btn { flex: 1; }
+    .err { margin-top: 12px; padding: 9px 11px; border-radius: 6px; background: #fdf0f0; border: 1px solid #ecc9c9; color: #8f2d2d; font-size: 14px; }
+    .privacy { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+    .samples { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--muted); }
+    .samples button { background: none; border: 0; padding: 0 1px; color: var(--purple); font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+    .right { padding: 22px; min-width: 0; display: flex; flex-direction: column; }
+    .placeholder { flex: 1; display: flex; flex-direction: column; }
+    .ph-table { flex: 1; display: flex; flex-direction: column; }
+    .ph-table table { height: 100%; }
+    .ph-table tbody td { vertical-align: middle; }
+    .steps { display: none; }
+    .placeholder { border: 1px solid #e2dceb; border-radius: 8px; overflow: hidden; }
+    .ph-table { overflow-x: auto; }
+    .ph-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ph-table th { text-align: left; font-size: 13px; color: var(--purple-dark); background: #f4f1f8; padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .ph-table th.num { text-align: right; }
+    .ph-table td { padding: 28px 12px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* result */
+    .res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+    .res-status { display: none; }
+    .res-head h2 { margin: 0 0 2px; font-size: 19px; font-weight: 700; }
+    .res-sub { font-size: 14px; color: var(--muted); }
+    .res-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2px 0; }
+    .details dl { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 0; }
+    .details .drow { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; }
+    .details dt { color: var(--muted); font-size: 12.5px; }
+    .details dd { margin: 0; font-weight: 600; color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tx { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; }
+    .tx-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .tx-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    table.rows { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.rows th { text-align: left; font-size: 13px; color: var(--purple-dark); background: #f4f1f8; padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.rows td { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); color: var(--text); vertical-align: top; }
+    table.rows tbody tr:last-child td { border-bottom: 0; }
+    table.rows td.c-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.rows td.num, .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.rows td.c-out { color: var(--red); }
+    table.rows td.c-bal { font-weight: 600; color: var(--ink); }
+    table.rows td.num:empty::after { content: ""; }
+
+    .checks { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .checks .ck-label { display: block; padding: 9px 14px; font-size: 14px; font-weight: 600; color: var(--ink); background: #f4f1f8; border-bottom: 1px solid var(--line); }
+    .checks h3 { margin: 0; padding: 10px 14px 8px; font-size: 14px; font-weight: 400; color: var(--text); display: flex; align-items: center; gap: 7px; }
+    .checks h3 .dot { width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted); flex: none; }
+    .checks.ok h3 .dot { color: var(--purple-dark); }
+    .checks.warn h3 .dot { color: #a06b10; }
+    .checks.warn { border-color: var(--amber-line); }
+    .checks.warn .ck-label { background: var(--amber-bg); border-color: var(--amber-line); }
+    .ck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0 14px 6px; }
+    .ck-grid div { padding: 6px 12px 6px 0; min-width: 0; }
+    .ck-grid small { display: block; font-size: 12.5px; color: var(--muted); }
+    .ck-grid b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .ck-note { margin: 0; padding: 4px 14px 12px; font-size: 12.5px; color: var(--muted); }
+    .result-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 44px; }
+    .lower-grid { display: grid; gap: 20px; }
+    .lower-side { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .card { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 22px 24px 24px; box-shadow: 0 1px 2px rgba(43, 30, 66, .03); }
+    .card h2 { margin: 0 0 14px; font-size: 17px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid #eeeaf3; }
+    .how ol { margin: 0; padding-left: 22px; color: var(--text); font-size: 14.5px; }
+    .how li { margin: 0 0 8px; padding-left: 4px; }
+    .how li:last-child { margin-bottom: 0; }
+    .how li::marker { color: var(--purple); font-weight: 600; }
+    .about p { margin: 0 0 8px; font-size: 14.5px; }
+    .about dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; padding-top: 16px; border-top: 1px solid #eeeaf3; }
+    .about .qa { min-width: 0; }
+    .about dt { margin: 0 0 2px; font-weight: 600; color: var(--ink); font-size: 14.5px; }
+    .about dd { margin: 0; font-size: 14px; color: var(--text); }
+    .banks-sec h2 { margin-bottom: 6px; }
+    .banks-note { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .bank-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .bank-col h3 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+    .bank-col h3 span { white-space: nowrap; }
+    .bank-col h3 span:last-child { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+    .chips { font-size: 14px; line-height: 1.7; color: var(--text); }
+    .chip::after { content: ", "; }
+    .chip:last-child::after { content: ""; }
+
+    footer { border-top: 1px solid #e4dfeb; background: #fff; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; padding: 18px 0; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+    .brand, .nav-links a { white-space: nowrap; }
+    .workspace > *, .res-grid > * { min-width: 0; }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .left { border-right: 0; border-bottom: 1px solid #ebe7f0; }
+      .about dl { grid-template-columns: 1fr 1fr; }
+      .lower-side { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .lower-side { grid-template-columns: 1fr; }
+      .about dl { grid-template-columns: 1fr; gap: 12px; }
+      .bank-cols { grid-template-columns: 1fr; }
+      .card { padding: 18px 18px 20px; }
+      .lower { padding-bottom: 32px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 32px); }
+      .page-head { padding: 20px 0 14px; }
+      h1 { font-size: 24px; }
+      .left, .right { padding: 16px; }
+      .ph-table th { padding: 8px 6px; font-size: 12px; }
+      .ph-table table { table-layout: fixed; }
+      .details dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+      .details dd { white-space: normal; }
+      .ck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .result-actions .btn { flex: 1; }
+      .res-head { flex-wrap: wrap; }
+    }
+    @media (max-width: 340px) {
+      .ph-table th { padding: 8px 3px; font-size: 11px; }
+    }
+    @media (max-width: 380px) {
+      .nav .wrap { height: auto; min-height: 52px; padding: 8px 0; flex-wrap: wrap; }
+      .actions, .result-actions { flex-wrap: wrap; }
+      .actions .btn, .result-actions .btn { flex: 1 1 auto; }
+    }
+    @media (max-width: 560px) {
+      table.rows thead { display: block; background: #f4f1f8; border-bottom: 1px solid var(--line); }
+      table.rows thead tr { display: flex; flex-wrap: wrap; gap: 2px 0; padding: 8px 14px; }
+      table.rows thead th { display: inline; padding: 0; border: 0; background: transparent; font-size: 12.5px; text-align: left; }
+      table.rows thead th:not(:last-child)::after { content: "·"; margin: 0 8px; color: #a79cbb; font-weight: 400; }
+      table.rows, table.rows tbody, table.rows tr, table.rows td { display: block; width: 100%; }
+      table.rows tr { padding: 10px 14px; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: 1fr auto auto auto; gap: 2px 12px; }
+      table.rows tbody tr:last-child { border-bottom: 0; }
+      table.rows td { padding: 0; border: 0; }
+      table.rows td.c-date { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+      table.rows td.c-desc { grid-column: 1 / -1; font-weight: 600; color: var(--ink); margin-bottom: 4px; overflow-wrap: anywhere; }
+      table.rows td.num::before { display: block; content: attr(data-label); font-size: 11.5px; color: var(--muted); font-weight: 400; }
+      table.rows td.c-out { grid-column: 2; }
+      table.rows td.in { grid-column: 3; }
+      table.rows td.c-bal { grid-column: 4; }
+      table.rows td.num:empty::after { content: "–"; color: #aaa4b3; font-weight: 400; }
+    }
+
+    /* site pages and footer links */
+    .nav-links a[aria-current="page"] { color: var(--purple); font-weight: 600; }
+    footer .wrap { align-items: flex-start; }
+    .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--purple); text-decoration: underline; }
+    .doc { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 48px; }
+    .doc .crumb { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .doc .crumb a { text-decoration: none; }
+    .doc .crumb a:hover { text-decoration: underline; }
+    .doc h1 { font-size: 30px; margin: 0 0 8px; }
+    .doc .meta { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; }
+    .doc .intro { font-size: 16.5px; color: var(--text); }
+    .doc h2 { font-size: 20px; margin: 30px 0 8px; }
+    .doc p, .doc li { font-size: 15.5px; line-height: 1.65; }
+    .doc p { margin: 0 0 12px; }
+    .doc ol, .doc ul { margin: 0 0 12px; padding-left: 24px; }
+    .doc li { margin: 0 0 6px; }
+    .doc .panel-doc { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 26px 30px 30px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .doc .cta { margin: 28px 0 0; padding: 16px 18px; background: var(--purple-soft); border: 1px solid #e1d9ee; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .doc .cta p { margin: 0; }
+    .post-list { list-style: none; margin: 0; padding: 0; }
+    .post-list li { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 20px 24px; margin: 0 0 14px; }
+    .post-list h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-list h2 a { text-decoration: none; }
+    .post-list h2 a:hover { text-decoration: underline; }
+    .post-list p { margin: 0 0 6px; }
+    .post-list .meta { margin: 0; }
+    @media (max-width: 560px) {
+      .doc .panel-doc { padding: 20px 18px 22px; }
+      .doc h1 { font-size: 26px; }
+    }
+
+    /* site pages and footer links */
+    .nav-links a[aria-current="page"] { color: var(--purple); font-weight: 600; }
+    footer .wrap { align-items: flex-start; }
+    .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--purple); text-decoration: underline; }
+    .doc { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 48px; }
+    .doc .crumb { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .doc .crumb a { text-decoration: none; }
+    .doc .crumb a:hover { text-decoration: underline; }
+    .doc h1 { font-size: 30px; margin: 0 0 8px; }
+    .doc .meta { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; }
+    .doc .intro { font-size: 16.5px; color: var(--text); }
+    .doc h2 { font-size: 20px; margin: 30px 0 8px; }
+    .doc p, .doc li { font-size: 15.5px; line-height: 1.65; }
+    .doc p { margin: 0 0 12px; }
+    .doc ol, .doc ul { margin: 0 0 12px; padding-left: 24px; }
+    .doc li { margin: 0 0 6px; }
+    .doc .panel-doc { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 26px 30px 30px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .doc .cta { margin: 28px 0 0; padding: 16px 18px; background: var(--purple-soft); border: 1px solid #e1d9ee; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .doc .cta p { margin: 0; }
+    .post-list { list-style: none; margin: 0; padding: 0; }
+    .post-list li { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 20px 24px; margin: 0 0 14px; }
+    .post-list h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-list h2 a { text-decoration: none; }
+    .post-list h2 a:hover { text-decoration: underline; }
+    .post-list p { margin: 0 0 6px; }
+    .post-list .meta { margin: 0; }
+    @media (max-width: 640px) {
+      .nav .wrap { height: auto; min-height: 52px; padding: 10px 0; flex-wrap: wrap; row-gap: 6px; }
+      .nav-links { flex-wrap: wrap; gap: 6px 16px; }
+    }
+    @media (max-width: 560px) {
+      .doc .panel-doc { padding: 20px 18px 22px; }
+      .doc h1 { font-size: 26px; }
+    }
+
+    /* ===== spacious layout ===== */
+    body { font-size: 17px; line-height: 1.6; background: #f6f4f9; min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1 0 auto; }
+    .wrap { width: min(1240px, calc(100% - 96px)); }
+
+    /* header */
+    .nav { border-bottom: 1px solid #e6e0ee; }
+    .nav .wrap { height: 80px; }
+    .brand { font-size: 20px; gap: 12px; letter-spacing: -0.01em; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 9px; }
+    .brand .logo svg { width: 20px; height: 20px; }
+    .nav-links { gap: 36px; font-size: 16px; }
+    .nav-links a { padding: 6px 0; }
+
+    /* homepage title */
+    .page-head { padding: 72px 0 40px; }
+    .page-head h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 16px; }
+    .page-head .lead { font-size: 21px; line-height: 1.5; color: #4f4a59; max-width: 1000px; }
+
+    /* converter */
+    .block { padding-bottom: 64px; }
+    .panel { border-radius: 16px; box-shadow: 0 1px 2px rgba(43,30,66,.04), 0 18px 40px -24px rgba(43,30,66,.25); }
+    .workspace { grid-template-columns: 420px 1fr; }
+    .left { padding: 32px; }
+    .right { padding: 32px; }
+    .drop { padding: 44px 24px 40px; border-radius: 12px; gap: 6px; }
+    .drop .icon { width: 60px; height: 60px; margin-bottom: 14px; }
+    .drop .icon svg { width: 28px; height: 28px; }
+    .drop strong { font-size: 19px; }
+    .drop .fmt { font-size: 15px; }
+    .drop .browse { min-height: 44px; padding: 0 22px; font-size: 16px; margin-top: 18px; border-radius: 8px; }
+    .btn { min-height: 48px; padding: 0 24px; font-size: 16px; border-radius: 8px; }
+    .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+    .actions { margin-top: 20px; }
+    .privacy { font-size: 15px; margin-top: 16px; }
+    .samples { font-size: 16px; margin-top: 20px; padding-top: 20px; }
+    .samples button { font-size: 16px; }
+    .file-row { padding: 12px 14px; }
+    .fname { font-size: 16px; }
+    .fsize { font-size: 14px; }
+    .placeholder { border-radius: 12px; }
+    .ph-table table { font-size: 15px; }
+    .ph-table th { font-size: 14.5px; padding: 14px 18px; }
+    .ph-table td { font-size: 16px; }
+    .res-head h2 { font-size: 26px; }
+    .res-sub { font-size: 16px; }
+    .details dt { font-size: 14px; }
+    .details dd { font-size: 16px; }
+    .tx-head { padding: 14px 20px; }
+    .tx-head h3 { font-size: 17px; }
+    .count { font-size: 15px; }
+    table.rows { font-size: 15px; }
+    table.rows th { font-size: 14.5px; padding: 12px 16px; }
+    table.rows td { padding: 11px 16px; }
+    .checks .ck-label { font-size: 15px; padding: 12px 20px; }
+    .checks h3 { font-size: 16px; padding: 14px 20px 10px; }
+    .ck-grid { padding: 0 20px 8px; }
+    .ck-grid small { font-size: 14px; }
+    .ck-grid b { font-size: 18px; }
+    .ck-note { font-size: 14px; padding: 6px 20px 16px; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 88px; }
+    .lower-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+    .lower-side { display: block; }
+    .lower-side .card { height: 100%; }
+    .card { border-radius: 16px; padding: 36px 40px 40px; }
+    .card h2 { font-size: 26px; letter-spacing: -0.015em; margin: 0 0 22px; padding-bottom: 16px; }
+    .how ol { font-size: 17px; line-height: 1.6; padding-left: 26px; }
+    .how li { margin: 0 0 14px; }
+    .about p { font-size: 17px; line-height: 1.7; margin: 0 0 12px; }
+    .about dl { margin-top: 24px; padding-top: 24px; gap: 22px 48px; }
+    .about dt { font-size: 17px; margin-bottom: 4px; }
+    .about dd { font-size: 16px; line-height: 1.65; }
+
+    /* banks */
+    .banks-sec { grid-column: 1 / -1; }
+    .banks-sec h2 { margin-bottom: 8px; padding-bottom: 0; border-bottom: 0; }
+    .banks-note { font-size: 16px; margin: 0 0 28px; color: #5b5566; }
+    .continents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+    .continent { border: 1px solid #e8e3f0; border-radius: 12px; padding: 24px 28px 26px; background: #fcfbfe; }
+    .continent:first-child { grid-column: 1 / -1; }
+    .cont-name { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid #e3daf0; font-size: 22px; font-weight: 700; color: var(--purple-dark); letter-spacing: -0.01em; }
+    .cont-count { font-size: 15px; font-weight: 400; color: #6a6474; }
+    .countries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+    .continent:first-child .countries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .country h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
+    .country h4 span:last-child { font-size: 14px; font-weight: 400; color: #6a6474; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; line-height: 1.4; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid #ddd4ea; font-size: 15px; color: #2b2833; }
+    .chip::after { content: none; }
+
+    /* footer */
+    footer { margin-top: auto; }
+    footer .wrap { padding: 36px 0 40px; font-size: 15px; gap: 16px 32px; }
+    .foot-brand { gap: 4px; }
+    .foot-links { gap: 8px 26px; }
+
+    /* document pages */
+    .doc { width: min(920px, calc(100% - 96px)); padding: 72px 0 96px; }
+    .doc .crumb { font-size: 15px; margin-bottom: 18px; }
+    .doc h1 { font-size: 46px; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px; }
+    .doc .meta { font-size: 15.5px; margin-bottom: 28px; }
+    .doc .intro { font-size: 20px; line-height: 1.6; color: #3a3544; }
+    .doc h2 { font-size: 26px; letter-spacing: -0.01em; margin: 44px 0 12px; }
+    .doc p, .doc li { font-size: 18px; line-height: 1.75; }
+    .doc p { margin: 0 0 16px; }
+    .doc li { margin-bottom: 8px; }
+    .doc .panel-doc { border-radius: 16px; padding: 56px 64px 60px; box-shadow: 0 1px 2px rgba(43,30,66,.04), 0 18px 40px -24px rgba(43,30,66,.22); }
+    .doc .cta { margin-top: 44px; padding: 24px 28px; border-radius: 12px; }
+    .doc .cta p { font-size: 18px; }
+    .doc > h1 { margin-bottom: 14px; }
+    .post-list li { border-radius: 16px; padding: 36px 40px; }
+    .post-list h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.01em; }
+
+    /* 404 */
+    .notfound { text-align: center; padding: 120px 0 140px; }
+    .notfound h1 { font-size: 56px; letter-spacing: -0.025em; margin: 0 0 16px; }
+    .notfound p { font-size: 20px; color: #4f4a59; margin: 0 0 32px; }
+    .notfound .nf-links { margin-top: 28px; font-size: 16px; }
+    .notfound .nf-links a { margin: 0 10px; }
+
+    @media (max-width: 1000px) {
+      .lower-grid { grid-template-columns: 1fr; }
+      .continents { grid-template-columns: 1fr; }
+      .continent:first-child .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap, .doc { width: calc(100% - 40px); }
+      .nav .wrap { height: auto; min-height: 64px; }
+      .page-head { padding: 40px 0 24px; }
+      .page-head h1 { font-size: 36px; }
+      .page-head .lead { font-size: 18px; }
+      .left, .right { padding: 20px; }
+      .card { padding: 26px 22px 28px; }
+      .card h2 { font-size: 22px; }
+      .continent { padding: 20px 18px 22px; }
+      .countries, .continent:first-child .countries { grid-template-columns: 1fr; }
+      .doc { padding: 40px 0 56px; }
+      .doc h1 { font-size: 34px; }
+      .doc .intro { font-size: 18px; }
+      .doc h2 { font-size: 22px; margin-top: 34px; }
+      .doc p, .doc li { font-size: 17px; }
+      .doc .panel-doc { padding: 30px 22px 34px; }
+      .post-list li { padding: 24px 22px; }
+      .post-list h2 { font-size: 23px; }
+      .notfound { padding: 72px 0 88px; }
+      .notfound h1 { font-size: 38px; }
+    }
+
+    /* ===== grand redesign v2 ===== */
+    :root { --deep: #3b2663; --deep-2: #4a3178; --serif: Georgia, "Times New Roman", "Nimbus Roman", serif; }
+    body { background: #fff; color: #2b2833; font-size: 18px; }
+    .wrap { width: min(1320px, calc(100% - 112px)); }
+
+    /* header: deep purple band */
+    .nav { background: var(--deep); border-bottom: 0; }
+    .nav .wrap { height: 104px; }
+    .brand { color: #fff; font-size: 24px; gap: 14px; letter-spacing: -0.005em; }
+    .brand .logo { width: 46px; height: 46px; border-radius: 11px; background: #fff; }
+    .brand .logo svg { width: 26px; height: 26px; stroke: var(--deep); }
+    .nav-links { gap: 44px; font-size: 18px; }
+    .nav-links a { color: #e6def2; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+
+    /* homepage hero */
+    .page-head { background: var(--deep); padding: 84px 0 200px; }
+    .page-head h1 { font-family: var(--serif); font-weight: 700; font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: #fff; margin: 0 0 24px; }
+    .page-head .lead { font-size: 25px; line-height: 1.45; color: #ddd3ee; max-width: 1000px; }
+    .block { margin-top: -132px; padding-bottom: 96px; background: transparent; }
+    .panel { border-radius: 20px; border: 1px solid #e4deee; box-shadow: 0 30px 70px -30px rgba(35, 20, 64, .45); }
+    .workspace { grid-template-columns: 460px 1fr; }
+    .left, .right { padding: 40px; }
+    .drop { padding: 56px 28px 50px; border-radius: 14px; }
+    .drop strong { font-size: 21px; }
+    .drop .fmt { font-size: 16px; }
+    .btn { min-height: 54px; font-size: 17px; border-radius: 9px; }
+    .placeholder { border-radius: 14px; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 112px; }
+    .lower-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; }
+    .card { border-radius: 20px; padding: 48px 52px 52px; border-color: #e4deee; background: #fff; box-shadow: 0 1px 2px rgba(43,30,66,.03), 0 20px 44px -32px rgba(43,30,66,.28); }
+    .card h2 { font-family: var(--serif); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 28px; padding-bottom: 20px; }
+    .how ol { font-size: 19px; line-height: 1.6; }
+    .how li { margin-bottom: 18px; }
+    .about p { font-size: 19px; line-height: 1.7; }
+    .about dt { font-size: 19px; }
+    .about dd { font-size: 17.5px; line-height: 1.65; }
+    .about dl { gap: 28px 56px; margin-top: 32px; padding-top: 32px; }
+
+    /* banks */
+    .banks-sec h2 { margin-bottom: 10px; }
+    .banks-note { font-size: 18px; margin-bottom: 36px; }
+    .continents { gap: 32px; }
+    .continent { padding: 32px 36px 34px; border-radius: 16px; background: #faf8fc; }
+    .cont-name { font-family: var(--serif); font-size: 30px; margin-bottom: 24px; padding-bottom: 16px; }
+    .cont-count { font-family: var(--sans); font-size: 16px; }
+    .countries { gap: 26px 36px; }
+    .country h4 { font-size: 18px; margin-bottom: 12px; }
+    .country h4 span:last-child { font-size: 15px; }
+    .chip { font-size: 16px; padding: 8px 15px; }
+    .chips { gap: 10px; }
+
+    /* footer */
+    footer { background: var(--deep); border-top: 0; color: #d9d0e8; }
+    footer .wrap { padding: 56px 0 60px; font-size: 16px; color: #d9d0e8; }
+    .foot-brand span:first-child { color: #fff; font-size: 18px; font-weight: 600; }
+    .foot-links a { color: #e6def2; }
+    .foot-links a:hover { color: #fff; }
+    .foot-links { font-size: 17px; gap: 10px 32px; }
+
+    /* document pages: purple title band + wide reading column */
+    .page-banner { background: var(--deep); color: #fff; padding: 80px 0 88px; }
+    .page-banner .wrap { width: min(1120px, calc(100% - 112px)); }
+    .page-banner h1 { font-family: var(--serif); font-weight: 700; font-size: 68px; line-height: 1.08; letter-spacing: -0.02em; color: #fff; margin: 0 0 22px; }
+    .page-banner .intro { font-size: 23px; line-height: 1.55; color: #ddd3ee; margin: 0; max-width: 900px; }
+    .page-banner .intro a { color: #fff; }
+    .page-banner .meta { font-size: 17px; color: #cfc3e4; margin: 22px 0 0; }
+    .page-banner .crumb { font-size: 17px; color: #cfc3e4; margin: 0 0 22px; }
+    .page-banner .crumb a { color: #e6def2; }
+    .doc { width: min(1120px, calc(100% - 112px)); padding: 80px 0 120px; }
+    .doc .panel-doc { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+    .doc h2 { font-family: var(--serif); font-size: 34px; margin: 60px 0 16px; letter-spacing: -0.005em; }
+    .doc h2:first-child { margin-top: 0; }
+    .doc p, .doc li { font-size: 20px; line-height: 1.75; }
+    .doc p { margin-bottom: 18px; }
+    .doc li { margin-bottom: 10px; }
+    .doc .cta { margin-top: 72px; padding: 36px 44px; border-radius: 16px; background: #f4f0fa; }
+    .doc .cta p { font-size: 21px; font-weight: 600; color: var(--ink); }
+
+    /* blog list */
+    .blog-main { padding: 88px 0 140px; }
+    .blog-main .wrap { width: min(1120px, calc(100% - 112px)); }
+    .post-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 48px; padding: 52px 56px; border-radius: 20px; border: 1px solid #e4deee; box-shadow: 0 20px 44px -32px rgba(43,30,66,.3); }
+    .post-list .meta { font-size: 17px; color: #5b5566; padding-top: 10px; border-top: 3px solid var(--purple); align-self: start; }
+    .post-list h2 { font-family: var(--serif); font-size: 40px; line-height: 1.15; margin: 0 0 18px; }
+    .post-list p { font-size: 20px; line-height: 1.7; margin: 0 0 24px; }
+    .post-more { display: inline-flex; align-items: center; font-size: 18px; font-weight: 600; color: var(--purple); text-decoration: none; }
+    .post-more:hover { text-decoration: underline; }
+
+    /* 404 */
+    .notfound { text-align: left; padding: 0; }
+    main.notfound { background: var(--deep); width: 100%; max-width: none; }
+    .notfound .wrap { padding: 120px 0 150px; }
+    .notfound h1 { font-family: var(--serif); font-size: 84px; color: #fff; margin-bottom: 22px; }
+    .notfound p { font-size: 23px; color: #ddd3ee; }
+    .notfound .btn-primary { background: #fff; color: var(--deep); border-color: #fff; }
+    .notfound .btn-primary:hover { background: #efe9f7; }
+    .notfound .nf-links { font-size: 18px; }
+    .notfound .nf-links a { color: #fff; margin: 0 18px 0 0; }
+
+    @media (max-width: 1000px) {
+      .lower-grid { grid-template-columns: 1fr; }
+      .continents { grid-template-columns: 1fr; }
+      .post-list li { grid-template-columns: 1fr; gap: 20px; }
+      .post-list .meta { border-top: 0; padding-top: 0; }
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .wrap, .doc, .page-banner .wrap, .blog-main .wrap { width: calc(100% - 40px); }
+      .nav .wrap { height: auto; min-height: 76px; padding: 12px 0; }
+      .brand { font-size: 20px; }
+      .brand .logo { width: 38px; height: 38px; }
+      .nav-links { gap: 8px 20px; font-size: 16px; }
+      .page-head { padding: 48px 0 120px; }
+      .page-head h1 { font-size: 46px; }
+      .page-head .lead { font-size: 19px; }
+      .block { margin-top: -80px; padding-bottom: 56px; }
+      .left, .right { padding: 20px; }
+      .card { padding: 30px 22px 32px; }
+      .card h2 { font-size: 28px; }
+      .continent { padding: 22px 18px 24px; }
+      .cont-name { font-size: 25px; }
+      .page-banner { padding: 48px 0 52px; }
+      .page-banner h1 { font-size: 40px; }
+      .page-banner .intro { font-size: 19px; }
+      .doc { padding: 44px 0 72px; }
+      .doc h2 { font-size: 27px; margin-top: 40px; }
+      .doc p, .doc li { font-size: 18px; }
+      .doc .cta { padding: 24px 22px; margin-top: 44px; }
+      .blog-main { padding: 44px 0 72px; }
+      .post-list li { padding: 28px 22px; }
+      .post-list h2 { font-size: 28px; }
+      .post-list p { font-size: 18px; }
+      .notfound .wrap { padding: 72px 0 88px; }
+      .notfound h1 { font-size: 46px; }
+      .notfound p { font-size: 19px; }
+      footer .wrap { padding: 40px 0 44px; }
+    }
+
+    /* grand fix v2 */
+    .post-list li { grid-template-columns: minmax(0, 1fr) 220px; }
+    .post-list li > h2, .post-list li > p:not(.meta), .post-list li > div { grid-column: 1; }
+    .post-list li > .meta { grid-column: 2; grid-row: 1 / span 4; }
+    .page-banner .intro { max-width: 1040px; }
+    @media (max-width: 1000px) {
+      .post-list li { grid-template-columns: 1fr; }
+      .post-list li > .meta { grid-column: 1; grid-row: auto; order: -1; }
+    }
+
+    /* ===== globe + country picker ===== */
+    .page-head { position: relative; overflow: hidden; padding: 72px 0 230px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #efe9f8; font-size: 16px; letter-spacing: .02em; }
+    .hero-kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #c9b3f2; box-shadow: 0 0 0 4px rgba(201,179,242,.22); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 12px; font-size: 18px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
+    .hero-btn:hover { transform: translateY(-1px); }
+    .hero-btn.solid { background: #fff; color: var(--deep); }
+    .hero-btn.ghost { border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
+    .hero-btn.ghost:hover { background: rgba(255,255,255,.1); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 44px 0 0; padding: 0; list-style: none; }
+    .hero-stats li { color: #d6cbe8; font-size: 16px; }
+    .hero-stats b { display: block; font-family: var(--serif); font-size: 40px; line-height: 1.1; color: #fff; font-weight: 700; }
+    .globe-stage { position: relative; height: 520px; display: flex; align-items: center; justify-content: center; }
+    .globe-stage::before { content: ""; position: absolute; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(168,132,235,.38) 0%, rgba(120,86,190,.14) 42%, rgba(59,38,99,0) 70%); }
+    .globe-stage::after { content: ""; position: absolute; bottom: 6px; width: 380px; height: 46px; border-radius: 50%; background: radial-gradient(ellipse, rgba(12,6,28,.55), rgba(12,6,28,0) 70%); filter: blur(4px); }
+    #globe { position: relative; z-index: 1; width: 500px; height: 500px; cursor: grab; touch-action: pan-y; }
+    #globe:active { cursor: grabbing; }
+    .globe-hint { position: absolute; z-index: 2; right: 8px; bottom: 18px; font-size: 14px; color: #cfc3e4; }
+    .orbit { position: absolute; z-index: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; }
+    .orbit.o1 { width: 600px; height: 600px; }
+    .orbit.o2 { width: 720px; height: 250px; transform: rotate(-18deg); border-color: rgba(255,255,255,.18); }
+
+    /* picker section */
+    .picker-sec { position: relative; margin-top: -150px; padding: 0 0 40px; }
+    .picker { background: #fff; border: 1px solid #e4deee; border-radius: 24px; box-shadow: 0 30px 70px -30px rgba(35, 20, 64, .45); overflow: hidden; }
+    .picker-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 48px 56px 32px; }
+    .picker-head h2 { font-family: var(--serif); font-size: 44px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.01em; color: var(--ink); }
+    .picker-head p { margin: 0; font-size: 18px; color: #5b5566; }
+    .picker-search { position: relative; flex: 0 0 380px; }
+    .picker-search input { width: 100%; height: 60px; padding: 0 20px 0 54px; border: 1.5px solid #d9d1e6; border-radius: 14px; font: inherit; font-size: 17px; color: var(--ink); background: #faf8fc; box-sizing: border-box; }
+    .picker-search input:focus { outline: 3px solid rgba(91,61,143,.25); border-color: var(--purple); background: #fff; }
+    .picker-search svg { position: absolute; left: 18px; top: 18px; width: 24px; height: 24px; stroke: #6f6680; }
+    .search-results { position: absolute; z-index: 5; left: 0; right: 0; top: 68px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid #e0d8ec; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(35,20,64,.4); max-height: 340px; overflow: auto; }
+    .search-results li button { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 16px; text-align: left; cursor: pointer; color: var(--ink); }
+    .search-results li button:hover, .search-results li button:focus-visible { background: #f1ecf8; outline: none; }
+    .search-results li button span:last-child { color: #6a6474; font-size: 14.5px; white-space: nowrap; }
+    .search-results li.none { padding: 12px 14px; color: #6a6474; font-size: 16px; }
+    .steps { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 340px) minmax(0, 1fr); border-top: 1px solid #ece7f3; }
+    .step { padding: 32px 32px 40px; min-width: 0; }
+    .step + .step { border-left: 1px solid #ece7f3; }
+    .step-label { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6a5a86; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 15px; letter-spacing: 0; }
+    .region-list, .country-list { display: flex; flex-direction: column; gap: 10px; }
+    .region-btn, .country-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 12px 20px; border: 1.5px solid #e3dced; border-radius: 14px; background: #fff; font: inherit; font-size: 19px; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; box-sizing: border-box; }
+    .region-btn:hover, .country-btn:hover { border-color: #b9a6da; background: #faf8fd; }
+    .region-btn:focus-visible, .country-btn:focus-visible, .hero-btn:focus-visible { outline: 3px solid #b79bea; outline-offset: 2px; }
+    .region-btn small, .country-btn small { font-size: 14.5px; color: #6a6474; white-space: nowrap; }
+    .region-btn[aria-selected="true"] { background: var(--deep); border-color: var(--deep); color: #fff; box-shadow: 0 12px 26px -14px rgba(59,38,99,.8); }
+    .region-btn[aria-selected="true"] small { color: #d9cdef; }
+    .country-btn[aria-pressed="true"] { background: #f1ebfa; border-color: var(--purple); color: var(--purple-dark); font-weight: 600; box-shadow: inset 5px 0 0 var(--purple); }
+    .country-btn[aria-pressed="true"] small { color: var(--purple); }
+    .country-btn .tick { display: none; }
+    .country-btn[aria-pressed="true"] .tick { display: inline; }
+    .result-card { border-radius: 18px; background: linear-gradient(160deg, #f7f3fc 0%, #efe8f8 100%); border: 1px solid #e2d8f0; padding: 30px 32px 32px; min-height: 300px; box-sizing: border-box; }
+    .result-crumb { margin: 0 0 6px; font-size: 16px; color: #6a5a86; }
+    .result-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 22px; font-family: var(--serif); font-size: 36px; line-height: 1.15; color: var(--deep); }
+    .result-title small { font-family: var(--sans); font-size: 16px; color: #6a6474; font-weight: 400; }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .bank-grid li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid #e0d6ee; border-radius: 12px; font-size: 17px; color: var(--ink); box-shadow: 0 1px 2px rgba(43,30,66,.04); overflow-wrap: anywhere; }
+    .bank-grid li.hit { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,61,143,.18); }
+    .bank-grid li[role="button"] { cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+    .bank-grid li[role="button"]:hover { border-color: #b9a6da; background: #faf8fd; }
+    .bank-grid li[role="button"]:focus-visible { outline: 3px solid #b79bea; outline-offset: 2px; }
+    .bank-grid li.selected { border-color: var(--deep); background: #f1ebfa; box-shadow: 0 0 0 3px rgba(59,38,99,.22); font-weight: 600; }
+    .bank-grid li.selected::after { content: "\2713"; margin-left: auto; color: var(--deep); font-weight: 700; }
+    .chips .chip[role="button"] { cursor: pointer; font-family: inherit; }
+    .chips .chip[role="button"]:hover { border-color: #b9a6da; background: #faf8fd; }
+    .chips .chip[role="button"]:focus-visible { outline: 3px solid #b79bea; outline-offset: 2px; }
+    .chips .chip.selected { border-color: var(--deep); background: var(--deep); color: #fff; }
+    #workspace { scroll-margin-top: 16px; }
+    .selected-bank { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 8px 14px; border-radius: 999px; background: #f1ebfa; border: 1px solid #d9cbee; color: var(--deep); font-size: 16px; font-weight: 600; }
+    .bank-mono { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--deep); color: #fff; font-weight: 700; font-size: 15px; }
+    .result-note { margin: 22px 0 0; font-size: 15.5px; color: #5b5566; }
+    .picker-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 56px; border-top: 1px solid #ece7f3; background: #fbf9fd; font-size: 16px; color: #5b5566; }
+    .picker-foot a { color: var(--purple); font-weight: 600; text-decoration: none; }
+    .picker-foot a:hover { text-decoration: underline; }
+    .all-banks { margin-top: 28px; }
+    .all-banks > summary { cursor: pointer; font-size: 18px; font-weight: 600; color: var(--purple-dark); padding: 8px 0; }
+    .all-banks[open] > summary { margin-bottom: 20px; }
+    .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (prefers-reduced-motion: no-preference) {
+      .result-card.swap { animation: swapIn .28s ease-out; }
+      @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    }
+    @media (max-width: 1100px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 400px; }
+      .globe-stage { height: 420px; }
+      #globe { width: 400px; height: 400px; }
+      .orbit.o1 { width: 470px; height: 470px; } .orbit.o2 { width: 560px; height: 200px; }
+      .steps { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+      .step-banks { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid #ece7f3; }
+      .picker-head { flex-direction: column; align-items: stretch; }
+      .picker-search { flex-basis: auto; }
+    }
+    @media (max-width: 860px) {
+      .page-head { padding: 44px 0 190px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+      .globe-stage { height: 340px; }
+      #globe { width: 320px; height: 320px; }
+      .globe-stage::before { width: 420px; height: 420px; }
+      .orbit.o1 { width: 380px; height: 380px; } .orbit.o2 { width: 440px; height: 150px; }
+      .globe-stage::after { width: 250px; }
+      .globe-hint { display: none; }
+      .hero-stats { gap: 12px 28px; margin-top: 30px; }
+      .hero-stats b { font-size: 32px; }
+      .picker-sec { margin-top: -130px; }
+      .picker-head { padding: 32px 22px 24px; }
+      .picker-head h2 { font-size: 32px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { padding: 24px 22px 28px; }
+      .step + .step { border-left: 0; border-top: 1px solid #ece7f3; }
+      .region-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+      .region-btn { width: auto; flex: 1 1 auto; min-height: 52px; padding: 10px 16px; font-size: 17px; }
+      .region-btn small { display: none; }
+      .country-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .country-btn { min-height: 56px; padding: 10px 14px; font-size: 16.5px; }
+      .country-btn small { font-size: 13px; }
+      .result-card { padding: 22px 18px 24px; min-height: 0; }
+      .result-title { font-size: 28px; }
+      .bank-grid { grid-template-columns: 1fr; }
+      .picker-foot { padding: 18px 22px; }
+    }
+    @media (max-width: 420px) {
+      .country-list { grid-template-columns: 1fr; }
+      .hero-btn { width: 100%; justify-content: center; box-sizing: border-box; }
+    }
+    /* picker sits between hero and converter */
+    .block { margin-top: 0; padding-top: 56px; }
+    .picker-sec { scroll-margin-top: 12px; }
+    .hero-copy h1 { font-size: 76px; }
+    @media (max-width: 720px) { .block { padding-top: 36px; } .hero-copy h1 { font-size: 46px; } }
+    @media (max-width: 860px) {
+      .page-head { padding: 32px 0 170px; }
+      .hero-kicker { margin-bottom: 18px; }
+      .hero-actions { margin-top: 26px; }
+      .hero-btn { min-height: 54px; }
+      .hero-stats { margin-top: 24px; }
+      .globe-stage { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+        <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span>
+        Statement Converter
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#banks">Banks</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <div class="page-head">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">PDF bank statements to Excel or CSV</p>
+        <h1>Bank statement to Excel</h1>
+        <p class="lead">Upload a PDF bank statement and download the transactions as Excel or CSV. Choose your region and country to see the banks on our planned coverage list.</p>
+        <div class="hero-actions">
+          <a class="hero-btn solid" href="#workspace">Convert a statement</a>
+          <a class="hero-btn ghost" href="#banks">Choose your country</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>5</b>continents</li>
+          <li><b>18</b>countries</li>
+          <li><b>64</b>listed banks</li>
+        </ul>
+      </div>
+      <div class="globe-stage" aria-hidden="true">
+        <span class="orbit o1"></span><span class="orbit o2"></span>
+        <canvas id="globe" width="1000" height="1000"></canvas>
+        <span class="globe-hint">Drag to rotate</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="picker-sec" id="banks">
+    <div class="wrap">
+      <div class="picker">
+        <div class="picker-head">
+          <div>
+            <h2>Find banks by country</h2>
+            <p>Pick a region, then a country, to see its listed banks.</p>
+          </div>
+          <div class="picker-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="bankSearch">Search for a country or bank</label>
+            <input id="bankSearch" type="search" placeholder="Search a country or bank" autocomplete="off" aria-controls="searchResults" />
+            <ul class="search-results" id="searchResults" hidden></ul>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step step-region">
+            <p class="step-label" id="lblRegion"><span class="step-num">1</span>Region</p>
+            <div class="region-list" role="tablist" aria-labelledby="lblRegion" aria-orientation="vertical">
+              <button type="button" class="region-btn" role="tab" id="reg-0" aria-selected="true" aria-controls="countries-0" data-region="Americas" tabindex="0"><span>Americas</span><small>4 countries · 23 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-1" aria-selected="false" aria-controls="countries-1" data-region="Europe" tabindex="-1"><span>Europe</span><small>6 countries · 16 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-2" aria-selected="false" aria-controls="countries-2" data-region="Asia" tabindex="-1"><span>Asia</span><small>3 countries · 10 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-3" aria-selected="false" aria-controls="countries-3" data-region="Africa" tabindex="-1"><span>Africa</span><small>3 countries · 6 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-4" aria-selected="false" aria-controls="countries-4" data-region="Oceania" tabindex="-1"><span>Oceania</span><small>2 countries · 9 banks</small></button>
+            </div>
+          </div>
+          <div class="step step-country">
+            <p class="step-label" id="lblCountry"><span class="step-num">2</span>Country</p>
+            <div class="country-list" id="countries-0" role="group" aria-label="Countries in Americas" data-region="Americas"><button type="button" class="country-btn" aria-pressed="true" data-region="Americas" data-country="United States"><span>United States</span><small>13 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Canada"><span>Canada</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Brazil"><span>Brazil</span><small>3 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Mexico"><span>Mexico</span><small>2 banks</small></button></div>
+            <div class="country-list" id="countries-1" role="group" aria-label="Countries in Europe" data-region="Europe" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="United Kingdom"><span>United Kingdom</span><small>11 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Germany"><span>Germany</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="France"><span>France</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Netherlands"><span>Netherlands</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Italy"><span>Italy</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Switzerland"><span>Switzerland</span><small>1 bank</small></button></div>
+            <div class="country-list" id="countries-2" role="group" aria-label="Countries in Asia" data-region="Asia" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="India"><span>India</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="Singapore"><span>Singapore</span><small>3 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="Malaysia"><span>Malaysia</span><small>2 banks</small></button></div>
+            <div class="country-list" id="countries-3" role="group" aria-label="Countries in Africa" data-region="Africa" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="South Africa"><span>South Africa</span><small>2 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="Nigeria"><span>Nigeria</span><small>2 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="Kenya"><span>Kenya</span><small>2 banks</small></button></div>
+            <div class="country-list" id="countries-4" role="group" aria-label="Countries in Oceania" data-region="Oceania" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Oceania" data-country="Australia"><span>Australia</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Oceania" data-country="New Zealand"><span>New Zealand</span><small>4 banks</small></button></div>
+          </div>
+          <div class="step step-banks">
+            <p class="step-label"><span class="step-num">3</span>Banks</p>
+            <div class="result-card" id="bankResult" aria-live="polite">
+              <p class="result-crumb" id="resultCrumb">Americas</p>
+              <h3 class="result-title"><span id="resultCountry">United States</span><small id="resultCount">13 banks</small></h3>
+              <ul class="bank-grid" id="resultBanks"><li data-bank="Ally Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">AB</span><span>Ally Bank</span></li><li data-bank="Bank of America" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">BO</span><span>Bank of America</span></li><li data-bank="Capital One" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CO</span><span>Capital One</span></li><li data-bank="Chase" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CH</span><span>Chase</span></li><li data-bank="Citibank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CI</span><span>Citibank</span></li><li data-bank="Navy Federal Credit Union" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">NF</span><span>Navy Federal Credit Union</span></li><li data-bank="Payoneer" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PA</span><span>Payoneer</span></li><li data-bank="PNC Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PB</span><span>PNC Bank</span></li><li data-bank="SoFi" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">SO</span><span>SoFi</span></li><li data-bank="TD Bank (US)" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TB</span><span>TD Bank (US)</span></li><li data-bank="Truist" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TR</span><span>Truist</span></li><li data-bank="U.S. Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">UB</span><span>U.S. Bank</span></li><li data-bank="Wells Fargo" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">WF</span><span>Wells Fargo</span></li></ul>
+              <p class="result-note">Listed banks are planned coverage, not confirmed support.</p>
+            </div>
+          </div>
+        </div>
+        <div class="picker-foot">
+          <span>Listed banks are planned coverage, not confirmed support.</span>
+          <a href="#workspace">Convert a statement</a>
+        </div>
+      </div>
+      <details class="all-banks">
+        <summary>View all listed banks by continent</summary>
+        <section class="card banks-sec" id="allBanks">
+          <h2>All listed banks</h2>
+          <p class="banks-note">Listed banks are planned coverage, not confirmed support.</p>
+          <div class="continents" id="bankList">
+          <section class="continent"><h3 class="cont-name"><span>Americas</span><span class="cont-count">23 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>United States</span><span>13 banks</span></h4><div class="chips"><span class="chip" data-bank="Ally Bank" role="button" tabindex="0" aria-pressed="false">Ally Bank</span><span class="chip" data-bank="Bank of America" role="button" tabindex="0" aria-pressed="false">Bank of America</span><span class="chip" data-bank="Capital One" role="button" tabindex="0" aria-pressed="false">Capital One</span><span class="chip" data-bank="Chase" role="button" tabindex="0" aria-pressed="false">Chase</span><span class="chip" data-bank="Citibank" role="button" tabindex="0" aria-pressed="false">Citibank</span><span class="chip" data-bank="Navy Federal Credit Union" role="button" tabindex="0" aria-pressed="false">Navy Federal Credit Union</span><span class="chip" data-bank="Payoneer" role="button" tabindex="0" aria-pressed="false">Payoneer</span><span class="chip" data-bank="PNC Bank" role="button" tabindex="0" aria-pressed="false">PNC Bank</span><span class="chip" data-bank="SoFi" role="button" tabindex="0" aria-pressed="false">SoFi</span><span class="chip" data-bank="TD Bank (US)" role="button" tabindex="0" aria-pressed="false">TD Bank (US)</span><span class="chip" data-bank="Truist" role="button" tabindex="0" aria-pressed="false">Truist</span><span class="chip" data-bank="U.S. Bank" role="button" tabindex="0" aria-pressed="false">U.S. Bank</span><span class="chip" data-bank="Wells Fargo" role="button" tabindex="0" aria-pressed="false">Wells Fargo</span></div></div>
+          <div class="country"><h4><span>Canada</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="RBC" role="button" tabindex="0" aria-pressed="false">RBC</span><span class="chip" data-bank="TD Canada Trust" role="button" tabindex="0" aria-pressed="false">TD Canada Trust</span><span class="chip" data-bank="BMO" role="button" tabindex="0" aria-pressed="false">BMO</span><span class="chip" data-bank="CIBC" role="button" tabindex="0" aria-pressed="false">CIBC</span><span class="chip" data-bank="Scotiabank" role="button" tabindex="0" aria-pressed="false">Scotiabank</span></div></div>
+          <div class="country"><h4><span>Brazil</span><span>3 banks</span></h4><div class="chips"><span class="chip" data-bank="Itaú Unibanco" role="button" tabindex="0" aria-pressed="false">Itaú Unibanco</span><span class="chip" data-bank="Bradesco" role="button" tabindex="0" aria-pressed="false">Bradesco</span><span class="chip" data-bank="Banco do Brasil" role="button" tabindex="0" aria-pressed="false">Banco do Brasil</span></div></div>
+          <div class="country"><h4><span>Mexico</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="BBVA México" role="button" tabindex="0" aria-pressed="false">BBVA México</span><span class="chip" data-bank="Banorte" role="button" tabindex="0" aria-pressed="false">Banorte</span></div></div>
+          </div></section>
+          <section class="continent"><h3 class="cont-name"><span>Europe</span><span class="cont-count">16 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>United Kingdom</span><span>11 banks</span></h4><div class="chips"><span class="chip" data-bank="Barclays" role="button" tabindex="0" aria-pressed="false">Barclays</span><span class="chip" data-bank="Halifax" role="button" tabindex="0" aria-pressed="false">Halifax</span><span class="chip" data-bank="HSBC UK" role="button" tabindex="0" aria-pressed="false">HSBC UK</span><span class="chip" data-bank="Lloyds Bank" role="button" tabindex="0" aria-pressed="false">Lloyds Bank</span><span class="chip" data-bank="Monzo" role="button" tabindex="0" aria-pressed="false">Monzo</span><span class="chip" data-bank="Nationwide" role="button" tabindex="0" aria-pressed="false">Nationwide</span><span class="chip" data-bank="NatWest" role="button" tabindex="0" aria-pressed="false">NatWest</span><span class="chip" data-bank="Revolut" role="button" tabindex="0" aria-pressed="false">Revolut</span><span class="chip" data-bank="Santander UK" role="button" tabindex="0" aria-pressed="false">Santander UK</span><span class="chip" data-bank="Starling Bank" role="button" tabindex="0" aria-pressed="false">Starling Bank</span><span class="chip" data-bank="Wise" role="button" tabindex="0" aria-pressed="false">Wise</span></div></div>
+          <div class="country"><h4><span>Germany</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="Deutsche Bank" role="button" tabindex="0" aria-pressed="false">Deutsche Bank</span></div></div>
+          <div class="country"><h4><span>France</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="BNP Paribas" role="button" tabindex="0" aria-pressed="false">BNP Paribas</span></div></div>
+          <div class="country"><h4><span>Netherlands</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="ING" role="button" tabindex="0" aria-pressed="false">ING</span></div></div>
+          <div class="country"><h4><span>Italy</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UniCredit" role="button" tabindex="0" aria-pressed="false">UniCredit</span></div></div>
+          <div class="country"><h4><span>Switzerland</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UBS" role="button" tabindex="0" aria-pressed="false">UBS</span></div></div>
+          </div></section>
+          <section class="continent"><h3 class="cont-name"><span>Asia</span><span class="cont-count">10 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>India</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="HDFC Bank" role="button" tabindex="0" aria-pressed="false">HDFC Bank</span><span class="chip" data-bank="ICICI Bank" role="button" tabindex="0" aria-pressed="false">ICICI Bank</span><span class="chip" data-bank="State Bank of India" role="button" tabindex="0" aria-pressed="false">State Bank of India</span><span class="chip" data-bank="Axis Bank" role="button" tabindex="0" aria-pressed="false">Axis Bank</span><span class="chip" data-bank="Kotak Mahindra Bank" role="button" tabindex="0" aria-pressed="false">Kotak Mahindra Bank</span></div></div>
+          <div class="country"><h4><span>Singapore</span><span>3 banks</span></h4><div class="chips"><span class="chip" data-bank="DBS" role="button" tabindex="0" aria-pressed="false">DBS</span><span class="chip" data-bank="OCBC" role="button" tabindex="0" aria-pressed="false">OCBC</span><span class="chip" data-bank="UOB" role="button" tabindex="0" aria-pressed="false">UOB</span></div></div>
+          <div class="country"><h4><span>Malaysia</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Maybank" role="button" tabindex="0" aria-pressed="false">Maybank</span><span class="chip" data-bank="CIMB" role="button" tabindex="0" aria-pressed="false">CIMB</span></div></div>
+          </div></section>
+          <section class="continent"><h3 class="cont-name"><span>Africa</span><span class="cont-count">6 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>South Africa</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Absa" role="button" tabindex="0" aria-pressed="false">Absa</span><span class="chip" data-bank="Standard Bank" role="button" tabindex="0" aria-pressed="false">Standard Bank</span></div></div>
+          <div class="country"><h4><span>Nigeria</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Access Bank" role="button" tabindex="0" aria-pressed="false">Access Bank</span><span class="chip" data-bank="Zenith Bank" role="button" tabindex="0" aria-pressed="false">Zenith Bank</span></div></div>
+          <div class="country"><h4><span>Kenya</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Equity Bank" role="button" tabindex="0" aria-pressed="false">Equity Bank</span><span class="chip" data-bank="KCB Bank" role="button" tabindex="0" aria-pressed="false">KCB Bank</span></div></div>
+          </div></section>
+          <section class="continent"><h3 class="cont-name"><span>Oceania</span><span class="cont-count">9 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>Australia</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="ANZ" role="button" tabindex="0" aria-pressed="false">ANZ</span><span class="chip" data-bank="Commonwealth Bank" role="button" tabindex="0" aria-pressed="false">Commonwealth Bank</span><span class="chip" data-bank="National Australia Bank" role="button" tabindex="0" aria-pressed="false">National Australia Bank</span><span class="chip" data-bank="Westpac" role="button" tabindex="0" aria-pressed="false">Westpac</span><span class="chip" data-bank="Macquarie Bank" role="button" tabindex="0" aria-pressed="false">Macquarie Bank</span></div></div>
+          <div class="country"><h4><span>New Zealand</span><span>4 banks</span></h4><div class="chips"><span class="chip" data-bank="ANZ New Zealand" role="button" tabindex="0" aria-pressed="false">ANZ New Zealand</span><span class="chip" data-bank="ASB" role="button" tabindex="0" aria-pressed="false">ASB</span><span class="chip" data-bank="BNZ" role="button" tabindex="0" aria-pressed="false">BNZ</span><span class="chip" data-bank="Westpac NZ" role="button" tabindex="0" aria-pressed="false">Westpac NZ</span></div></div>
+          </div></section>
+          </div>
+        </section>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="workspace">
+    <div class="wrap">
+      <div class="panel workspace">
+        <div class="left">
+          <p class="selected-bank" id="selectedBank" hidden></p>
+          <label class="drop" id="drop" for="file">
+            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5b3d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <strong id="dropTitle">Drop a PDF here, or choose a file</strong>
+            <span class="fmt">PDF bank statement</span>
+            <span class="browse">Choose PDF</span>
+            <input id="file" type="file" accept="application/pdf,.pdf" />
+          </label>
+          <div class="file-row" id="fileRow">
+            <div class="ficon">PDF</div>
+            <div style="min-width:0"><div class="fname" id="fname"></div><div class="fsize" id="fsize"></div></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnConvert" disabled>Convert to Excel</button>
+          </div>
+          <div id="error" class="err" hidden></div>
+          <p class="privacy">Processed in your browser. Not uploaded.</p>
+          <p class="samples">Try a sample:
+            <button type="button" data-sample="samples/us/chase-sample.pdf" data-name="chase-sample.pdf">Chase</button> ·
+            <button type="button" data-sample="samples/uk/monzo-sample.pdf" data-name="monzo-sample.pdf">Monzo</button>
+          </p>
+        </div>
+        <div class="right">
+          <div class="placeholder" id="placeholder">
+            <div class="ph-table">
+              <table>
+                <colgroup><col style="width:17%"><col style="width:31%"><col style="width:16%"><col style="width:16%"><col style="width:20%"></colgroup>
+                <thead><tr><th>Date</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead>
+                <tbody><tr><td colspan="5">Converted transactions will appear here.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="result" hidden>
+            <div class="res-head">
+              <div>
+                <div class="res-status">Conversion complete</div>
+                <h2 id="resTitle">Statement</h2>
+                <div class="res-sub" id="resSub"></div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetTop">Convert another</button>
+            </div>
+            <div class="res-grid">
+              <aside class="details">
+                <dl id="meta"></dl>
+              </aside>
+              <div class="tx">
+                <div class="tx-head">
+                  <h3>Transactions</h3>
+                  <span class="count" id="rowCount"></span>
+                </div>
+                <div class="table-wrap">
+                  <table class="rows" id="table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th class="num">Debit</th>
+                        <th class="num">Credit</th>
+                        <th class="num">Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="checks" id="checks">
+              <span class="ck-label">Statement checks</span>
+              <h3 id="checkTitle"></h3>
+              <div class="ck-grid" id="checkGrid"></div>
+              <p class="ck-note">Compare the extracted totals with the statement's opening and closing balances.</p>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="btnXlsx">Download Excel (.xlsx)</button>
+              <button class="btn btn-outline" id="btnCsv">Download CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lower">
+    <div class="wrap lower-grid">
+      <div class="lower-side">
+        <section class="card how" id="how">
+          <h2>How it works</h2>
+          <ol>
+            <li>Upload a PDF bank statement, or try one of the samples.</li>
+            <li>Click Convert to Excel and review the transactions.</li>
+            <li>Download the result as an Excel workbook or CSV file.</li>
+          </ol>
+        </section>
+      </div>
+      <section class="card about" id="about">
+        <h2>About this converter</h2>
+        <p>Statement Converter turns a PDF bank statement into an Excel workbook or a CSV file. The PDF is read in your browser, so it is not uploaded to a server.</p>
+        <p>Each transaction is written as one row with its date, description, debit, credit and balance. After conversion, the page compares the extracted totals with the statement's opening and closing balances when the statement shows them. Check the extracted rows against the original PDF before you use them.</p>
+        <dl>
+          <div class="qa">
+            <dt>Is my bank statement uploaded?</dt>
+            <dd>No. The PDF is read and converted in your browser, and the file is not uploaded to a server.</dd>
+          </div>
+          <div class="qa">
+            <dt>What does the Excel or CSV file contain?</dt>
+            <dd>One row per transaction, with the columns Date, Description, Debit, Credit and Balance. In the Excel file, dates are stored as dates and amounts as numbers.</dd>
+          </div>
+          <div class="qa">
+            <dt>Does it work with every bank?</dt>
+            <dd>Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file.</dd>
+          </div>
+          <div class="qa">
+            <dt>Is the converter free?</dt>
+            <dd>Yes. The converter is free to use.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-brand">
+        <span>Statement Converter · gotempt.com</span>
+        <span>Check the extracted transactions against the original PDF before use.</span>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/how-to-convert-pdf-bank-statement-to-excel/">How to convert</a>
+        <a href="/about/">About</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/pdf-extract.js"></script>
+  <script src="js/converter.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+    }
+
+    let selectedFile = null;
+    let lastResult = null;
+
+    const drop = document.getElementById("drop");
+    const fileInput = document.getElementById("file");
+    const btnConvert = document.getElementById("btnConvert");
+    const btnResetTop = document.getElementById("btnResetTop");
+    const btnCsv = document.getElementById("btnCsv");
+    const btnXlsx = document.getElementById("btnXlsx");
+    const errorEl = document.getElementById("error");
+    const metaEl = document.getElementById("meta");
+    const resultEl = document.getElementById("result");
+    const placeholder = document.getElementById("placeholder");
+    const tbody = document.querySelector("#table tbody");
+    const EXPORT_HEADER = ["Date", "Description", "Debit", "Credit", "Balance"];
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+    }
+    function showError(msg) { errorEl.hidden = !msg; errorEl.textContent = msg || ""; }
+    function setStep(n) {
+      [1,2,3].forEach((i) => { const el = document.getElementById("st" + i); if (el) el.classList.toggle("on", i <= n); });
+    }
+    function fmtSize(b) { return b > 1024*1024 ? (b/1024/1024).toFixed(1) + " MB" : Math.max(1, Math.round(b/1024)) + " KB"; }
+
+    function num(s) {
+      if (s == null) return null;
+      let t = String(s).trim().replace(/,/g, "").replace(/[£$€]/g, "").replace(/USD|GBP/g, "").replace(/\(/g, "-").replace(/\)/g, "").trim();
+      if (!t || t === "-") return null;
+      const n = Number(t);
+      return Number.isFinite(n) ? n : null;
+    }
+    function money(n, currency) {
+      if (n == null) return "";
+      if (Math.abs(n) < 0.005) n = 0;
+      const s = n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return currency ? currency + " " + s : s;
+    }
+    function curOf(v) { const m = String(v || "").match(/\b(USD|GBP)\b/); return m ? m[1] : ""; }
+
+    function setFile(f) {
+      selectedFile = f;
+      btnConvert.disabled = !f;
+      const row = document.getElementById("fileRow");
+      if (f) {
+        row.classList.add("show");
+        document.getElementById("fname").textContent = f.name;
+        document.getElementById("fsize").textContent = fmtSize(f.size);
+        document.getElementById("dropTitle").textContent = "Drop another PDF to replace";
+      } else {
+        row.classList.remove("show");
+        document.getElementById("dropTitle").textContent = "Drop a PDF here, or choose a file";
+      }
+      showError("");
+      setStep(1);
+    }
+
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("drag");
+      const f = e.dataTransfer.files[0];
+      if (f) setFile(f);
+    });
+    fileInput.addEventListener("change", () => setFile(fileInput.files[0] || null));
+
+    document.querySelectorAll("[data-sample]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try {
+          const res = await fetch(b.dataset.sample);
+          if (!res.ok) throw new Error("Sample not available");
+          const blob = await res.blob();
+          setFile(new File([blob], b.dataset.name, { type: "application/pdf" }));
+          btnConvert.click();
+        } catch (e) { showError(e.message || String(e)); }
+      });
+    });
+
+    function drow(label, value) {
+      if (value == null || value === "") return "";
+      return "<div class='drow'><dt>" + label + "</dt><dd>" + escapeHtml(value) + "</dd></div>";
+    }
+
+    function renderChecks(data, rows) {
+      const checks = document.getElementById("checks");
+      const title = document.getElementById("checkTitle");
+      const grid = document.getElementById("checkGrid");
+      const ok = data.reconcile_ok;
+      let label, icon;
+      if (ok === true) { label = "Summary balances match"; checks.className = "checks ok"; icon = "<path d='m5 12 5 5 9-10'/>"; }
+      else if (ok === false) { label = "Summary balances do not match"; checks.className = "checks warn"; icon = "<path d='M12 7v6M12 17h.01'/>"; }
+      else { label = "No balance check available for this statement"; checks.className = "checks"; icon = "<path d='M5 12h14'/>"; }
+      title.innerHTML = "<span class='dot'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>" + icon + "</svg></span>" + label;
+
+      const currency = data.currency || curOf(data.opening_balance) || curOf(data.closing_balance);
+      const sumIn = rows.reduce((a, r) => a + (num(r.money_in) || 0), 0);
+      const sumOut = rows.reduce((a, r) => a + (num(r.money_out) || 0), 0);
+      const opening = num(data.opening_balance);
+      const closing = num(data.closing_balance);
+      const items = [];
+      if (rows.length) {
+        items.push(["Money in", money(sumIn, currency)]);
+        items.push(["Money out", money(sumOut, currency)]);
+      }
+      if (opening != null) items.push(["Opening balance", money(opening, currency)]);
+      if (closing != null) items.push(["Closing balance", money(closing, currency)]);
+      if (opening != null && closing != null && rows.length) {
+        const calculated = opening + sumIn - sumOut;
+        items.push(["Calculated closing", money(calculated, currency)]);
+        items.push(["Difference", money(calculated - closing, currency)]);
+      }
+      grid.innerHTML = items.map(([k, v]) => "<div><small>" + k + "</small><b>" + escapeHtml(v) + "</b></div>").join("");
+      grid.hidden = !items.length;
+    }
+
+    function renderResult(data) {
+      lastResult = data;
+      const rows = data.rows || [];
+      placeholder.hidden = true;
+      resultEl.hidden = false;
+      const bank = data.bank_guess && data.bank_guess !== "Unknown" ? data.bank_guess : "";
+      document.getElementById("resTitle").textContent = bank ? bank + " statement" : "Bank statement";
+      document.getElementById("resSub").textContent = [data.period, rows.length + (rows.length === 1 ? " transaction" : " transactions")].filter(Boolean).join(" · ");
+      document.getElementById("rowCount").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
+      metaEl.innerHTML =
+        drow("File", data.filename) +
+        drow("Bank", bank) +
+        drow("Currency", data.currency) +
+        drow("Period", data.period) +
+        drow("Transactions", String(rows.length)) +
+        drow("Opening balance", data.opening_balance) +
+        drow("Closing balance", data.closing_balance);
+      tbody.innerHTML = "";
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td class='c-date'>" + escapeHtml(r.date) + "</td><td class='c-desc'>" + escapeHtml(r.description) +
+          "</td><td class='num c-out' data-label='Debit'>" + escapeHtml(r.money_out) +
+          "</td><td class='num in' data-label='Credit'>" + escapeHtml(r.money_in) +
+          "</td><td class='num c-bal' data-label='Balance'>" + escapeHtml(r.balance) + "</td>";
+        tbody.appendChild(tr);
+      });
+      renderChecks(data, rows);
+      setStep(3);
+    }
+
+    async function convertFile(file) {
+      const buf = await file.arrayBuffer();
+      if (!window.pdfjsLib) throw new Error("PDF engine failed to load");
+      const text = await PdfLayoutExtract.extractLayoutText(buf, pdfjsLib);
+      const data = StatementConverter.parseText(text);
+      data.filename = file.name;
+      data.text_extracted = !!(text && String(text).trim());
+      return data;
+    }
+
+    btnConvert.addEventListener("click", async () => {
+      if (!selectedFile) return;
+      showError("");
+      btnConvert.disabled = true;
+      btnConvert.textContent = "Converting…";
+      setStep(2);
+      try {
+        const data = await convertFile(selectedFile);
+        if (!data.text_extracted) throw new Error("No text could be read from this PDF. Scanned image-only statements are not supported yet.");
+        if (!(data.rows || []).length) throw new Error("Text was found, but no transaction rows could be extracted from this layout.");
+        renderResult(data);
+      } catch (e) {
+        const raw = String((e && e.message) || e || "");
+        const notPdf = (e && e.name === "InvalidPDFException") || /invalid pdf|missing pdf|pdf header/i.test(raw);
+        showError(notPdf ? "Please choose a PDF bank statement." : (raw || "This file could not be converted."));
+        lastResult = null;
+        resultEl.hidden = true;
+        placeholder.hidden = false;
+        setStep(1);
+      } finally {
+        btnConvert.disabled = !selectedFile;
+        btnConvert.textContent = "Convert to Excel";
+      }
+    });
+
+    function reset() {
+      setFile(null);
+      fileInput.value = "";
+      lastResult = null;
+      resultEl.hidden = true;
+      placeholder.hidden = false;
+    }
+    btnResetTop.addEventListener("click", reset);
+
+    function downloadBlob(blob, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function csvEscape(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function downloadCsv() {
+      if (!lastResult) return;
+      const lines = [EXPORT_HEADER.map(csvEscape).join(",")];
+      (lastResult.rows || []).forEach((r) => lines.push([r.date, r.description, r.money_out, r.money_in, r.balance].map(csvEscape).join(",")));
+      downloadBlob(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), "statement.csv");
+    }
+
+    function downloadXlsx() {
+      if (!lastResult) return;
+      if (!window.XLSX) { showError("Excel library failed to load"); return; }
+      const ws = XLSX.utils.aoa_to_sheet([EXPORT_HEADER.slice()]);
+      const rows = lastResult.rows || [];
+      rows.forEach((r, i) => {
+        const R = i + 1;
+        const put = (C, cell) => { ws[XLSX.utils.encode_cell({ r: R, c: C })] = cell; };
+        const dm = String(r.date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (dm) {
+          const serial = Math.round((Date.UTC(+dm[1], +dm[2] - 1, +dm[3]) - Date.UTC(1899, 11, 30)) / 86400000);
+          put(0, { t: "n", v: serial, z: "yyyy-mm-dd" });
+        } else {
+          put(0, { t: "s", v: String(r.date || "") });
+        }
+        put(1, { t: "s", v: String(r.description || "") });
+        [r.money_out, r.money_in, r.balance].forEach((v, k) => {
+          const n = num(v);
+          if (n != null) put(2 + k, { t: "n", v: n, z: "#,##0.00" });
+        });
+      });
+      ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: 4 } });
+      const wb = XLSX.utils.book_new();
+      ws["!cols"] = [{ wch: 12 }, { wch: 40 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+      XLSX.utils.book_append_sheet(wb, ws, "Transactions");
+      const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      downloadBlob(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "statement.xlsx");
+    }
+    btnCsv.addEventListener("click", downloadCsv);
+    btnXlsx.addEventListener("click", downloadXlsx);
+
+
+  </script>
+
+  <script>
+  (function () {
+    /* ---------- data ---------- */
+    var DATA = null;
+    var byRegion = new Map();
+    function group(data) {
+      byRegion = new Map();
+      ((data && data.banks) || []).forEach(function (b) {
+        if (!b.continent || !b.country) return;
+        if (!byRegion.has(b.continent)) byRegion.set(b.continent, new Map());
+        var c = byRegion.get(b.continent);
+        if (!c.has(b.country)) c.set(b.country, []);
+        c.get(b.country).push(b.name);
+      });
+    }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function cnt(n) { return n + (n === 1 ? " bank" : " banks"); }
+    function mono(n) {
+      var w = n.replace(/\(/g, " ").split(/\s+/).filter(function (x) { return x && /[a-z0-9]/i.test(x[0]); });
+      if (!w.length) return "";
+      var s = w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2);
+      return s.toUpperCase();
+    }
+    var state = { region: "Americas", country: "United States", hit: null };
+
+    /* bank card selection */
+    var selectedBank = null;
+    function markSelected() {
+      document.querySelectorAll("#resultBanks li[data-bank], #bankList .chip[data-bank]").forEach(function (el) {
+        var on = !!selectedBank && el.dataset.bank === selectedBank;
+        el.classList.toggle("selected", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function chooseBank(name) {
+      if (!name) return;
+      selectedBank = name;
+      markSelected();
+      var label = document.getElementById("selectedBank");
+      if (label) { label.textContent = "Selected: " + name; label.hidden = false; }
+      var ws = document.getElementById("workspace");
+      if (ws) {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        ws.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+      var drop = document.getElementById("drop");
+      if (drop) { drop.setAttribute("tabindex", "-1"); drop.focus({ preventScroll: true }); }
+    }
+    function bankFromEvent(e) {
+      return e.target.closest ? e.target.closest("#resultBanks li[data-bank], #bankList .chip[data-bank]") : null;
+    }
+    document.addEventListener("click", function (e) {
+      var el = bankFromEvent(e);
+      if (el) chooseBank(el.dataset.bank);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      var el = bankFromEvent(e);
+      if (el && el === document.activeElement) { e.preventDefault(); chooseBank(el.dataset.bank); }
+    });
+
+    var regionBtns = Array.prototype.slice.call(document.querySelectorAll(".region-btn"));
+    var countryLists = Array.prototype.slice.call(document.querySelectorAll(".country-list"));
+    var result = document.getElementById("bankResult");
+
+    function selectRegion(region, country, hit, focusCountry) {
+      if (!byRegion.has(region)) return;
+      var countries = byRegion.get(region);
+      if (!country || !countries.has(country)) country = countries.keys().next().value;
+      state = { region: region, country: country, hit: hit || null };
+      regionBtns.forEach(function (b) {
+        var on = b.dataset.region === region;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+      });
+      countryLists.forEach(function (l) {
+        l.hidden = l.dataset.region !== region;
+        Array.prototype.forEach.call(l.querySelectorAll(".country-btn"), function (cb) {
+          cb.setAttribute("aria-pressed", cb.dataset.country === country ? "true" : "false");
+        });
+      });
+      var names = countries.get(country) || [];
+      document.getElementById("resultCrumb").textContent = region;
+      document.getElementById("resultCountry").textContent = country;
+      document.getElementById("resultCount").textContent = cnt(names.length);
+      document.getElementById("resultBanks").innerHTML = names.map(function (n) {
+        return '<li data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? 'true' : 'false') + '"' + ((hit && hit === n) || selectedBank === n ? ' class="' + [hit && hit === n ? 'hit' : '', selectedBank === n ? 'selected' : ''].filter(Boolean).join(' ') + '"' : "") + '><span class="bank-mono" aria-hidden="true">' + esc(mono(n)) + '</span><span>' + esc(n) + '</span></li>';
+      }).join("");
+      result.classList.remove("swap"); void result.offsetWidth; result.classList.add("swap");
+      if (window.globeFocus) window.globeFocus(region);
+      if (focusCountry) {
+        var list = countryLists.filter(function (l) { return l.dataset.region === region; })[0];
+        var target = list && list.querySelector('.country-btn[aria-pressed="true"]');
+        if (target) target.focus({ preventScroll: true });
+      }
+    }
+
+    regionBtns.forEach(function (b, i) {
+      b.addEventListener("click", function () { selectRegion(b.dataset.region); });
+      b.addEventListener("keydown", function (e) {
+        var k = e.key, n = regionBtns.length, j = -1;
+        if (k === "ArrowDown" || k === "ArrowRight") j = (i + 1) % n;
+        else if (k === "ArrowUp" || k === "ArrowLeft") j = (i - 1 + n) % n;
+        else if (k === "Home") j = 0;
+        else if (k === "End") j = n - 1;
+        if (j >= 0) { e.preventDefault(); regionBtns[j].focus(); selectRegion(regionBtns[j].dataset.region); }
+      });
+    });
+    document.querySelectorAll(".country-btn").forEach(function (cb) {
+      cb.addEventListener("click", function () { selectRegion(cb.dataset.region, cb.dataset.country); });
+    });
+
+    /* search */
+    var input = document.getElementById("bankSearch");
+    var results = document.getElementById("searchResults");
+    function closeSearch() { results.hidden = true; results.innerHTML = ""; }
+    function runSearch() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) { closeSearch(); return; }
+      var items = [];
+      byRegion.forEach(function (countries, region) {
+        countries.forEach(function (names, country) {
+          if (country.toLowerCase().indexOf(q) >= 0) items.push({ region: region, country: country, label: country, sub: region + " · " + cnt(names.length) });
+          names.forEach(function (n) {
+            if (n.toLowerCase().indexOf(q) >= 0) items.push({ region: region, country: country, bank: n, label: n, sub: country + " · " + region });
+          });
+        });
+      });
+      items = items.slice(0, 8);
+      results.innerHTML = items.length ? items.map(function (it, i) {
+        return '<li><button type="button" data-i="' + i + '"><span>' + esc(it.label) + '</span><span>' + esc(it.sub) + '</span></button></li>';
+      }).join("") : '<li class="none">No listed country or bank matches.</li>';
+      results.hidden = false;
+      Array.prototype.forEach.call(results.querySelectorAll("button"), function (btn) {
+        btn.addEventListener("click", function () {
+          var it = items[+btn.dataset.i];
+          selectRegion(it.region, it.country, it.bank || null);
+          input.value = ""; closeSearch();
+          document.getElementById("banks").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+    if (input) {
+      input.addEventListener("input", runSearch);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeSearch(); }
+        if (e.key === "Enter") { var f = results.querySelector("button"); if (f) { e.preventDefault(); f.click(); } }
+        if (e.key === "ArrowDown") { var f2 = results.querySelector("button"); if (f2) { e.preventDefault(); f2.focus(); } }
+      });
+      results.addEventListener("keydown", function (e) {
+        var btns = Array.prototype.slice.call(results.querySelectorAll("button"));
+        var i = btns.indexOf(document.activeElement);
+        if (e.key === "ArrowDown" && i < btns.length - 1) { e.preventDefault(); btns[i + 1].focus(); }
+        if (e.key === "ArrowUp") { e.preventDefault(); if (i > 0) btns[i - 1].focus(); else input.focus(); }
+        if (e.key === "Escape") { closeSearch(); input.focus(); }
+      });
+      document.addEventListener("click", function (e) { if (!e.target.closest(".picker-search")) closeSearch(); });
+    }
+
+    /* keep the lower "all listed banks" in sync with banks.json */
+    function paintBanks(data) {
+      var root = document.getElementById("bankList");
+      var list = (data && data.banks) || [];
+      if (!root || !list.length || !list.every(function (b) { return b.continent && b.country; })) return;
+      group(data);
+      var out = "";
+      byRegion.forEach(function (c, cont) {
+        var tot = 0; c.forEach(function (names) { tot += names.length; });
+        out += '<section class="continent"><h3 class="cont-name"><span>' + esc(cont) + '</span><span class="cont-count">' + cnt(tot) + '</span></h3><div class="countries">';
+        c.forEach(function (names, country) {
+          out += '<div class="country"><h4><span>' + esc(country) + '</span><span>' + cnt(names.length) + '</span></h4><div class="chips">' + names.map(function (n) { return '<span class="chip' + (selectedBank === n ? ' selected' : '') + '" data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? 'true' : 'false') + '">' + esc(n) + '</span>'; }).join("") + '</div></div>';
+        });
+        out += '</div></section>';
+      });
+      root.innerHTML = out;
+    }
+
+    /* ---------- globe ---------- */
+    var LAND = [
+      [[-168,66],[-162,70],[-140,70],[-128,71],[-110,68],[-95,70],[-85,66],[-80,73],[-70,68],[-64,60],[-56,52],[-66,45],[-70,42],[-74,40],[-76,35],[-81,31],[-80,25],[-84,30],[-90,29],[-94,29],[-97,26],[-97,22],[-94,18],[-91,14],[-87,13],[-83,9],[-79,8],[-83,10],[-87,13],[-92,15],[-96,16],[-105,20],[-110,24],[-114,28],[-117,32],[-122,37],[-124,42],[-124,48],[-130,54],[-136,58],[-145,60],[-153,58],[-160,55],[-165,60],[-168,66]],
+      [[-80,8],[-77,8],[-72,12],[-64,10],[-60,8],[-52,5],[-50,0],[-44,-2],[-35,-5],[-35,-8],[-39,-13],[-39,-20],[-41,-22],[-48,-25],[-48,-28],[-52,-32],[-57,-35],[-62,-39],[-65,-43],[-66,-47],[-68,-52],[-71,-53],[-74,-50],[-74,-45],[-73,-40],[-71,-33],[-70,-23],[-70,-18],[-76,-14],[-79,-8],[-81,-5],[-79,0],[-77,4],[-80,8]],
+      [[-44,60],[-52,65],[-58,68],[-68,70],[-68,76],[-60,78],[-50,76],[-40,76],[-30,74],[-22,70],[-25,66],[-38,65],[-44,60]],
+      [[-10,36],[-9,42],[-8,43],[-2,43],[0,46],[-4,48],[-1,49],[2,51],[4,52],[8,54],[8,57],[10,58],[12,56],[13,55],[18,55],[21,56],[24,60],[21,63],[24,65],[25,71],[28,71],[26,68],[24,66],[22,63],[21,60],[28,60],[30,60],[28,65],[33,67],[40,68],[44,66],[44,68],[55,69],[60,70],[69,73],[73,72],[80,73],[90,75],[100,76],[105,77],[113,74],[128,73],[135,72],[140,72],[160,70],[170,70],[180,68],[180,65],[170,60],[163,60],[156,58],[162,55],[156,51],[142,47],[140,42],[135,35],[129,35],[128,38],[126,35],[122,37],[120,32],[110,21],[108,14],[105,10],[103,2],[100,7],[98,8],[98,16],[94,16],[91,22],[88,21],[87,21],[80,15],[77,8],[73,16],[72,21],[68,23],[66,25],[60,25],[57,25],[52,27],[56,26],[50,30],[48,30],[44,38],[36,36],[32,36],[28,37],[26,40],[23,38],[20,39],[19,42],[14,42],[16,41],[13,38],[10,44],[8,44],[3,43],[0,40],[-5,36],[-10,36]],
+      [[-6,36],[-2,35],[3,37],[10,37],[11,33],[20,32],[25,32],[32,31],[34,28],[35,24],[38,18],[43,12],[51,12],[48,5],[42,-1],[40,-6],[40,-15],[35,-22],[32,-26],[28,-33],[20,-35],[18,-32],[15,-27],[12,-18],[9,-1],[9,4],[5,4],[-4,5],[-8,4],[-13,8],[-16,12],[-17,15],[-16,21],[-13,27],[-9,31],[-6,36]],
+      [[43,-12],[47,-15],[50,-16],[47,-22],[44,-25],[47,-25],[43,-22],[43,-12]],
+      [[114,-22],[113,-26],[115,-33],[118,-35],[124,-33],[129,-32],[132,-32],[136,-34],[138,-35],[140,-38],[146,-39],[150,-37],[151,-34],[153,-28],[153,-25],[146,-19],[145,-15],[142,-11],[136,-12],[135,-15],[132,-12],[129,-14],[126,-14],[124,-16],[122,-18],[114,-22]],
+      [[-180,66],[-170,66],[-165,64],[-160,66],[-156,71],[-162,71],[-166,68],[-180,68],[-180,66]],
+      [[166,-46],[170,-44],[174,-41],[174,-37],[176,-38],[178,-38],[178,-41],[175,-42],[172,-44],[168,-47],[166,-46]],
+      [[144,-41],[146,-41],[148,-42],[147,-43],[145,-43],[144,-41]]
+    ];
+    var MARKERS = { Americas: [-80, 20], Europe: [15, 50], Asia: [85, 22], Africa: [22, 4], Oceania: [140, -27] };
+    var FACE = { Americas: [-78, 12], Europe: [15, 38], Asia: [82, 18], Africa: [20, 5], Oceania: [140, -24] };
+
+    var canvas = document.getElementById("globe");
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext("2d");
+      var D = Math.PI / 180;
+      var lon0 = -50, lat0 = 18, target = null, dragging = false, lastX = 0, lastY = 0, idleAt = performance.now() + 1500;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var stars = [];
+      for (var s = 0; s < 46; s++) stars.push([Math.random(), Math.random(), Math.random() * 1.4 + 0.4, Math.random()]);
+
+      function proj(lon, lat, R, cx, cy) {
+        var l = (lon - lon0) * D, p = lat * D, p0 = lat0 * D;
+        var cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
+        return { x: cx + R * Math.cos(p) * Math.sin(l), y: cy - R * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)), v: cosc };
+      }
+      function drawLine(points, R, cx, cy) {
+        var pen = false;
+        ctx.beginPath();
+        for (var i = 0; i < points.length; i++) {
+          var q = proj(points[i][0], points[i][1], R, cx, cy);
+          if (q.v <= 0.0) { pen = false; continue; }
+          if (!pen) { ctx.moveTo(q.x, q.y); pen = true; } else ctx.lineTo(q.x, q.y);
+        }
+        ctx.stroke();
+      }
+      function draw(now) {
+        var w = canvas.clientWidth || 500, h = canvas.clientHeight || 500;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        var cx = w / 2, cy = h / 2, R = w * 0.43;
+
+        /* stars */
+        stars.forEach(function (st) {
+          var x = st[0] * w, y = st[1] * h;
+          if (Math.hypot(x - cx, y - cy) < R * 1.06) return;
+          ctx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(now / 1400 + st[3] * 6));
+          ctx.fillStyle = "#efe8fb";
+          ctx.beginPath(); ctx.arc(x, y, st[2], 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        /* atmosphere */
+        var atm = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.16);
+        atm.addColorStop(0, "rgba(186,156,245,.55)");
+        atm.addColorStop(0.45, "rgba(150,116,225,.22)");
+        atm.addColorStop(1, "rgba(120,90,200,0)");
+        ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.fill();
+
+        /* ocean sphere */
+        var lx = cx - R * 0.38, ly = cy - R * 0.42;
+        var ocean = ctx.createRadialGradient(lx, ly, R * 0.05, cx, cy, R * 1.05);
+        ocean.addColorStop(0, "#a48be0");
+        ocean.addColorStop(0.35, "#7a5cbd");
+        ocean.addColorStop(0.75, "#4f3786");
+        ocean.addColorStop(1, "#2a1a4d");
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = ocean; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        /* graticule */
+        ctx.lineWidth = Math.max(1, R / 260);
+        ctx.strokeStyle = "rgba(255,255,255,.16)";
+        for (var lon = -180; lon < 180; lon += 20) {
+          var mer = []; for (var la = -90; la <= 90; la += 3) mer.push([lon, la]);
+          drawLine(mer, R, cx, cy);
+        }
+        for (var lat = -80; lat <= 80; lat += 20) {
+          var par = []; for (var lo = -180; lo <= 180; lo += 3) par.push([lo, lat]);
+          drawLine(par, R, cx, cy);
+        }
+        ctx.strokeStyle = "rgba(255,255,255,.28)";
+        var eq = []; for (var lo2 = -180; lo2 <= 180; lo2 += 3) eq.push([lo2, 0]);
+        drawLine(eq, R, cx, cy);
+
+        /* land */
+        LAND.forEach(function (poly) {
+          var pts = [], allFront = true;
+          for (var i = 0; i < poly.length; i++) {
+            var q = proj(poly[i][0], poly[i][1], R, cx, cy);
+            if (q.v <= 0) allFront = false;
+            pts.push(q);
+          }
+          ctx.beginPath();
+          if (allFront) {
+            pts.forEach(function (q, i) { if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); });
+          } else {
+            /* clip polygon to the visible hemisphere, walking the limb between exits */
+            var started = false, exitAng = null;
+            for (var i2 = 0; i2 < pts.length; i2++) {
+              var a = pts[i2], b = pts[(i2 + 1) % pts.length];
+              if (a.v > 0) {
+                if (!started) { ctx.moveTo(a.x, a.y); started = true; } else ctx.lineTo(a.x, a.y);
+              }
+              if ((a.v > 0) !== (b.v > 0)) {
+                var t = a.v / (a.v - b.v);
+                var ix = a.x + (b.x - a.x) * t, iy = a.y + (b.y - a.y) * t;
+                var dx = ix - cx, dy = iy - cy, dd = Math.hypot(dx, dy) || 1;
+                ix = cx + dx / dd * R; iy = cy + dy / dd * R;
+                var ang = Math.atan2(iy - cy, ix - cx);
+                if (a.v > 0) { ctx.lineTo(ix, iy); exitAng = ang; }
+                else {
+                  if (exitAng !== null) {
+                    var delta = ang - exitAng;
+                    while (delta > Math.PI) delta -= Math.PI * 2;
+                    while (delta < -Math.PI) delta += Math.PI * 2;
+                    ctx.arc(cx, cy, R, exitAng, ang, delta < 0);
+                  }
+                  ctx.lineTo(ix, iy);
+                  if (!started) { started = true; }
+                }
+              }
+            }
+          }
+          ctx.closePath();
+          var land = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+          land.addColorStop(0, "#f3ecff");
+          land.addColorStop(0.5, "#d9c9f5");
+          land.addColorStop(1, "#a98fdc");
+          ctx.fillStyle = land; ctx.fill();
+          ctx.lineWidth = Math.max(1, R / 300);
+          ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.stroke();
+        });
+
+        /* markers for the five regions */
+        Object.keys(MARKERS).forEach(function (name) {
+          var m = MARKERS[name];
+          var q = proj(m[0], m[1], R, cx, cy);
+          if (q.v <= 0.05) return;
+          var on = name === state.region;
+          var pulse = reduce ? 0.5 : (Math.sin(now / 500) + 1) / 2;
+          ctx.globalAlpha = Math.min(1, q.v * 2);
+          if (on) {
+            ctx.beginPath(); ctx.arc(q.x, q.y, 9 + pulse * 12, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255, 214, 130," + (0.9 - pulse * 0.7) + ")"; ctx.lineWidth = 2.5; ctx.stroke();
+          }
+          ctx.beginPath(); ctx.arc(q.x, q.y, on ? 8 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = on ? "#ffc85c" : "rgba(255,255,255,.85)"; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = on ? "#fff" : "rgba(59,38,99,.6)"; ctx.stroke();
+          ctx.font = (on ? "700 " : "600 ") + Math.round(R / 17) + "px 'Segoe UI', system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(40,24,74,.75)";
+          ctx.strokeText(name, q.x, q.y - (on ? 18 : 13));
+          ctx.fillStyle = on ? "#fff4d6" : "#ffffff";
+          ctx.fillText(name, q.x, q.y - (on ? 18 : 13));
+          ctx.globalAlpha = 1;
+        });
+
+        /* shading: terminator and rim */
+        var shade = ctx.createRadialGradient(lx, ly, R * 0.2, cx + R * 0.25, cy + R * 0.3, R * 1.35);
+        shade.addColorStop(0, "rgba(255,255,255,.10)");
+        shade.addColorStop(0.55, "rgba(20,10,45,0)");
+        shade.addColorStop(1, "rgba(12,6,30,.62)");
+        ctx.fillStyle = shade; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        var spec = ctx.createRadialGradient(lx, ly, 0, lx, ly, R * 0.55);
+        spec.addColorStop(0, "rgba(255,255,255,.28)"); spec.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = spec; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        ctx.restore();
+
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(225,212,255,.45)"; ctx.stroke();
+      }
+
+      var prev = performance.now();
+      function frame(now) {
+        var dt = Math.min(64, now - prev); prev = now;
+        if (target) {
+          var dl = target[0] - lon0; while (dl > 180) dl -= 360; while (dl < -180) dl += 360;
+          lon0 += dl * 0.08; lat0 += (target[1] - lat0) * 0.08;
+          if (Math.abs(dl) < 0.3 && Math.abs(target[1] - lat0) < 0.3) { target = null; idleAt = now + 6000; }
+        } else if (!dragging && !reduce && now > idleAt) {
+          lon0 += dt * 0.006;
+        }
+        if (lon0 > 180) lon0 -= 360; if (lon0 < -180) lon0 += 360;
+        draw(now);
+        requestAnimationFrame(frame);
+      }
+      window.globeFocus = function (region) { if (FACE[region]) target = FACE[region].slice(); };
+      canvas.addEventListener("pointerdown", function (e) { dragging = true; target = null; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        lon0 -= (e.clientX - lastX) * 0.4; lat0 += (e.clientY - lastY) * 0.3;
+        lat0 = Math.max(-70, Math.min(70, lat0)); lastX = e.clientX; lastY = e.clientY;
+      });
+      function endDrag() { dragging = false; idleAt = performance.now() + 4000; }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      requestAnimationFrame(frame);
+    }
+
+    fetch("banks.json").then(function (r) { return r.json(); }).then(function (data) {
+      DATA = data; group(data); paintBanks(data);
+    }).catch(function () {});
+    /* seed grouping from the static markup so the picker works before/without fetch */
+    if (!byRegion.size) {
+      document.querySelectorAll(".country-list").forEach(function (l) {
+        var m = new Map();
+        l.querySelectorAll(".country-btn").forEach(function (cb) { m.set(cb.dataset.country, []); });
+        byRegion.set(l.dataset.region, m);
+      });
+      /* bank names come from the lower full list */
+      document.querySelectorAll("#bankList .continent").forEach(function (sec) {
+        var region = sec.querySelector(".cont-name span").textContent.trim();
+        var m = byRegion.get(region) || new Map();
+        sec.querySelectorAll(".country").forEach(function (c) {
+          var country = c.querySelector("h4 span").textContent.trim();
+          m.set(country, Array.prototype.map.call(c.querySelectorAll(".chip"), function (ch) { return ch.textContent.trim(); }));
+        });
+        byRegion.set(region, m);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
