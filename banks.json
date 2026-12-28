@@ -3,8 +3,8 @@
     {
       "continent": "Americas",
       "country": "United States",
-      "name": "Ally Bank",
-      "slug": "ally-bank"
+      "name": "Chase",
+      "slug": "chase"
     },
     {
       "continent": "Americas",
@@ -15,14 +15,8 @@
     {
       "continent": "Americas",
       "country": "United States",
-      "name": "Capital One",
-      "slug": "capital-one"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "Chase",
-      "slug": "chase"
+      "name": "Wells Fargo",
+      "slug": "wells-fargo"
     },
     {
       "continent": "Americas",
@@ -33,110 +27,8 @@
     {
       "continent": "Americas",
       "country": "United States",
-      "name": "Navy Federal Credit Union",
-      "slug": "navy-federal-credit-union"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "Payoneer",
-      "slug": "payoneer"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "PNC Bank",
-      "slug": "pnc-bank"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "SoFi",
-      "slug": "sofi"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "TD Bank (US)",
-      "slug": "td-bank-us"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "Truist",
-      "slug": "truist"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "U.S. Bank",
-      "slug": "us-bank"
-    },
-    {
-      "continent": "Americas",
-      "country": "United States",
-      "name": "Wells Fargo",
-      "slug": "wells-fargo"
-    },
-    {
-      "continent": "Americas",
-      "country": "Canada",
-      "name": "RBC",
-      "slug": "rbc"
-    },
-    {
-      "continent": "Americas",
-      "country": "Canada",
-      "name": "TD Canada Trust",
-      "slug": "td-canada-trust"
-    },
-    {
-      "continent": "Americas",
-      "country": "Canada",
-      "name": "BMO",
-      "slug": "bmo"
-    },
-    {
-      "continent": "Americas",
-      "country": "Canada",
-      "name": "CIBC",
-      "slug": "cibc"
-    },
-    {
-      "continent": "Americas",
-      "country": "Canada",
-      "name": "Scotiabank",
-      "slug": "scotiabank"
-    },
-    {
-      "continent": "Americas",
-      "country": "Brazil",
-      "name": "Itaú Unibanco",
-      "slug": "itau-unibanco"
-    },
-    {
-      "continent": "Americas",
-      "country": "Brazil",
-      "name": "Bradesco",
-      "slug": "bradesco"
-    },
-    {
-      "continent": "Americas",
-      "country": "Brazil",
-      "name": "Banco do Brasil",
-      "slug": "banco-do-brasil"
-    },
-    {
-      "continent": "Americas",
-      "country": "Mexico",
-      "name": "BBVA México",
-      "slug": "bbva-m-xico"
-    },
-    {
-      "continent": "Americas",
-      "country": "Mexico",
-      "name": "Banorte",
-      "slug": "banorte"
+      "name": "Capital One",
+      "slug": "capital-one"
     },
     {
       "continent": "Europe",
@@ -147,8 +39,8 @@
     {
       "continent": "Europe",
       "country": "United Kingdom",
-      "name": "Halifax",
-      "slug": "halifax"
+      "name": "Monzo",
+      "slug": "monzo"
     },
     {
       "continent": "Europe",
@@ -165,74 +57,14 @@
     {
       "continent": "Europe",
       "country": "United Kingdom",
-      "name": "Monzo",
-      "slug": "monzo"
-    },
-    {
-      "continent": "Europe",
-      "country": "United Kingdom",
-      "name": "Nationwide",
-      "slug": "nationwide"
-    },
-    {
-      "continent": "Europe",
-      "country": "United Kingdom",
       "name": "NatWest",
       "slug": "natwest"
     },
     {
       "continent": "Europe",
       "country": "United Kingdom",
-      "name": "Revolut",
-      "slug": "revolut"
-    },
-    {
-      "continent": "Europe",
-      "country": "United Kingdom",
       "name": "Santander UK",
       "slug": "santander-uk"
-    },
-    {
-      "continent": "Europe",
-      "country": "United Kingdom",
-      "name": "Starling Bank",
-      "slug": "starling-bank"
-    },
-    {
-      "continent": "Europe",
-      "country": "United Kingdom",
-      "name": "Wise",
-      "slug": "wise"
-    },
-    {
-      "continent": "Europe",
-      "country": "Germany",
-      "name": "Deutsche Bank",
-      "slug": "deutsche-bank"
-    },
-    {
-      "continent": "Europe",
-      "country": "France",
-      "name": "BNP Paribas",
-      "slug": "bnp-paribas"
-    },
-    {
-      "continent": "Europe",
-      "country": "Netherlands",
-      "name": "ING",
-      "slug": "ing"
-    },
-    {
-      "continent": "Europe",
-      "country": "Italy",
-      "name": "UniCredit",
-      "slug": "unicredit"
-    },
-    {
-      "continent": "Europe",
-      "country": "Switzerland",
-      "name": "UBS",
-      "slug": "ubs"
     },
     {
       "continent": "Asia",
@@ -257,140 +89,12 @@
       "country": "India",
       "name": "Axis Bank",
       "slug": "axis-bank"
-    },
-    {
-      "continent": "Asia",
-      "country": "India",
-      "name": "Kotak Mahindra Bank",
-      "slug": "kotak-mahindra-bank"
-    },
-    {
-      "continent": "Asia",
-      "country": "Singapore",
-      "name": "DBS",
-      "slug": "dbs"
-    },
-    {
-      "continent": "Asia",
-      "country": "Singapore",
-      "name": "OCBC",
-      "slug": "ocbc"
-    },
-    {
-      "continent": "Asia",
-      "country": "Singapore",
-      "name": "UOB",
-      "slug": "uob"
-    },
-    {
-      "continent": "Asia",
-      "country": "Malaysia",
-      "name": "Maybank",
-      "slug": "maybank"
-    },
-    {
-      "continent": "Asia",
-      "country": "Malaysia",
-      "name": "CIMB",
-      "slug": "cimb"
-    },
-    {
-      "continent": "Africa",
-      "country": "South Africa",
-      "name": "Absa",
-      "slug": "absa"
-    },
-    {
-      "continent": "Africa",
-      "country": "South Africa",
-      "name": "Standard Bank",
-      "slug": "standard-bank"
-    },
-    {
-      "continent": "Africa",
-      "country": "Nigeria",
-      "name": "Access Bank",
-      "slug": "access-bank"
-    },
-    {
-      "continent": "Africa",
-      "country": "Nigeria",
-      "name": "Zenith Bank",
-      "slug": "zenith-bank"
-    },
-    {
-      "continent": "Africa",
-      "country": "Kenya",
-      "name": "Equity Bank",
-      "slug": "equity-bank"
-    },
-    {
-      "continent": "Africa",
-      "country": "Kenya",
-      "name": "KCB Bank",
-      "slug": "kcb-bank"
-    },
-    {
-      "continent": "Oceania",
-      "country": "Australia",
-      "name": "ANZ",
-      "slug": "anz"
-    },
-    {
-      "continent": "Oceania",
-      "country": "Australia",
-      "name": "Commonwealth Bank",
-      "slug": "commonwealth-bank"
-    },
-    {
-      "continent": "Oceania",
-      "country": "Australia",
-      "name": "National Australia Bank",
-      "slug": "national-australia-bank"
-    },
-    {
-      "continent": "Oceania",
-      "country": "Australia",
-      "name": "Westpac",
-      "slug": "westpac"
-    },
-    {
-      "continent": "Oceania",
-      "country": "Australia",
-      "name": "Macquarie Bank",
-      "slug": "macquarie-bank"
-    },
-    {
-      "continent": "Oceania",
-      "country": "New Zealand",
-      "name": "ANZ New Zealand",
-      "slug": "anz-new-zealand"
-    },
-    {
-      "continent": "Oceania",
-      "country": "New Zealand",
-      "name": "ASB",
-      "slug": "asb"
-    },
-    {
-      "continent": "Oceania",
-      "country": "New Zealand",
-      "name": "BNZ",
-      "slug": "bnz"
-    },
-    {
-      "continent": "Oceania",
-      "country": "New Zealand",
-      "name": "Westpac NZ",
-      "slug": "westpac-nz"
     }
   ],
-  "note": "Planned coverage list for UI. Not a claim of verified support. Grouped by continent and country.",
+  "note": "Banks with dedicated conversion pages on gotempt.com. Layouts still differ by bank and account type. Grouped by continent and country.",
   "continents": [
     "Americas",
     "Europe",
-    "Asia",
-    "Africa",
-    "Oceania"
+    "Asia"
   ]
 }

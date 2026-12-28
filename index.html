@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>PDF Bank Statement to Excel Converter | gotempt</title>
-  <meta name="description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <title>Bank Statement Converter: Convert PDF Bank Statement to Excel | gotempt</title>
+  <meta name="description" content="Bank statement converter for PDF files. Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://gotempt.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Statement Converter" />
-  <meta property="og:title" content="PDF Bank Statement to Excel Converter | gotempt" />
-  <meta property="og:description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <meta property="og:title" content="Bank Statement Converter: Convert PDF Bank Statement to Excel | gotempt" />
+  <meta property="og:description" content="Bank statement converter for PDF files. Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
   <meta property="og:url" content="https://gotempt.com/" />
   <meta property="og:image" content="https://gotempt.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Bank statement to Excel" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PDF Bank Statement to Excel Converter | gotempt" />
-  <meta name="twitter:description" content="Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
+  <meta name="twitter:title" content="Bank Statement Converter: Convert PDF Bank Statement to Excel | gotempt" />
+  <meta name="twitter:description" content="Bank statement converter for PDF files. Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance." />
   <meta name="twitter:image" content="https://gotempt.com/og-image.png" />
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
         "@id": "https://gotempt.com/#app",
         "name": "Statement Converter",
         "url": "https://gotempt.com/",
-        "description": "Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance.",
+        "description": "Bank statement converter for PDF files. Convert a PDF bank statement to Excel or CSV in your browser. Each transaction is listed with date, description, debit, credit and balance.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript",
@@ -44,7 +44,7 @@
         "mainEntity": [
           { "@type": "Question", "name": "Is my bank statement uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is read and converted in your browser, and the file is not uploaded to a server." } },
           { "@type": "Question", "name": "What does the Excel or CSV file contain?", "acceptedAnswer": { "@type": "Answer", "text": "One row per transaction, with the columns Date, Description, Debit, Credit and Balance. In the Excel file, dates are stored as dates and amounts as numbers." } },
-          { "@type": "Question", "name": "Does it work with every bank?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file." } },
+          { "@type": "Question", "name": "Does it work with every bank?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Statement layouts differ between banks. This site lists banks that have dedicated conversion pages. If no transactions are found, the page says so rather than producing an empty file." } },
           { "@type": "Question", "name": "Is the converter free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The converter is free to use." } }
         ]
       }
@@ -419,7 +419,8 @@
     .country h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
     .country h4 span:last-child { font-size: 14px; font-weight: 400; color: #6a6474; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; line-height: 1.4; }
-    .chip { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid #ddd4ea; font-size: 15px; color: #2b2833; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid #ddd4ea; font-size: 15px; color: #2b2833; text-decoration: none; }
+    .bank-grid a { display: flex; align-items: center; gap: 10px; width: 100%; color: inherit; text-decoration: none; }
     .chip::after { content: none; }
 
     /* footer */
@@ -788,7 +789,7 @@
       </a>
       <nav class="nav-links" aria-label="Main">
         <a href="#how">How it works</a>
-        <a href="#banks">Banks</a>
+        <a href="/banks/">Banks</a>
         <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
       </nav>
@@ -799,17 +800,17 @@
   <div class="page-head">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">PDF bank statements to Excel or CSV</p>
-        <h1>Bank statement to Excel</h1>
-        <p class="lead">Upload a PDF bank statement and download the transactions as Excel or CSV. Choose your region and country to see the banks on our planned coverage list.</p>
+        <p class="hero-kicker">Bank statement converter</p>
+        <h1>Convert PDF bank statement to Excel</h1>
+        <p class="lead">Use this bank statement converter to turn a PDF into Excel or CSV. The file is read in your browser and is not uploaded. Open a bank page for download steps, then convert the statement here.</p>
         <div class="hero-actions">
           <a class="hero-btn solid" href="#workspace">Convert a statement</a>
-          <a class="hero-btn ghost" href="#banks">Choose your country</a>
+          <a class="hero-btn ghost" href="/banks/">Browse bank pages</a>
         </div>
         <ul class="hero-stats">
-          <li><b>5</b>continents</li>
-          <li><b>18</b>countries</li>
-          <li><b>64</b>listed banks</li>
+          <li><b>3</b>continents</li>
+          <li><b>3</b>countries</li>
+          <li><b>15</b>listed banks</li>
         </ul>
       </div>
       <div class="globe-stage" aria-hidden="true">
@@ -826,7 +827,7 @@
         <div class="picker-head">
           <div>
             <h2>Find banks by country</h2>
-            <p>Pick a region, then a country, to see its listed banks.</p>
+            <p>Pick a region, then a country, to open a bank page. These listed banks have dedicated conversion pages.</p>
           </div>
           <div class="picker-search">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -839,33 +840,29 @@
           <div class="step step-region">
             <p class="step-label" id="lblRegion"><span class="step-num">1</span>Region</p>
             <div class="region-list" role="tablist" aria-labelledby="lblRegion" aria-orientation="vertical">
-              <button type="button" class="region-btn" role="tab" id="reg-0" aria-selected="true" aria-controls="countries-0" data-region="Americas" tabindex="0"><span>Americas</span><small>4 countries · 23 banks</small></button>
-              <button type="button" class="region-btn" role="tab" id="reg-1" aria-selected="false" aria-controls="countries-1" data-region="Europe" tabindex="-1"><span>Europe</span><small>6 countries · 16 banks</small></button>
-              <button type="button" class="region-btn" role="tab" id="reg-2" aria-selected="false" aria-controls="countries-2" data-region="Asia" tabindex="-1"><span>Asia</span><small>3 countries · 10 banks</small></button>
-              <button type="button" class="region-btn" role="tab" id="reg-3" aria-selected="false" aria-controls="countries-3" data-region="Africa" tabindex="-1"><span>Africa</span><small>3 countries · 6 banks</small></button>
-              <button type="button" class="region-btn" role="tab" id="reg-4" aria-selected="false" aria-controls="countries-4" data-region="Oceania" tabindex="-1"><span>Oceania</span><small>2 countries · 9 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-0" aria-selected="true" aria-controls="countries-0" data-region="Americas" tabindex="0"><span>Americas</span><small>1 country · 5 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-1" aria-selected="false" aria-controls="countries-1" data-region="Europe" tabindex="-1"><span>Europe</span><small>1 country · 6 banks</small></button>
+              <button type="button" class="region-btn" role="tab" id="reg-2" aria-selected="false" aria-controls="countries-2" data-region="Asia" tabindex="-1"><span>Asia</span><small>1 country · 4 banks</small></button>
             </div>
           </div>
           <div class="step step-country">
             <p class="step-label" id="lblCountry"><span class="step-num">2</span>Country</p>
-            <div class="country-list" id="countries-0" role="group" aria-label="Countries in Americas" data-region="Americas"><button type="button" class="country-btn" aria-pressed="true" data-region="Americas" data-country="United States"><span>United States</span><small>13 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Canada"><span>Canada</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Brazil"><span>Brazil</span><small>3 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Americas" data-country="Mexico"><span>Mexico</span><small>2 banks</small></button></div>
-            <div class="country-list" id="countries-1" role="group" aria-label="Countries in Europe" data-region="Europe" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="United Kingdom"><span>United Kingdom</span><small>11 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Germany"><span>Germany</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="France"><span>France</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Netherlands"><span>Netherlands</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Italy"><span>Italy</span><small>1 bank</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="Switzerland"><span>Switzerland</span><small>1 bank</small></button></div>
-            <div class="country-list" id="countries-2" role="group" aria-label="Countries in Asia" data-region="Asia" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="India"><span>India</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="Singapore"><span>Singapore</span><small>3 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="Malaysia"><span>Malaysia</span><small>2 banks</small></button></div>
-            <div class="country-list" id="countries-3" role="group" aria-label="Countries in Africa" data-region="Africa" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="South Africa"><span>South Africa</span><small>2 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="Nigeria"><span>Nigeria</span><small>2 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Africa" data-country="Kenya"><span>Kenya</span><small>2 banks</small></button></div>
-            <div class="country-list" id="countries-4" role="group" aria-label="Countries in Oceania" data-region="Oceania" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Oceania" data-country="Australia"><span>Australia</span><small>5 banks</small></button><button type="button" class="country-btn" aria-pressed="false" data-region="Oceania" data-country="New Zealand"><span>New Zealand</span><small>4 banks</small></button></div>
+            <div class="country-list" id="countries-0" role="group" aria-label="Countries in Americas" data-region="Americas"><button type="button" class="country-btn" aria-pressed="true" data-region="Americas" data-country="United States"><span>United States</span><small>5 banks</small></button></div>
+            <div class="country-list" id="countries-1" role="group" aria-label="Countries in Europe" data-region="Europe" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Europe" data-country="United Kingdom"><span>United Kingdom</span><small>6 banks</small></button></div>
+            <div class="country-list" id="countries-2" role="group" aria-label="Countries in Asia" data-region="Asia" hidden><button type="button" class="country-btn" aria-pressed="false" data-region="Asia" data-country="India"><span>India</span><small>4 banks</small></button></div>
           </div>
           <div class="step step-banks">
             <p class="step-label"><span class="step-num">3</span>Banks</p>
             <div class="result-card" id="bankResult" aria-live="polite">
               <p class="result-crumb" id="resultCrumb">Americas</p>
-              <h3 class="result-title"><span id="resultCountry">United States</span><small id="resultCount">13 banks</small></h3>
-              <ul class="bank-grid" id="resultBanks"><li data-bank="Ally Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">AB</span><span>Ally Bank</span></li><li data-bank="Bank of America" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">BO</span><span>Bank of America</span></li><li data-bank="Capital One" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CO</span><span>Capital One</span></li><li data-bank="Chase" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CH</span><span>Chase</span></li><li data-bank="Citibank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">CI</span><span>Citibank</span></li><li data-bank="Navy Federal Credit Union" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">NF</span><span>Navy Federal Credit Union</span></li><li data-bank="Payoneer" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PA</span><span>Payoneer</span></li><li data-bank="PNC Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PB</span><span>PNC Bank</span></li><li data-bank="SoFi" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">SO</span><span>SoFi</span></li><li data-bank="TD Bank (US)" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TB</span><span>TD Bank (US)</span></li><li data-bank="Truist" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TR</span><span>Truist</span></li><li data-bank="U.S. Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">UB</span><span>U.S. Bank</span></li><li data-bank="Wells Fargo" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">WF</span><span>Wells Fargo</span></li></ul>
-              <p class="result-note">Listed banks are planned coverage, not confirmed support.</p>
+              <h3 class="result-title"><span id="resultCountry">United States</span><small id="resultCount">5 banks</small></h3>
+              <ul class="bank-grid" id="resultBanks"><li><a href="/banks/chase/"><span class="bank-mono" aria-hidden="true">CH</span><span>Chase</span></a></li><li><a href="/banks/bank-of-america/"><span class="bank-mono" aria-hidden="true">BO</span><span>Bank of America</span></a></li><li><a href="/banks/wells-fargo/"><span class="bank-mono" aria-hidden="true">WF</span><span>Wells Fargo</span></a></li><li><a href="/banks/citibank/"><span class="bank-mono" aria-hidden="true">CI</span><span>Citibank</span></a></li><li><a href="/banks/capital-one/"><span class="bank-mono" aria-hidden="true">CO</span><span>Capital One</span></a></li></ul>
+              <p class="result-note">Listed banks have dedicated conversion pages. Check extracted rows against the PDF.</p>
             </div>
           </div>
         </div>
         <div class="picker-foot">
-          <span>Listed banks are planned coverage, not confirmed support.</span>
+          <span>Listed banks have dedicated conversion pages. Check extracted rows against the PDF.</span>
           <a href="#workspace">Convert a statement</a>
         </div>
       </div>
@@ -873,35 +870,16 @@
         <summary>View all listed banks by continent</summary>
         <section class="card banks-sec" id="allBanks">
           <h2>All listed banks</h2>
-          <p class="banks-note">Listed banks are planned coverage, not confirmed support.</p>
+          <p class="banks-note">These banks have dedicated conversion pages. Statement layouts still differ, so check extracted rows against the PDF. <a href="/banks/">See all bank pages</a>.</p>
           <div class="continents" id="bankList">
-          <section class="continent"><h3 class="cont-name"><span>Americas</span><span class="cont-count">23 banks</span></h3><div class="countries">
-          <div class="country"><h4><span>United States</span><span>13 banks</span></h4><div class="chips"><span class="chip" data-bank="Ally Bank" role="button" tabindex="0" aria-pressed="false">Ally Bank</span><span class="chip" data-bank="Bank of America" role="button" tabindex="0" aria-pressed="false">Bank of America</span><span class="chip" data-bank="Capital One" role="button" tabindex="0" aria-pressed="false">Capital One</span><span class="chip" data-bank="Chase" role="button" tabindex="0" aria-pressed="false">Chase</span><span class="chip" data-bank="Citibank" role="button" tabindex="0" aria-pressed="false">Citibank</span><span class="chip" data-bank="Navy Federal Credit Union" role="button" tabindex="0" aria-pressed="false">Navy Federal Credit Union</span><span class="chip" data-bank="Payoneer" role="button" tabindex="0" aria-pressed="false">Payoneer</span><span class="chip" data-bank="PNC Bank" role="button" tabindex="0" aria-pressed="false">PNC Bank</span><span class="chip" data-bank="SoFi" role="button" tabindex="0" aria-pressed="false">SoFi</span><span class="chip" data-bank="TD Bank (US)" role="button" tabindex="0" aria-pressed="false">TD Bank (US)</span><span class="chip" data-bank="Truist" role="button" tabindex="0" aria-pressed="false">Truist</span><span class="chip" data-bank="U.S. Bank" role="button" tabindex="0" aria-pressed="false">U.S. Bank</span><span class="chip" data-bank="Wells Fargo" role="button" tabindex="0" aria-pressed="false">Wells Fargo</span></div></div>
-          <div class="country"><h4><span>Canada</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="RBC" role="button" tabindex="0" aria-pressed="false">RBC</span><span class="chip" data-bank="TD Canada Trust" role="button" tabindex="0" aria-pressed="false">TD Canada Trust</span><span class="chip" data-bank="BMO" role="button" tabindex="0" aria-pressed="false">BMO</span><span class="chip" data-bank="CIBC" role="button" tabindex="0" aria-pressed="false">CIBC</span><span class="chip" data-bank="Scotiabank" role="button" tabindex="0" aria-pressed="false">Scotiabank</span></div></div>
-          <div class="country"><h4><span>Brazil</span><span>3 banks</span></h4><div class="chips"><span class="chip" data-bank="Itaú Unibanco" role="button" tabindex="0" aria-pressed="false">Itaú Unibanco</span><span class="chip" data-bank="Bradesco" role="button" tabindex="0" aria-pressed="false">Bradesco</span><span class="chip" data-bank="Banco do Brasil" role="button" tabindex="0" aria-pressed="false">Banco do Brasil</span></div></div>
-          <div class="country"><h4><span>Mexico</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="BBVA México" role="button" tabindex="0" aria-pressed="false">BBVA México</span><span class="chip" data-bank="Banorte" role="button" tabindex="0" aria-pressed="false">Banorte</span></div></div>
+          <section class="continent"><h3 class="cont-name"><span>Americas</span><span class="cont-count">5 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>United States</span><span>5 banks</span></h4><div class="chips"><a class="chip" href="/banks/chase/">Chase</a><a class="chip" href="/banks/bank-of-america/">Bank of America</a><a class="chip" href="/banks/wells-fargo/">Wells Fargo</a><a class="chip" href="/banks/citibank/">Citibank</a><a class="chip" href="/banks/capital-one/">Capital One</a></div></div>
           </div></section>
-          <section class="continent"><h3 class="cont-name"><span>Europe</span><span class="cont-count">16 banks</span></h3><div class="countries">
-          <div class="country"><h4><span>United Kingdom</span><span>11 banks</span></h4><div class="chips"><span class="chip" data-bank="Barclays" role="button" tabindex="0" aria-pressed="false">Barclays</span><span class="chip" data-bank="Halifax" role="button" tabindex="0" aria-pressed="false">Halifax</span><span class="chip" data-bank="HSBC UK" role="button" tabindex="0" aria-pressed="false">HSBC UK</span><span class="chip" data-bank="Lloyds Bank" role="button" tabindex="0" aria-pressed="false">Lloyds Bank</span><span class="chip" data-bank="Monzo" role="button" tabindex="0" aria-pressed="false">Monzo</span><span class="chip" data-bank="Nationwide" role="button" tabindex="0" aria-pressed="false">Nationwide</span><span class="chip" data-bank="NatWest" role="button" tabindex="0" aria-pressed="false">NatWest</span><span class="chip" data-bank="Revolut" role="button" tabindex="0" aria-pressed="false">Revolut</span><span class="chip" data-bank="Santander UK" role="button" tabindex="0" aria-pressed="false">Santander UK</span><span class="chip" data-bank="Starling Bank" role="button" tabindex="0" aria-pressed="false">Starling Bank</span><span class="chip" data-bank="Wise" role="button" tabindex="0" aria-pressed="false">Wise</span></div></div>
-          <div class="country"><h4><span>Germany</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="Deutsche Bank" role="button" tabindex="0" aria-pressed="false">Deutsche Bank</span></div></div>
-          <div class="country"><h4><span>France</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="BNP Paribas" role="button" tabindex="0" aria-pressed="false">BNP Paribas</span></div></div>
-          <div class="country"><h4><span>Netherlands</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="ING" role="button" tabindex="0" aria-pressed="false">ING</span></div></div>
-          <div class="country"><h4><span>Italy</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UniCredit" role="button" tabindex="0" aria-pressed="false">UniCredit</span></div></div>
-          <div class="country"><h4><span>Switzerland</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UBS" role="button" tabindex="0" aria-pressed="false">UBS</span></div></div>
+          <section class="continent"><h3 class="cont-name"><span>Europe</span><span class="cont-count">6 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>United Kingdom</span><span>6 banks</span></h4><div class="chips"><a class="chip" href="/banks/barclays/">Barclays</a><a class="chip" href="/banks/monzo/">Monzo</a><a class="chip" href="/banks/hsbc-uk/">HSBC UK</a><a class="chip" href="/banks/lloyds-bank/">Lloyds Bank</a><a class="chip" href="/banks/natwest/">NatWest</a><a class="chip" href="/banks/santander-uk/">Santander UK</a></div></div>
           </div></section>
-          <section class="continent"><h3 class="cont-name"><span>Asia</span><span class="cont-count">10 banks</span></h3><div class="countries">
-          <div class="country"><h4><span>India</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="HDFC Bank" role="button" tabindex="0" aria-pressed="false">HDFC Bank</span><span class="chip" data-bank="ICICI Bank" role="button" tabindex="0" aria-pressed="false">ICICI Bank</span><span class="chip" data-bank="State Bank of India" role="button" tabindex="0" aria-pressed="false">State Bank of India</span><span class="chip" data-bank="Axis Bank" role="button" tabindex="0" aria-pressed="false">Axis Bank</span><span class="chip" data-bank="Kotak Mahindra Bank" role="button" tabindex="0" aria-pressed="false">Kotak Mahindra Bank</span></div></div>
-          <div class="country"><h4><span>Singapore</span><span>3 banks</span></h4><div class="chips"><span class="chip" data-bank="DBS" role="button" tabindex="0" aria-pressed="false">DBS</span><span class="chip" data-bank="OCBC" role="button" tabindex="0" aria-pressed="false">OCBC</span><span class="chip" data-bank="UOB" role="button" tabindex="0" aria-pressed="false">UOB</span></div></div>
-          <div class="country"><h4><span>Malaysia</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Maybank" role="button" tabindex="0" aria-pressed="false">Maybank</span><span class="chip" data-bank="CIMB" role="button" tabindex="0" aria-pressed="false">CIMB</span></div></div>
-          </div></section>
-          <section class="continent"><h3 class="cont-name"><span>Africa</span><span class="cont-count">6 banks</span></h3><div class="countries">
-          <div class="country"><h4><span>South Africa</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Absa" role="button" tabindex="0" aria-pressed="false">Absa</span><span class="chip" data-bank="Standard Bank" role="button" tabindex="0" aria-pressed="false">Standard Bank</span></div></div>
-          <div class="country"><h4><span>Nigeria</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Access Bank" role="button" tabindex="0" aria-pressed="false">Access Bank</span><span class="chip" data-bank="Zenith Bank" role="button" tabindex="0" aria-pressed="false">Zenith Bank</span></div></div>
-          <div class="country"><h4><span>Kenya</span><span>2 banks</span></h4><div class="chips"><span class="chip" data-bank="Equity Bank" role="button" tabindex="0" aria-pressed="false">Equity Bank</span><span class="chip" data-bank="KCB Bank" role="button" tabindex="0" aria-pressed="false">KCB Bank</span></div></div>
-          </div></section>
-          <section class="continent"><h3 class="cont-name"><span>Oceania</span><span class="cont-count">9 banks</span></h3><div class="countries">
-          <div class="country"><h4><span>Australia</span><span>5 banks</span></h4><div class="chips"><span class="chip" data-bank="ANZ" role="button" tabindex="0" aria-pressed="false">ANZ</span><span class="chip" data-bank="Commonwealth Bank" role="button" tabindex="0" aria-pressed="false">Commonwealth Bank</span><span class="chip" data-bank="National Australia Bank" role="button" tabindex="0" aria-pressed="false">National Australia Bank</span><span class="chip" data-bank="Westpac" role="button" tabindex="0" aria-pressed="false">Westpac</span><span class="chip" data-bank="Macquarie Bank" role="button" tabindex="0" aria-pressed="false">Macquarie Bank</span></div></div>
-          <div class="country"><h4><span>New Zealand</span><span>4 banks</span></h4><div class="chips"><span class="chip" data-bank="ANZ New Zealand" role="button" tabindex="0" aria-pressed="false">ANZ New Zealand</span><span class="chip" data-bank="ASB" role="button" tabindex="0" aria-pressed="false">ASB</span><span class="chip" data-bank="BNZ" role="button" tabindex="0" aria-pressed="false">BNZ</span><span class="chip" data-bank="Westpac NZ" role="button" tabindex="0" aria-pressed="false">Westpac NZ</span></div></div>
+          <section class="continent"><h3 class="cont-name"><span>Asia</span><span class="cont-count">4 banks</span></h3><div class="countries">
+          <div class="country"><h4><span>India</span><span>4 banks</span></h4><div class="chips"><a class="chip" href="/banks/hdfc-bank/">HDFC Bank</a><a class="chip" href="/banks/icici-bank/">ICICI Bank</a><a class="chip" href="/banks/state-bank-of-india/">State Bank of India</a><a class="chip" href="/banks/axis-bank/">Axis Bank</a></div></div>
           </div></section>
           </div>
         </section>
@@ -1022,7 +1000,7 @@
           </div>
           <div class="qa">
             <dt>Does it work with every bank?</dt>
-            <dd>Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file.</dd>
+            <dd>Not necessarily. Statement layouts differ between banks. The banks listed on this page have dedicated conversion pages. If no transactions are found, the page says so rather than producing an empty file.</dd>
           </div>
           <div class="qa">
             <dt>Is the converter free?</dt>
@@ -1042,6 +1020,7 @@
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="/">Converter</a>
+        <a href="/banks/">Banks</a>
         <a href="/blog/">Blog</a>
         <a href="/blog/how-to-convert-pdf-bank-statement-to-excel/">How to convert</a>
         <a href="/about/">About</a>
@@ -1312,15 +1291,22 @@
     /* ---------- data ---------- */
     var DATA = null;
     var byRegion = new Map();
+    var slugByName = {};
     function group(data) {
       byRegion = new Map();
+      slugByName = {};
       ((data && data.banks) || []).forEach(function (b) {
         if (!b.continent || !b.country) return;
         if (!byRegion.has(b.continent)) byRegion.set(b.continent, new Map());
         var c = byRegion.get(b.continent);
         if (!c.has(b.country)) c.set(b.country, []);
         c.get(b.country).push(b.name);
+        if (b.slug) slugByName[b.name] = b.slug;
       });
+    }
+    function bankHref(name) {
+      var slug = slugByName[name];
+      return slug ? "/banks/" + slug + "/" : "";
     }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function cnt(n) { return n + (n === 1 ? " bank" : " banks"); }
@@ -1393,7 +1379,10 @@
       document.getElementById("resultCountry").textContent = country;
       document.getElementById("resultCount").textContent = cnt(names.length);
       document.getElementById("resultBanks").innerHTML = names.map(function (n) {
-        return '<li data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? 'true' : 'false') + '"' + ((hit && hit === n) || selectedBank === n ? ' class="' + [hit && hit === n ? 'hit' : '', selectedBank === n ? 'selected' : ''].filter(Boolean).join(' ') + '"' : "") + '><span class="bank-mono" aria-hidden="true">' + esc(mono(n)) + '</span><span>' + esc(n) + '</span></li>';
+        var href = bankHref(n);
+        var inner = '<span class="bank-mono" aria-hidden="true">' + esc(mono(n)) + '</span><span>' + esc(n) + '</span>';
+        if (href) return '<li' + ((hit && hit === n) ? ' class="hit"' : "") + '><a href="' + href + '">' + inner + '</a></li>';
+        return '<li data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? 'true' : 'false') + '"' + ((hit && hit === n) || selectedBank === n ? ' class="' + [hit && hit === n ? 'hit' : '', selectedBank === n ? 'selected' : ''].filter(Boolean).join(' ') + '"' : "") + '>' + inner + '</li>';
       }).join("");
       result.classList.remove("swap"); void result.offsetWidth; result.classList.add("swap");
       if (window.globeFocus) window.globeFocus(region);
@@ -1477,7 +1466,7 @@
         var tot = 0; c.forEach(function (names) { tot += names.length; });
         out += '<section class="continent"><h3 class="cont-name"><span>' + esc(cont) + '</span><span class="cont-count">' + cnt(tot) + '</span></h3><div class="countries">';
         c.forEach(function (names, country) {
-          out += '<div class="country"><h4><span>' + esc(country) + '</span><span>' + cnt(names.length) + '</span></h4><div class="chips">' + names.map(function (n) { return '<span class="chip' + (selectedBank === n ? ' selected' : '') + '" data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? 'true' : 'false') + '">' + esc(n) + '</span>'; }).join("") + '</div></div>';
+          out += '<div class="country"><h4><span>' + esc(country) + '</span><span>' + cnt(names.length) + '</span></h4><div class="chips">' + names.map(function (n) { var href = bankHref(n); return href ? '<a class="chip" href="' + href + '">' + esc(n) + '</a>' : '<span class="chip" data-bank="' + esc(n) + '" role="button" tabindex="0">' + esc(n) + '</span>'; }).join("") + '</div></div>';
         });
         out += '</div></section>';
       });
@@ -1706,7 +1695,13 @@
         var m = byRegion.get(region) || new Map();
         sec.querySelectorAll(".country").forEach(function (c) {
           var country = c.querySelector("h4 span").textContent.trim();
-          m.set(country, Array.prototype.map.call(c.querySelectorAll(".chip"), function (ch) { return ch.textContent.trim(); }));
+          m.set(country, Array.prototype.map.call(c.querySelectorAll(".chip"), function (ch) {
+            var name = ch.textContent.trim();
+            var href = ch.getAttribute("href") || "";
+            var slugMatch = href.match(/\/banks\/([^/]+)\//);
+            if (slugMatch) slugByName[name] = slugMatch[1];
+            return name;
+          }));
         });
         byRegion.set(region, m);
       });

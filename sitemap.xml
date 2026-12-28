@@ -1,15 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gotempt.com/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://gotempt.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://gotempt.com/blog/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://gotempt.com/blog/how-to-convert-pdf-bank-statement-to-excel/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://gotempt.com/about/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://gotempt.com/disclaimer/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://gotempt.com/about/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/disclaimer/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://gotempt.com/privacy/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://gotempt.com/terms/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://gotempt.com/banks/chase/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://gotempt.com/banks/monzo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://gotempt.com/blog/why-scanned-pdf-bank-statement-does-not-convert/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://gotempt.com/blog/dates-and-amounts-showing-as-text-in-excel/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://gotempt.com/blog/how-to-convert-pdf-bank-statement-to-csv/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://gotempt.com/blog/how-to-convert-pdf-bank-statement-to-csv/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/chase/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/bank-of-america/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/wells-fargo/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/citibank/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/capital-one/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/barclays/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/monzo/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/hsbc-uk/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/lloyds-bank/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/natwest/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/santander-uk/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/hdfc-bank/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/icici-bank/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/state-bank-of-india/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gotempt.com/banks/axis-bank/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
