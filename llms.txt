@@ -16,5 +16,6 @@ Pages:
 - https://gotempt.com/blog/how-to-convert-pdf-bank-statement-to-excel/ — how to convert a PDF bank statement to Excel
 - https://gotempt.com/about/ — about
 - https://gotempt.com/disclaimer/ — disclaimer
+- https://gotempt.com/no-upload/ — no-upload in-browser bank statement converter
 - https://gotempt.com/privacy/ — privacy policy
 - https://gotempt.com/terms/ — terms of use

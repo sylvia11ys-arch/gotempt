@@ -659,6 +659,7 @@
     <article class="panel-doc">
       <h2>What you need</h2>
       <p>Use a PDF bank statement that has selectable text. A scanned statement, or a PDF that is only a picture of the page, may not contain text the converter can read.</p>
+      <p>You can download the statement from your bank as a PDF, or use a PDF you already saved. The converter does not need your online banking password. It only reads the file you choose.</p>
 
       <h2>Steps</h2>
       <ol>
@@ -669,14 +670,17 @@
         <li>If the statement shows opening and closing balances, compare those figures with the extracted totals under Statement checks.</li>
         <li>Download the result as an Excel workbook (.xlsx) or a CSV file.</li>
       </ol>
-      <p>If you want to see the layout first, try the Chase or Monzo sample on the page. The samples are fictional.</p>
+      <p>If you want to see the layout first, try the Chase or Monzo sample on the page, or download the fictional <a href="/samples/us/chase-sample.pdf">Chase sample PDF</a> or <a href="/samples/uk/monzo-sample.pdf">Monzo sample PDF</a> directly. The samples are not real bank statements.</p>
+
+      <h2>Statement checks</h2>
+      <p>When your PDF shows opening and closing balances, the converter totals the extracted debits and credits and compares them with the statement. The result appears under <strong>Statement checks</strong> on the homepage. Use that as a quick check, then still compare individual rows with the PDF.</p>
 
       <h2>What the downloaded file contains</h2>
       <p>Each transaction is one row, with these columns: Date, Description, Debit, Credit, and Balance.</p>
       <p>In the Excel file, dates are stored as dates and amounts as numbers, so you can sort and total them.</p>
 
       <h2>Is the PDF uploaded?</h2>
-      <p>No. The PDF is read in your browser. It is not uploaded to a server.</p>
+      <p>No. The PDF is read in your browser. It is not uploaded to a server. Read more on the <a href="/no-upload/">no-upload bank statement converter</a> page.</p>
 
       <h2>Will it read every statement?</h2>
       <p>Not necessarily. Banks lay statements out differently, and a layout the converter does not recognize may produce no transactions. If that happens, the page says so instead of giving you an empty file.</p>
