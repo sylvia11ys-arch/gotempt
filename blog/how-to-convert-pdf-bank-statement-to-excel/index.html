@@ -658,8 +658,9 @@
   <main class="doc">
     <article class="panel-doc">
       <h2>What you need</h2>
-      <p>Use a PDF bank statement that has selectable text. A scanned statement, or a PDF that is only a picture of the page, may not contain text the converter can read.</p>
-      <p>You can download the statement from your bank as a PDF, or use a PDF you already saved. The converter does not need your online banking password. It only reads the file you choose.</p>
+      <p>Use a PDF bank statement that has selectable text. A scanned statement, or a PDF that is only a picture of the page, may not contain text the converter can read. If you can highlight words with your cursor in a PDF viewer, the file usually has text; if you can only select the whole page as an image, it is likely scanned.</p>
+      <p>You can download the statement from your bank as a PDF, or use a PDF you already saved. The converter does not need your online banking password. It only reads the file you choose on your device.</p>
+      <p>Keep the original PDF open while you review the Excel rows. Spot-check a few dates, descriptions, and amounts before you rely on the spreadsheet for bookkeeping or tax work.</p>
 
       <h2>Steps</h2>
       <ol>
@@ -672,22 +673,37 @@
       </ol>
       <p>If you want to see the layout first, try the Chase or Monzo sample on the page, or download the fictional <a href="/samples/us/chase-sample.pdf">Chase sample PDF</a> or <a href="/samples/uk/monzo-sample.pdf">Monzo sample PDF</a> directly. The samples are not real bank statements.</p>
 
+      <h2>Bank guides</h2>
+      <p>Banks export statements in different places in their apps and online banking. These landing pages walk through how to get a PDF (and when a native spreadsheet export may already be enough), then point you back to the converter:</p>
+      <ul>
+        <li><a href="/banks/chase/">Chase</a> and <a href="/banks/bank-of-america/">Bank of America</a> (US)</li>
+        <li><a href="/banks/wells-fargo/">Wells Fargo</a> and <a href="/banks/capital-one/">Capital One</a> (US)</li>
+        <li><a href="/banks/monzo/">Monzo</a>, <a href="/banks/revolut/">Revolut</a>, and <a href="/banks/starling-bank/">Starling Bank</a> (UK / multi-currency apps)</li>
+        <li><a href="/banks/barclays/">Barclays</a>, <a href="/banks/hsbc-uk/">HSBC UK</a>, and <a href="/banks/lloyds-bank/">Lloyds Bank</a> (UK high-street)</li>
+        <li><a href="/banks/hdfc-bank/">HDFC Bank</a> and <a href="/banks/axis-bank/">Axis Bank</a> (India)</li>
+      </ul>
+      <p>See the full list on the <a href="/banks/">banks hub</a>. Listed banks are planned coverage, not confirmed support for every layout.</p>
+
       <h2>Statement checks</h2>
-      <p>When your PDF shows opening and closing balances, the converter totals the extracted debits and credits and compares them with the statement. The result appears under <strong>Statement checks</strong> on the homepage. Use that as a quick check, then still compare individual rows with the PDF.</p>
+      <p>When your PDF shows opening and closing balances, the converter totals the extracted debits and credits and compares them with the statement. The result appears under <strong>Statement checks</strong> on the homepage. A match is a useful signal that the row set is complete; a mismatch means you should re-check missing or misread lines before you use the file.</p>
+      <p>Use Statement checks as a quick screen, then still compare individual rows with the PDF—especially fees, interest, and transfers that sit outside the main transaction table on some statements.</p>
 
       <h2>What the downloaded file contains</h2>
       <p>Each transaction is one row, with these columns: Date, Description, Debit, Credit, and Balance.</p>
-      <p>In the Excel file, dates are stored as dates and amounts as numbers, so you can sort and total them.</p>
+      <p>In the Excel file, dates are stored as dates and amounts as numbers, so you can sort and total them. Choose Excel when you want to stay in a workbook; choose CSV if you need a plain-text import for another tool. If dates or amounts later show as text in Excel, see <a href="/blog/dates-and-amounts-showing-as-text-in-excel/">dates and amounts showing as text in Excel</a>.</p>
+
+      <h2>Excel vs CSV</h2>
+      <p>Both downloads use the same columns. Excel (.xlsx) preserves typed dates and numbers. CSV is plain text that many accounting tools and Google Sheets import cleanly. For a CSV-focused walkthrough, see <a href="/blog/how-to-convert-pdf-bank-statement-to-csv/">how to convert a PDF bank statement to CSV</a>.</p>
 
       <h2>Is the PDF uploaded?</h2>
       <p>No. The PDF is read in your browser. It is not uploaded to a server. Read more on the <a href="/no-upload/">no-upload bank statement converter</a> page.</p>
 
       <h2>Will it read every statement?</h2>
       <p>Not necessarily. Banks lay statements out differently, and a layout the converter does not recognize may produce no transactions. If that happens, the page says so instead of giving you an empty file.</p>
-      <p>The banks named on the homepage are planned coverage, not confirmed support. Check the extracted rows against the original PDF before you use them.</p>
+      <p>The banks named on the homepage are planned coverage, not confirmed support. Scanned image-only PDFs are a common failure mode; see <a href="/blog/why-scanned-pdf-bank-statement-does-not-convert/">why a scanned PDF bank statement may not convert</a>. Always check the extracted rows against the original PDF before you use them.</p>
 
       <h2>Is it free?</h2>
-      <p>Yes. The converter is free to use.</p>
+      <p>Yes. The converter is free to use. There is no account to create for conversion.</p>
       <h2>Related</h2>
       <ul>
         <li><a href="/blog/how-to-convert-pdf-bank-statement-to-csv/">How to convert a PDF bank statement to CSV</a></li>
@@ -695,6 +711,11 @@
         <li><a href="/blog/dates-and-amounts-showing-as-text-in-excel/">Dates and amounts showing as text in Excel</a></li>
         <li><a href="/banks/chase/">Chase statement to Excel</a></li>
         <li><a href="/banks/monzo/">Monzo statement to Excel</a></li>
+        <li><a href="/banks/bank-of-america/">Bank of America statement to Excel</a></li>
+        <li><a href="/banks/wells-fargo/">Wells Fargo statement to Excel</a></li>
+        <li><a href="/banks/revolut/">Revolut statement to Excel</a></li>
+        <li><a href="/banks/barclays/">Barclays statement to Excel</a></li>
+        <li><a href="/banks/">All bank guides</a></li>
       </ul>
       <div class="cta">
         <p>Have a PDF bank statement to convert?</p>

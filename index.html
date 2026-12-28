@@ -6,13 +6,13 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Bank Statement Converter: PDF to Excel or CSV | gotempt</title>
-  <meta name="description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks compare extracted totals with the statement when balances are shown." />
+  <meta name="description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks run when balances are shown." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://gotempt.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Statement Converter" />
   <meta property="og:title" content="Bank Statement Converter: PDF to Excel or CSV | gotempt" />
-  <meta property="og:description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks compare extracted totals with the statement when balances are shown." />
+  <meta property="og:description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks run when balances are shown." />
   <meta property="og:url" content="https://gotempt.com/" />
   <meta property="og:image" content="https://gotempt.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Bank statement converter" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bank Statement Converter: PDF to Excel or CSV | gotempt" />
-  <meta name="twitter:description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks compare extracted totals with the statement when balances are shown." />
+  <meta name="twitter:description" content="Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks run when balances are shown." />
   <meta name="twitter:image" content="https://gotempt.com/og-image.png" />
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
         "@id": "https://gotempt.com/#app",
         "name": "Statement Converter",
         "url": "https://gotempt.com/",
-        "description": "Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks compare extracted totals with the statement when balances are shown.",
+        "description": "Convert a PDF bank statement to Excel or CSV in your browser. The file is not uploaded. Balance checks run when balances are shown.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript",
@@ -1008,7 +1008,7 @@
         <section class="card how" id="how">
           <h2>How it works</h2>
           <ol>
-            <li>Upload a PDF bank statement, or try one of the samples.</li>
+            <li>Select or drop a PDF bank statement, or try one of the samples.</li>
             <li>Click Convert to Excel and review the transactions.</li>
             <li>Download the result as an Excel workbook or CSV file.</li>
           </ol>
@@ -1059,18 +1059,13 @@
     </div>
   </footer>
 
-  <script src="vendor/pdf.min.js" defer></script>
-  <script src="vendor/xlsx.full.min.js" defer></script>
   <script src="js/pdf-extract.js" defer></script>
   <script src="js/converter.js" defer></script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
-    }
-
     let selectedFile = null;
     let lastResult = null;
+    let vendorsPromise = null;
 
     const drop = document.getElementById("drop");
     const fileInput = document.getElementById("file");
@@ -1084,6 +1079,46 @@
     const placeholder = document.getElementById("placeholder");
     const tbody = document.querySelector("#table tbody");
     const EXPORT_HEADER = ["Date", "Description", "Debit", "Credit", "Balance"];
+
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        const existing = document.querySelector('script[data-vendor-src="' + src + '"]');
+        if (existing) {
+          if (existing.dataset.loaded === "1") resolve();
+          else existing.addEventListener("load", function () { resolve(); }, { once: true });
+          existing.addEventListener("error", function () { reject(new Error("Failed to load " + src)); }, { once: true });
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.dataset.vendorSrc = src;
+        s.onload = function () { s.dataset.loaded = "1"; resolve(); };
+        s.onerror = function () { reject(new Error("Failed to load " + src)); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function ensureVendors() {
+      if (window.pdfjsLib && window.XLSX) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+        return Promise.resolve();
+      }
+      if (!vendorsPromise) {
+        vendorsPromise = Promise.all([
+          loadScript("vendor/pdf.min.js"),
+          loadScript("vendor/xlsx.full.min.js"),
+        ]).then(function () {
+          if (!window.pdfjsLib) throw new Error("PDF engine failed to load");
+          if (!window.XLSX) throw new Error("Excel library failed to load");
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+        }).catch(function (err) {
+          vendorsPromise = null;
+          throw err;
+        });
+      }
+      return vendorsPromise;
+    }
 
     function escapeHtml(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
@@ -1113,16 +1148,17 @@
       selectedFile = f;
       btnConvert.disabled = !f;
       const row = document.getElementById("fileRow");
+      showError("");
       if (f) {
         row.classList.add("show");
         document.getElementById("fname").textContent = f.name;
         document.getElementById("fsize").textContent = fmtSize(f.size);
         document.getElementById("dropTitle").textContent = "Drop another PDF to replace";
+        ensureVendors().catch(function (e) { showError(e.message || String(e)); });
       } else {
         row.classList.remove("show");
         document.getElementById("dropTitle").textContent = "Drop a PDF here, or choose a file";
       }
-      showError("");
       setStep(1);
     }
 
@@ -1143,6 +1179,7 @@
           if (!res.ok) throw new Error("Sample not available");
           const blob = await res.blob();
           setFile(new File([blob], b.dataset.name, { type: "application/pdf" }));
+          await ensureVendors();
           btnConvert.click();
         } catch (e) { showError(e.message || String(e)); }
       });
@@ -1216,6 +1253,7 @@
     }
 
     async function convertFile(file) {
+      await ensureVendors();
       const buf = await file.arrayBuffer();
       if (!window.pdfjsLib) throw new Error("PDF engine failed to load");
       const text = await PdfLayoutExtract.extractLayoutText(buf, pdfjsLib);
@@ -1281,8 +1319,14 @@
       downloadBlob(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }), "statement.csv");
     }
 
-    function downloadXlsx() {
+    async function downloadXlsx() {
       if (!lastResult) return;
+      try {
+        await ensureVendors();
+      } catch (e) {
+        showError(e.message || String(e));
+        return;
+      }
       if (!window.XLSX) { showError("Excel library failed to load"); return; }
       const ws = XLSX.utils.aoa_to_sheet([EXPORT_HEADER.slice()]);
       const rows = lastResult.rows || [];
