@@ -894,7 +894,7 @@
           <div class="country"><h4><span>Italy</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UniCredit" role="button" tabindex="0" aria-pressed="false">UniCredit</span></div></div>
           <div class="country"><h4><span>Netherlands</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="ING" role="button" tabindex="0" aria-pressed="false">ING</span></div></div>
           <div class="country"><h4><span>Switzerland</span><span>1 bank</span></h4><div class="chips"><span class="chip" data-bank="UBS" role="button" tabindex="0" aria-pressed="false">UBS</span></div></div>
-          <div class="country"><h4><span>United Kingdom</span><span>11 banks</span></h4><div class="chips"><a class="chip" href="/banks/barclays/" data-bank="Barclays">Barclays</a><span class="chip" data-bank="Halifax" role="button" tabindex="0" aria-pressed="false">Halifax</span><a class="chip" href="/banks/hsbc-uk/" data-bank="HSBC UK">HSBC UK</a><a class="chip" href="/banks/lloyds-bank/" data-bank="Lloyds Bank">Lloyds Bank</a><a class="chip" href="/banks/monzo/" data-bank="Monzo">Monzo</a><span class="chip" data-bank="Nationwide" role="button" tabindex="0" aria-pressed="false">Nationwide</span><a class="chip" href="/banks/natwest/" data-bank="NatWest">NatWest</a><span class="chip" data-bank="Revolut" role="button" tabindex="0" aria-pressed="false">Revolut</span><a class="chip" href="/banks/santander-uk/" data-bank="Santander UK">Santander UK</a><span class="chip" data-bank="Starling Bank" role="button" tabindex="0" aria-pressed="false">Starling Bank</span><span class="chip" data-bank="Wise" role="button" tabindex="0" aria-pressed="false">Wise</span></div></div>
+          <div class="country"><h4><span>United Kingdom</span><span>11 banks</span></h4><div class="chips"><a class="chip" href="/banks/barclays/" data-bank="Barclays">Barclays</a><span class="chip" data-bank="Halifax" role="button" tabindex="0" aria-pressed="false">Halifax</span><a class="chip" href="/banks/hsbc-uk/" data-bank="HSBC UK">HSBC UK</a><a class="chip" href="/banks/lloyds-bank/" data-bank="Lloyds Bank">Lloyds Bank</a><a class="chip" href="/banks/monzo/" data-bank="Monzo">Monzo</a><span class="chip" data-bank="Nationwide" role="button" tabindex="0" aria-pressed="false">Nationwide</span><a class="chip" href="/banks/natwest/" data-bank="NatWest">NatWest</a><a class="chip" href="/banks/revolut/" data-bank="Revolut">Revolut</a><a class="chip" href="/banks/santander-uk/" data-bank="Santander UK">Santander UK</a><a class="chip" href="/banks/starling-bank/" data-bank="Starling Bank">Starling Bank</a><span class="chip" data-bank="Wise" role="button" tabindex="0" aria-pressed="false">Wise</span></div></div>
           </div></section>
           <section class="continent"><h3 class="cont-name"><span>Asia</span><span class="cont-count">10 banks</span></h3><div class="countries">
           <div class="country"><h4><span>India</span><span>5 banks</span></h4><div class="chips"><a class="chip" href="/banks/axis-bank/" data-bank="Axis Bank">Axis Bank</a><a class="chip" href="/banks/hdfc-bank/" data-bank="HDFC Bank">HDFC Bank</a><a class="chip" href="/banks/icici-bank/" data-bank="ICICI Bank">ICICI Bank</a><span class="chip" data-bank="Kotak Mahindra Bank" role="button" tabindex="0" aria-pressed="false">Kotak Mahindra Bank</span><a class="chip" href="/banks/state-bank-of-india/" data-bank="State Bank of India">State Bank of India</a></div></div>
@@ -936,7 +936,7 @@
             <button class="btn btn-primary" id="btnConvert" disabled>Convert to Excel</button>
           </div>
           <div id="error" class="err" hidden></div>
-          <p class="privacy">Processed in your browser. Not uploaded.</p>
+          <p class="privacy">Processed in your browser. Not uploaded. <a href="/no-upload/">No-upload statement converter</a></p>
           <p class="samples">Try a sample:
             <button type="button" data-sample="samples/us/chase-sample.pdf" data-name="chase-sample.pdf">Chase</button> ·
             <button type="button" data-sample="samples/uk/monzo-sample.pdf" data-name="monzo-sample.pdf">Monzo</button>
@@ -1021,7 +1021,7 @@
         <dl>
           <div class="qa">
             <dt>Is my bank statement uploaded?</dt>
-            <dd>No. The PDF is read and converted in your browser, and the file is not uploaded to a server.</dd>
+            <dd>No. The PDF is read and converted in your browser, and the file is not uploaded to a server. See <a href="/no-upload/">no-upload bank statement converter</a> for how that works.</dd>
           </div>
           <div class="qa">
             <dt>What does the Excel or CSV file contain?</dt>
@@ -1059,11 +1059,12 @@
     </div>
   </footer>
 
-  <script src="vendor/pdf.min.js"></script>
-  <script src="vendor/xlsx.full.min.js"></script>
-  <script src="js/pdf-extract.js"></script>
-  <script src="js/converter.js"></script>
+  <script src="vendor/pdf.min.js" defer></script>
+  <script src="vendor/xlsx.full.min.js" defer></script>
+  <script src="js/pdf-extract.js" defer></script>
+  <script src="js/converter.js" defer></script>
   <script>
+  document.addEventListener("DOMContentLoaded", function () {
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
     }
@@ -1753,6 +1754,7 @@
       if (m && a.dataset.bank) nameToSlug[a.dataset.bank] = m[1];
     });
   })();
+  });
   </script>
   <script src="/js/cf-analytics.js" defer></script>
 </body>
