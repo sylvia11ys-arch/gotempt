@@ -7,7 +7,7 @@
 - Checks: after conversion, the page compares extracted totals with the statement's opening and closing balances when the statement shows them.
 - Privacy: the PDF is processed in the user's browser and is not uploaded to a server.
 - Price: free.
-- Limitation: statement layouts differ between banks. The banks listed on the page have dedicated conversion pages. Extracted rows should be checked against the original PDF before use.
+- Limitation: statement layouts differ between banks. No bank is labeled verified. Chase and Monzo are partial because only fictional samples were tested. Every other listed bank is unverified. Extracted rows should be checked against the original PDF before use.
 
 Pages:
 - https://gotempt.com/ — converter

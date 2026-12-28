@@ -44,7 +44,7 @@
         "mainEntity": [
           { "@type": "Question", "name": "Is my bank statement uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is read and converted in your browser, and the file is not uploaded to a server." } },
           { "@type": "Question", "name": "What does the Excel or CSV file contain?", "acceptedAnswer": { "@type": "Answer", "text": "One row per transaction, with the columns Date, Description, Debit, Credit and Balance. In the Excel file, dates are stored as dates and amounts as numbers." } },
-          { "@type": "Question", "name": "Does it work with every bank?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file." } },
+          { "@type": "Question", "name": "Does it work with every bank?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Statement layouts differ between banks. No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified. If no transactions are found, the page says so rather than producing an empty file." } },
           { "@type": "Question", "name": "Is the converter free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The converter is free to use." } }
         ]
       }
@@ -718,6 +718,12 @@
     .selected-bank { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 8px 14px; border-radius: 999px; background: #f1ebfa; border: 1px solid #d9cbee; color: var(--deep); font-size: 16px; font-weight: 600; }
     .bank-mono { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--deep); color: #fff; font-weight: 700; font-size: 15px; }
     .result-note { margin: 22px 0 0; font-size: 15.5px; color: #5b5566; }
+    .cov-status { display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; vertical-align: middle; }
+    .cov-status.verified { background: #e7f4ea; color: #1d6b38; border: 1px solid #b7dcc2; }
+    .cov-status.partial { background: #fbf6ea; color: #8a5a10; border: 1px solid #e6d5ad; }
+    .cov-status.unverified { background: #f4f1f8; color: #5b5566; border: 1px solid #ddd4ea; }
+    .bank-grid .cov-status { margin-left: auto; }
+    .cov-home { margin: 18px 0 0; font-size: 16px; color: #5b5566; }
     .picker-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 56px; border-top: 1px solid #ece7f3; background: #fbf9fd; font-size: 16px; color: #5b5566; }
     .picker-foot a { color: var(--purple); font-weight: 600; text-decoration: none; }
     .picker-foot a:hover { text-decoration: underline; }
@@ -816,7 +822,7 @@
         <ul class="hero-stats">
           <li><b>5</b>continents</li>
           <li><b>18</b>countries</li>
-          <li><b>64</b>listed banks</li>
+          <li><b>0</b>verified banks</li>
         </ul>
       </div>
       <div class="globe-stage" aria-hidden="true">
@@ -833,7 +839,7 @@
         <div class="picker-head">
           <div>
             <h2>Find banks by country</h2>
-            <p>Pick a region, then a country, to see its listed banks.</p>
+            <p>Pick a region, then a country, to see listed banks and their coverage status. <a href="/banks/#matrix">Open the coverage matrix</a>.</p>
           </div>
           <div class="picker-search">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -867,12 +873,12 @@
               <p class="result-crumb" id="resultCrumb">Americas</p>
               <h3 class="result-title"><span id="resultCountry">United States</span><small id="resultCount">13 banks</small></h3>
               <ul class="bank-grid" id="resultBanks"><li data-bank="Ally Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">AB</span><span>Ally Bank</span></li><li data-bank="Bank of America" class="has-page"><a href="/banks/bank-of-america/"><span class="bank-mono" aria-hidden="true">BO</span><span>Bank of America</span></a></li><li data-bank="Capital One" class="has-page"><a href="/banks/capital-one/"><span class="bank-mono" aria-hidden="true">CO</span><span>Capital One</span></a></li><li data-bank="Chase" class="has-page"><a href="/banks/chase/"><span class="bank-mono" aria-hidden="true">CH</span><span>Chase</span></a></li><li data-bank="Citibank" class="has-page"><a href="/banks/citibank/"><span class="bank-mono" aria-hidden="true">CI</span><span>Citibank</span></a></li><li data-bank="Navy Federal Credit Union" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">NF</span><span>Navy Federal Credit Union</span></li><li data-bank="Payoneer" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PA</span><span>Payoneer</span></li><li data-bank="PNC Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">PB</span><span>PNC Bank</span></li><li data-bank="SoFi" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">SO</span><span>SoFi</span></li><li data-bank="TD Bank (US)" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TB</span><span>TD Bank (US)</span></li><li data-bank="Truist" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">TR</span><span>Truist</span></li><li data-bank="U.S. Bank" role="button" tabindex="0" aria-pressed="false"><span class="bank-mono" aria-hidden="true">UB</span><span>U.S. Bank</span></li><li data-bank="Wells Fargo" class="has-page"><a href="/banks/wells-fargo/"><span class="bank-mono" aria-hidden="true">WF</span><span>Wells Fargo</span></a></li></ul>
-              <p class="result-note">Listed banks are planned coverage, not confirmed support.</p>
+              <p class="result-note">No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified.</p>
             </div>
           </div>
         </div>
         <div class="picker-foot">
-          <span>Listed banks are planned coverage, not confirmed support.</span>
+          <span>No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified.</span>
           <a href="#workspace">Convert a statement</a>
         </div>
       </div>
@@ -880,7 +886,7 @@
         <summary>View all listed banks by continent</summary>
         <section class="card banks-sec" id="allBanks">
           <h2>All listed banks</h2>
-          <p class="banks-note">Listed banks are planned coverage, not confirmed support.</p>
+          <p class="banks-note">No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified. See the <a href="/banks/#matrix">coverage matrix</a>.</p>
           <div class="continents" id="bankList">
           <section class="continent"><h3 class="cont-name"><span>Americas</span><span class="cont-count">23 banks</span></h3><div class="countries">
           <div class="country"><h4><span>Brazil</span><span>3 banks</span></h4><div class="chips"><span class="chip" data-bank="Banco do Brasil" role="button" tabindex="0" aria-pressed="false">Banco do Brasil</span><span class="chip" data-bank="Bradesco" role="button" tabindex="0" aria-pressed="false">Bradesco</span><span class="chip" data-bank="Itaú Unibanco" role="button" tabindex="0" aria-pressed="false">Itaú Unibanco</span></div></div>
@@ -1029,7 +1035,7 @@
           </div>
           <div class="qa">
             <dt>Does it work with every bank?</dt>
-            <dd>Not necessarily. Statement layouts differ between banks, and the banks listed on this page are planned coverage, not confirmed support. If no transactions are found, the page says so rather than producing an empty file.</dd>
+            <dd>Not necessarily. Statement layouts differ between banks. No bank is labeled verified. Chase and Monzo are partial: fictional samples converted and the balances reconciled, but real statements from those banks have not been tested. Every other listed bank is unverified. If no transactions are found, the page says so rather than producing an empty file.</dd>
           </div>
           <div class="qa">
             <dt>Is the converter free?</dt>
@@ -1364,17 +1370,21 @@
     var DATA = null;
     var byRegion = new Map();
     var nameToSlug = {};
+    var nameToStatus = {};
     /* Slugs that have /banks/{slug}/index.html on disk today */
     var landingSlugs = {
       "axis-bank": 1, "bank-of-america": 1, "barclays": 1, "capital-one": 1, "chase": 1,
       "citibank": 1, "hdfc-bank": 1, "hsbc-uk": 1, "icici-bank": 1, "lloyds-bank": 1,
-      "monzo": 1, "natwest": 1, "santander-uk": 1, "state-bank-of-india": 1, "wells-fargo": 1
+      "monzo": 1, "natwest": 1, "revolut": 1, "santander-uk": 1, "starling-bank": 1,
+      "state-bank-of-india": 1, "wells-fargo": 1
     };
     function group(data) {
       byRegion = new Map();
       nameToSlug = {};
+      nameToStatus = {};
       ((data && data.banks) || []).forEach(function (b) {
         if (b.name && b.slug) nameToSlug[b.name] = b.slug;
+        if (b.name) nameToStatus[b.name] = b.status || "unverified";
         if (!b.continent || !b.country) return;
         if (!byRegion.has(b.continent)) byRegion.set(b.continent, new Map());
         var c = byRegion.get(b.continent);
@@ -1388,6 +1398,11 @@
     }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function cnt(n) { return n + (n === 1 ? " bank" : " banks"); }
+    function statusBadge(n) {
+      var s = nameToStatus[n] || "unverified";
+      var label = s === "verified" ? "Verified" : s === "partial" ? "Partial" : "Unverified";
+      return '<span class="cov-status ' + s + '">' + label + "</span>";
+    }
     function mono(n) {
       var w = n.replace(/\(/g, " ").split(/\s+/).filter(function (x) { return x && /[a-z0-9]/i.test(x[0]); });
       if (!w.length) return "";
@@ -1397,7 +1412,7 @@
     function bankLiHtml(n, hit) {
       var href = bankHref(n);
       var cls = [hit && hit === n ? "hit" : "", selectedBank === n ? "selected" : "", href ? "has-page" : ""].filter(Boolean).join(" ");
-      var inner = '<span class="bank-mono" aria-hidden="true">' + esc(mono(n)) + '</span><span>' + esc(n) + '</span>';
+      var inner = '<span class="bank-mono" aria-hidden="true">' + esc(mono(n)) + '</span><span>' + esc(n) + '</span>' + statusBadge(n);
       if (href) {
         return '<li data-bank="' + esc(n) + '"' + (cls ? ' class="' + cls + '"' : "") + '><a href="' + esc(href) + '">' + inner + '</a></li>';
       }
@@ -1407,9 +1422,9 @@
       var href = bankHref(n);
       var sel = selectedBank === n ? " selected" : "";
       if (href) {
-        return '<a class="chip' + sel + '" href="' + esc(href) + '" data-bank="' + esc(n) + '">' + esc(n) + '</a>';
+        return '<a class="chip' + sel + '" href="' + esc(href) + '" data-bank="' + esc(n) + '">' + esc(n) + statusBadge(n) + '</a>';
       }
-      return '<span class="chip' + sel + '" data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? "true" : "false") + '">' + esc(n) + '</span>';
+      return '<span class="chip' + sel + '" data-bank="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + (selectedBank === n ? "true" : "false") + '">' + esc(n) + statusBadge(n) + '</span>';
     }
     var state = { region: "Americas", country: "United States", hit: null };
 
@@ -1786,7 +1801,7 @@
         var m = byRegion.get(region) || new Map();
         sec.querySelectorAll(".country").forEach(function (c) {
           var country = c.querySelector("h4 span").textContent.trim();
-          m.set(country, Array.prototype.map.call(c.querySelectorAll(".chip"), function (ch) { return ch.textContent.trim(); }));
+          m.set(country, Array.prototype.map.call(c.querySelectorAll(".chip"), function (ch) { return (ch.dataset.bank || ch.textContent).trim(); }));
         });
         byRegion.set(region, m);
       });
