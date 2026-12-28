@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Axis Bank Statement to Excel or CSV | gotempt</title>
+  <meta name="description" content="How to download a Axis Bank statement as a PDF and convert the PDF bank statement to Excel or CSV with date, description, debit, credit and balance columns." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://gotempt.com/banks/axis-bank/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Statement Converter" />
+  <meta property="og:title" content="Axis Bank Statement to Excel or CSV | gotempt" />
+  <meta property="og:description" content="How to download a Axis Bank statement as a PDF and convert the PDF bank statement to Excel or CSV with date, description, debit, credit and balance columns." />
+  <meta property="og:url" content="https://gotempt.com/banks/axis-bank/" />
+  <meta property="og:image" content="https://gotempt.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Axis Bank Statement to Excel or CSV | gotempt" />
+  <meta name="twitter:description" content="How to download a Axis Bank statement as a PDF and convert the PDF bank statement to Excel or CSV with date, description, debit, credit and balance columns." />
+  <meta name="twitter:image" content="https://gotempt.com/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://gotempt.com/banks/axis-bank/",
+        "url": "https://gotempt.com/banks/axis-bank/",
+        "name": "Axis Bank Statement to Excel or CSV | gotempt",
+        "description": "How to download a Axis Bank statement as a PDF and convert the PDF bank statement to Excel or CSV with date, description, debit, credit and balance columns.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Statement Converter",
+          "url": "https://gotempt.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Converter",
+            "item": "https://gotempt.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Banks",
+            "item": "https://gotempt.com/banks/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Axis Bank",
+            "item": "https://gotempt.com/banks/axis-bank/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --purple: #5b3d8f;
+      --purple-dark: #432c6b;
+      --purple-soft: #f6f3fa;
+      --ink: #1d1a24;
+      --text: #2b2833;
+      --muted: #66616f;
+      --line: #dcd9e1;
+      --line-soft: #eceaef;
+      --head: #f6f5f7;
+      --red: #b23a3a;
+      --amber-bg: #fbf6ea;
+      --amber-line: #e6d5ad;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: #f5f3f8; color: var(--text); font-size: 15px; line-height: 1.5; }
+    a { color: var(--purple); }
+    button { font-family: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    h1, h2, h3 { color: var(--ink); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 16px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn-primary:hover { background: var(--purple-dark); border-color: var(--purple-dark); }
+    .btn-primary:disabled { background: #7a62a3; border-color: #7a62a3; color: #fff; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #b9b4c2; }
+    .btn-outline:hover { background: #f6f5f7; }
+    .btn-sm { min-height: 32px; padding: 0 12px; font-size: 13.5px; }
+    .btn:focus-visible, a:focus-visible, .drop:focus-within, .samples button:focus-visible { outline: 2px solid rgba(91,61,143,.45); outline-offset: 2px; }
+
+    /* header */
+    .nav { border-bottom: 1px solid #e4dfeb; background: #fff; }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; font-size: 16px; color: var(--ink); }
+    .brand .logo { width: 26px; height: 26px; border-radius: 5px; background: var(--purple); display: grid; place-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--text); }
+    .nav-links a:hover { color: var(--purple); text-decoration: underline; }
+
+    /* page title */
+    .page-head { padding: 28px 0 18px; }
+    h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; font-weight: 700; }
+    .lead { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    /* converter */
+    .block { padding: 0 0 36px; }
+    .panel { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .workspace { display: grid; grid-template-columns: 372px 1fr; }
+    .left { padding: 22px; border-right: 1px solid #ebe7f0; }
+    .drop { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 24px 16px 22px; border: 1.5px dashed #b3a3cd; border-radius: 8px; background: #f8f6fb; cursor: pointer; position: relative; transition: background .15s, border-color .15s; }
+    .drop:hover, .drop.drag { background: var(--purple-soft); border-color: var(--purple); }
+    .drop .icon { margin-bottom: 10px; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid #e1d9ee; display: grid; place-items: center; }
+    .drop strong { font-size: 15px; color: var(--ink); font-weight: 600; }
+    .drop .fmt { font-size: 12.5px; color: var(--muted); }
+    .drop .browse { margin-top: 12px; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 6px; background: #fff; color: var(--purple-dark); border: 1px solid var(--purple); font-size: 14px; font-weight: 600; }
+    .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .file-row { display: none; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border: 1px solid #e2dceb; border-radius: 6px; background: #f8f6fb; }
+    .file-row.show { display: flex; }
+    .ficon { flex: none; width: 32px; height: 32px; border-radius: 4px; background: #fff; border: 1px solid #e2dceb; color: var(--purple-dark); font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+    .fname { font-weight: 600; color: var(--ink); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fsize { font-size: 12.5px; color: var(--muted); }
+    .actions { display: flex; gap: 8px; margin-top: 14px; }
+    .actions .btn { flex: 1; }
+    .err { margin-top: 12px; padding: 9px 11px; border-radius: 6px; background: #fdf0f0; border: 1px solid #ecc9c9; color: #8f2d2d; font-size: 14px; }
+    .privacy { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+    .samples { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; color: var(--muted); }
+    .samples button { background: none; border: 0; padding: 0 1px; color: var(--purple); font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+    .right { padding: 22px; min-width: 0; display: flex; flex-direction: column; }
+    .placeholder { flex: 1; display: flex; flex-direction: column; }
+    .ph-table { flex: 1; display: flex; flex-direction: column; }
+    .ph-table table { height: 100%; }
+    .ph-table tbody td { vertical-align: middle; }
+    .steps { display: none; }
+    .placeholder { border: 1px solid #e2dceb; border-radius: 8px; overflow: hidden; }
+    .ph-table { overflow-x: auto; }
+    .ph-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ph-table th { text-align: left; font-size: 13px; color: var(--purple-dark); background: #f4f1f8; padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .ph-table th.num { text-align: right; }
+    .ph-table td { padding: 28px 12px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* result */
+    .res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+    .res-status { display: none; }
+    .res-head h2 { margin: 0 0 2px; font-size: 19px; font-weight: 700; }
+    .res-sub { font-size: 14px; color: var(--muted); }
+    .res-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2px 0; }
+    .details dl { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 0; }
+    .details .drow { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; }
+    .details dt { color: var(--muted); font-size: 12.5px; }
+    .details dd { margin: 0; font-weight: 600; color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tx { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; }
+    .tx-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .tx-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    table.rows { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.rows th { text-align: left; font-size: 13px; color: var(--purple-dark); background: #f4f1f8; padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.rows td { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); color: var(--text); vertical-align: top; }
+    table.rows tbody tr:last-child td { border-bottom: 0; }
+    table.rows td.c-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.rows td.num, .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.rows td.c-out { color: var(--red); }
+    table.rows td.c-bal { font-weight: 600; color: var(--ink); }
+    table.rows td.num:empty::after { content: ""; }
+
+    .checks { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .checks .ck-label { display: block; padding: 9px 14px; font-size: 14px; font-weight: 600; color: var(--ink); background: #f4f1f8; border-bottom: 1px solid var(--line); }
+    .checks h3 { margin: 0; padding: 10px 14px 8px; font-size: 14px; font-weight: 400; color: var(--text); display: flex; align-items: center; gap: 7px; }
+    .checks h3 .dot { width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted); flex: none; }
+    .checks.ok h3 .dot { color: var(--purple-dark); }
+    .checks.warn h3 .dot { color: #a06b10; }
+    .checks.warn { border-color: var(--amber-line); }
+    .checks.warn .ck-label { background: var(--amber-bg); border-color: var(--amber-line); }
+    .ck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 0 14px 6px; }
+    .ck-grid div { padding: 6px 12px 6px 0; min-width: 0; }
+    .ck-grid small { display: block; font-size: 12.5px; color: var(--muted); }
+    .ck-grid b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .ck-note { margin: 0; padding: 4px 14px 12px; font-size: 12.5px; color: var(--muted); }
+    .result-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 44px; }
+    .lower-grid { display: grid; gap: 20px; }
+    .lower-side { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .card { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 22px 24px 24px; box-shadow: 0 1px 2px rgba(43, 30, 66, .03); }
+    .card h2 { margin: 0 0 14px; font-size: 17px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid #eeeaf3; }
+    .how ol { margin: 0; padding-left: 22px; color: var(--text); font-size: 14.5px; }
+    .how li { margin: 0 0 8px; padding-left: 4px; }
+    .how li:last-child { margin-bottom: 0; }
+    .how li::marker { color: var(--purple); font-weight: 600; }
+    .about p { margin: 0 0 8px; font-size: 14.5px; }
+    .about dl { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; padding-top: 16px; border-top: 1px solid #eeeaf3; }
+    .about .qa { min-width: 0; }
+    .about dt { margin: 0 0 2px; font-weight: 600; color: var(--ink); font-size: 14.5px; }
+    .about dd { margin: 0; font-size: 14px; color: var(--text); }
+    .banks-sec h2 { margin-bottom: 6px; }
+    .banks-note { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .bank-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .bank-col h3 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+    .bank-col h3 span { white-space: nowrap; }
+    .bank-col h3 span:last-child { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+    .chips { font-size: 14px; line-height: 1.7; color: var(--text); }
+    .chip::after { content: ", "; }
+    .chip:last-child::after { content: ""; }
+
+    footer { border-top: 1px solid #e4dfeb; background: #fff; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; padding: 18px 0; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+    .brand, .nav-links a { white-space: nowrap; }
+    .workspace > *, .res-grid > * { min-width: 0; }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .left { border-right: 0; border-bottom: 1px solid #ebe7f0; }
+      .about dl { grid-template-columns: 1fr 1fr; }
+      .lower-side { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .lower-side { grid-template-columns: 1fr; }
+      .about dl { grid-template-columns: 1fr; gap: 12px; }
+      .bank-cols { grid-template-columns: 1fr; }
+      .card { padding: 18px 18px 20px; }
+      .lower { padding-bottom: 32px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 32px); }
+      .page-head { padding: 20px 0 14px; }
+      h1 { font-size: 24px; }
+      .left, .right { padding: 16px; }
+      .ph-table th { padding: 8px 6px; font-size: 12px; }
+      .ph-table table { table-layout: fixed; }
+      .details dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+      .details dd { white-space: normal; }
+      .ck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .result-actions .btn { flex: 1; }
+      .res-head { flex-wrap: wrap; }
+    }
+    @media (max-width: 340px) {
+      .ph-table th { padding: 8px 3px; font-size: 11px; }
+    }
+    @media (max-width: 380px) {
+      .nav .wrap { height: auto; min-height: 52px; padding: 8px 0; flex-wrap: wrap; }
+      .actions, .result-actions { flex-wrap: wrap; }
+      .actions .btn, .result-actions .btn { flex: 1 1 auto; }
+    }
+    @media (max-width: 560px) {
+      table.rows thead { display: block; background: #f4f1f8; border-bottom: 1px solid var(--line); }
+      table.rows thead tr { display: flex; flex-wrap: wrap; gap: 2px 0; padding: 8px 14px; }
+      table.rows thead th { display: inline; padding: 0; border: 0; background: transparent; font-size: 12.5px; text-align: left; }
+      table.rows thead th:not(:last-child)::after { content: "·"; margin: 0 8px; color: #a79cbb; font-weight: 400; }
+      table.rows, table.rows tbody, table.rows tr, table.rows td { display: block; width: 100%; }
+      table.rows tr { padding: 10px 14px; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: 1fr auto auto auto; gap: 2px 12px; }
+      table.rows tbody tr:last-child { border-bottom: 0; }
+      table.rows td { padding: 0; border: 0; }
+      table.rows td.c-date { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+      table.rows td.c-desc { grid-column: 1 / -1; font-weight: 600; color: var(--ink); margin-bottom: 4px; overflow-wrap: anywhere; }
+      table.rows td.num::before { display: block; content: attr(data-label); font-size: 11.5px; color: var(--muted); font-weight: 400; }
+      table.rows td.c-out { grid-column: 2; }
+      table.rows td.in { grid-column: 3; }
+      table.rows td.c-bal { grid-column: 4; }
+      table.rows td.num:empty::after { content: "–"; color: #aaa4b3; font-weight: 400; }
+    }
+
+    /* site pages and footer links */
+    .nav-links a[aria-current="page"] { color: var(--purple); font-weight: 600; }
+    footer .wrap { align-items: flex-start; }
+    .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--purple); text-decoration: underline; }
+    .doc { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 48px; }
+    .doc .crumb { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .doc .crumb a { text-decoration: none; }
+    .doc .crumb a:hover { text-decoration: underline; }
+    .doc h1 { font-size: 30px; margin: 0 0 8px; }
+    .doc .meta { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; }
+    .doc .intro { font-size: 16.5px; color: var(--text); }
+    .doc h2 { font-size: 20px; margin: 30px 0 8px; }
+    .doc p, .doc li { font-size: 15.5px; line-height: 1.65; }
+    .doc p { margin: 0 0 12px; }
+    .doc ol, .doc ul { margin: 0 0 12px; padding-left: 24px; }
+    .doc li { margin: 0 0 6px; }
+    .doc .panel-doc { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 26px 30px 30px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .doc .cta { margin: 28px 0 0; padding: 16px 18px; background: var(--purple-soft); border: 1px solid #e1d9ee; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .doc .cta p { margin: 0; }
+    .post-list { list-style: none; margin: 0; padding: 0; }
+    .post-list li { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 20px 24px; margin: 0 0 14px; }
+    .post-list h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-list h2 a { text-decoration: none; }
+    .post-list h2 a:hover { text-decoration: underline; }
+    .post-list p { margin: 0 0 6px; }
+    .post-list .meta { margin: 0; }
+    @media (max-width: 560px) {
+      .doc .panel-doc { padding: 20px 18px 22px; }
+      .doc h1 { font-size: 26px; }
+    }
+  
+    /* site pages and footer links */
+    .nav-links a[aria-current="page"] { color: var(--purple); font-weight: 600; }
+    footer .wrap { align-items: flex-start; }
+    .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--purple); text-decoration: underline; }
+    .doc { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 48px; }
+    .doc .crumb { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .doc .crumb a { text-decoration: none; }
+    .doc .crumb a:hover { text-decoration: underline; }
+    .doc h1 { font-size: 30px; margin: 0 0 8px; }
+    .doc .meta { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; }
+    .doc .intro { font-size: 16.5px; color: var(--text); }
+    .doc h2 { font-size: 20px; margin: 30px 0 8px; }
+    .doc p, .doc li { font-size: 15.5px; line-height: 1.65; }
+    .doc p { margin: 0 0 12px; }
+    .doc ol, .doc ul { margin: 0 0 12px; padding-left: 24px; }
+    .doc li { margin: 0 0 6px; }
+    .doc .panel-doc { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 26px 30px 30px; box-shadow: 0 1px 2px rgba(43, 30, 66, .04), 0 8px 24px -12px rgba(43, 30, 66, .14); }
+    .doc .cta { margin: 28px 0 0; padding: 16px 18px; background: var(--purple-soft); border: 1px solid #e1d9ee; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .doc .cta p { margin: 0; }
+    .post-list { list-style: none; margin: 0; padding: 0; }
+    .post-list li { background: #fff; border: 1px solid #e2dceb; border-radius: 10px; padding: 20px 24px; margin: 0 0 14px; }
+    .post-list h2 { margin: 0 0 6px; font-size: 20px; }
+    .post-list h2 a { text-decoration: none; }
+    .post-list h2 a:hover { text-decoration: underline; }
+    .post-list p { margin: 0 0 6px; }
+    .post-list .meta { margin: 0; }
+    @media (max-width: 640px) {
+      .nav .wrap { height: auto; min-height: 52px; padding: 10px 0; flex-wrap: wrap; row-gap: 6px; }
+      .nav-links { flex-wrap: wrap; gap: 6px 16px; }
+    }
+    @media (max-width: 560px) {
+      .doc .panel-doc { padding: 20px 18px 22px; }
+      .doc h1 { font-size: 26px; }
+    }
+
+    /* ===== spacious layout ===== */
+    body { font-size: 17px; line-height: 1.6; background: #f6f4f9; min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1 0 auto; }
+    .wrap { width: min(1240px, calc(100% - 96px)); }
+
+    /* header */
+    .nav { border-bottom: 1px solid #e6e0ee; }
+    .nav .wrap { height: 80px; }
+    .brand { font-size: 20px; gap: 12px; letter-spacing: -0.01em; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 9px; }
+    .brand .logo svg { width: 20px; height: 20px; }
+    .nav-links { gap: 36px; font-size: 16px; }
+    .nav-links a { padding: 6px 0; }
+
+    /* homepage title */
+    .page-head { padding: 72px 0 40px; }
+    .page-head h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 16px; }
+    .page-head .lead { font-size: 21px; line-height: 1.5; color: #4f4a59; max-width: 760px; }
+
+    /* converter */
+    .block { padding-bottom: 64px; }
+    .panel { border-radius: 16px; box-shadow: 0 1px 2px rgba(43,30,66,.04), 0 18px 40px -24px rgba(43,30,66,.25); }
+    .workspace { grid-template-columns: 420px 1fr; }
+    .left { padding: 32px; }
+    .right { padding: 32px; }
+    .drop { padding: 44px 24px 40px; border-radius: 12px; gap: 6px; }
+    .drop .icon { width: 60px; height: 60px; margin-bottom: 14px; }
+    .drop .icon svg { width: 28px; height: 28px; }
+    .drop strong { font-size: 19px; }
+    .drop .fmt { font-size: 15px; }
+    .drop .browse { min-height: 44px; padding: 0 22px; font-size: 16px; margin-top: 18px; border-radius: 8px; }
+    .btn { min-height: 48px; padding: 0 24px; font-size: 16px; border-radius: 8px; }
+    .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+    .actions { margin-top: 20px; }
+    .privacy { font-size: 15px; margin-top: 16px; }
+    .samples { font-size: 16px; margin-top: 20px; padding-top: 20px; }
+    .samples button { font-size: 16px; }
+    .file-row { padding: 12px 14px; }
+    .fname { font-size: 16px; }
+    .fsize { font-size: 14px; }
+    .placeholder { border-radius: 12px; }
+    .ph-table table { font-size: 15px; }
+    .ph-table th { font-size: 14.5px; padding: 14px 18px; }
+    .ph-table td { font-size: 16px; }
+    .res-head h2 { font-size: 26px; }
+    .res-sub { font-size: 16px; }
+    .details dt { font-size: 14px; }
+    .details dd { font-size: 16px; }
+    .tx-head { padding: 14px 20px; }
+    .tx-head h3 { font-size: 17px; }
+    .count { font-size: 15px; }
+    table.rows { font-size: 15px; }
+    table.rows th { font-size: 14.5px; padding: 12px 16px; }
+    table.rows td { padding: 11px 16px; }
+    .checks .ck-label { font-size: 15px; padding: 12px 20px; }
+    .checks h3 { font-size: 16px; padding: 14px 20px 10px; }
+    .ck-grid { padding: 0 20px 8px; }
+    .ck-grid small { font-size: 14px; }
+    .ck-grid b { font-size: 18px; }
+    .ck-note { font-size: 14px; padding: 6px 20px 16px; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 88px; }
+    .lower-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+    .lower-side { display: block; }
+    .lower-side .card { height: 100%; }
+    .card { border-radius: 16px; padding: 36px 40px 40px; }
+    .card h2 { font-size: 26px; letter-spacing: -0.015em; margin: 0 0 22px; padding-bottom: 16px; }
+    .how ol { font-size: 17px; line-height: 1.6; padding-left: 26px; }
+    .how li { margin: 0 0 14px; }
+    .about p { font-size: 17px; line-height: 1.7; margin: 0 0 12px; }
+    .about dl { margin-top: 24px; padding-top: 24px; gap: 22px 48px; }
+    .about dt { font-size: 17px; margin-bottom: 4px; }
+    .about dd { font-size: 16px; line-height: 1.65; }
+
+    /* banks */
+    .banks-sec { grid-column: 1 / -1; }
+    .banks-sec h2 { margin-bottom: 8px; padding-bottom: 0; border-bottom: 0; }
+    .banks-note { font-size: 16px; margin: 0 0 28px; color: #5b5566; }
+    .continents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+    .continent { border: 1px solid #e8e3f0; border-radius: 12px; padding: 24px 28px 26px; background: #fcfbfe; }
+    .continent:first-child { grid-column: 1 / -1; }
+    .cont-name { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid #e3daf0; font-size: 22px; font-weight: 700; color: var(--purple-dark); letter-spacing: -0.01em; }
+    .cont-count { font-size: 15px; font-weight: 400; color: #6a6474; }
+    .countries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+    .continent:first-child .countries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .country h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
+    .country h4 span:last-child { font-size: 14px; font-weight: 400; color: #6a6474; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; line-height: 1.4; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid #ddd4ea; font-size: 15px; color: #2b2833; }
+    .chip::after { content: none; }
+
+    /* footer */
+    footer { margin-top: auto; }
+    footer .wrap { padding: 36px 0 40px; font-size: 15px; gap: 16px 32px; }
+    .foot-brand { gap: 4px; }
+    .foot-links { gap: 8px 26px; }
+
+    /* document pages */
+    .doc { width: min(920px, calc(100% - 96px)); padding: 72px 0 96px; }
+    .doc .crumb { font-size: 15px; margin-bottom: 18px; }
+    .doc h1 { font-size: 46px; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px; }
+    .doc .meta { font-size: 15.5px; margin-bottom: 28px; }
+    .doc .intro { font-size: 20px; line-height: 1.6; color: #3a3544; }
+    .doc h2 { font-size: 26px; letter-spacing: -0.01em; margin: 44px 0 12px; }
+    .doc p, .doc li { font-size: 18px; line-height: 1.75; }
+    .doc p { margin: 0 0 16px; }
+    .doc li { margin-bottom: 8px; }
+    .doc .panel-doc { border-radius: 16px; padding: 56px 64px 60px; box-shadow: 0 1px 2px rgba(43,30,66,.04), 0 18px 40px -24px rgba(43,30,66,.22); }
+    .doc .cta { margin-top: 44px; padding: 24px 28px; border-radius: 12px; }
+    .doc .cta p { font-size: 18px; }
+    .doc > h1 { margin-bottom: 14px; }
+    .post-list li { border-radius: 16px; padding: 36px 40px; }
+    .post-list h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.01em; }
+
+    /* 404 */
+    .notfound { text-align: center; padding: 120px 0 140px; }
+    .notfound h1 { font-size: 56px; letter-spacing: -0.025em; margin: 0 0 16px; }
+    .notfound p { font-size: 20px; color: #4f4a59; margin: 0 0 32px; }
+    .notfound .nf-links { margin-top: 28px; font-size: 16px; }
+    .notfound .nf-links a { margin: 0 10px; }
+
+    @media (max-width: 1000px) {
+      .lower-grid { grid-template-columns: 1fr; }
+      .continents { grid-template-columns: 1fr; }
+      .continent:first-child .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap, .doc { width: calc(100% - 40px); }
+      .nav .wrap { height: auto; min-height: 64px; }
+      .page-head { padding: 40px 0 24px; }
+      .page-head h1 { font-size: 36px; }
+      .page-head .lead { font-size: 18px; }
+      .left, .right { padding: 20px; }
+      .card { padding: 26px 22px 28px; }
+      .card h2 { font-size: 22px; }
+      .continent { padding: 20px 18px 22px; }
+      .countries, .continent:first-child .countries { grid-template-columns: 1fr; }
+      .doc { padding: 40px 0 56px; }
+      .doc h1 { font-size: 34px; }
+      .doc .intro { font-size: 18px; }
+      .doc h2 { font-size: 22px; margin-top: 34px; }
+      .doc p, .doc li { font-size: 17px; }
+      .doc .panel-doc { padding: 30px 22px 34px; }
+      .post-list li { padding: 24px 22px; }
+      .post-list h2 { font-size: 23px; }
+      .notfound { padding: 72px 0 88px; }
+      .notfound h1 { font-size: 38px; }
+    }
+
+    /* ===== grand redesign v2 ===== */
+    :root { --deep: #3b2663; --deep-2: #4a3178; --serif: Georgia, "Times New Roman", "Nimbus Roman", serif; }
+    body { background: #fff; color: #2b2833; font-size: 18px; }
+    .wrap { width: min(1320px, calc(100% - 112px)); }
+
+    /* header: deep purple band */
+    .nav { background: var(--deep); border-bottom: 0; }
+    .nav .wrap { height: 104px; }
+    .brand { color: #fff; font-size: 24px; gap: 14px; letter-spacing: -0.005em; }
+    .brand .logo { width: 46px; height: 46px; border-radius: 11px; background: #fff; }
+    .brand .logo svg { width: 26px; height: 26px; stroke: var(--deep); }
+    .nav-links { gap: 44px; font-size: 18px; }
+    .nav-links a { color: #e6def2; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+
+    /* homepage hero */
+    .page-head { background: var(--deep); padding: 84px 0 200px; }
+    .page-head h1 { font-family: var(--serif); font-weight: 700; font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: #fff; margin: 0 0 24px; }
+    .page-head .lead { font-size: 25px; line-height: 1.45; color: #ddd3ee; max-width: 1000px; }
+    .block { margin-top: -132px; padding-bottom: 96px; background: transparent; }
+    .panel { border-radius: 20px; border: 1px solid #e4deee; box-shadow: 0 30px 70px -30px rgba(35, 20, 64, .45); }
+    .workspace { grid-template-columns: 460px 1fr; }
+    .left, .right { padding: 40px; }
+    .drop { padding: 56px 28px 50px; border-radius: 14px; }
+    .drop strong { font-size: 21px; }
+    .drop .fmt { font-size: 16px; }
+    .btn { min-height: 54px; font-size: 17px; border-radius: 9px; }
+    .placeholder { border-radius: 14px; }
+
+    /* lower sections */
+    .lower { padding: 8px 0 112px; }
+    .lower-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; }
+    .card { border-radius: 20px; padding: 48px 52px 52px; border-color: #e4deee; background: #fff; box-shadow: 0 1px 2px rgba(43,30,66,.03), 0 20px 44px -32px rgba(43,30,66,.28); }
+    .card h2 { font-family: var(--serif); font-size: 36px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 28px; padding-bottom: 20px; }
+    .how ol { font-size: 19px; line-height: 1.6; }
+    .how li { margin-bottom: 18px; }
+    .about p { font-size: 19px; line-height: 1.7; }
+    .about dt { font-size: 19px; }
+    .about dd { font-size: 17.5px; line-height: 1.65; }
+    .about dl { gap: 28px 56px; margin-top: 32px; padding-top: 32px; }
+
+    /* banks */
+    .banks-sec h2 { margin-bottom: 10px; }
+    .banks-note { font-size: 18px; margin-bottom: 36px; }
+    .continents { gap: 32px; }
+    .continent { padding: 32px 36px 34px; border-radius: 16px; background: #faf8fc; }
+    .cont-name { font-family: var(--serif); font-size: 30px; margin-bottom: 24px; padding-bottom: 16px; }
+    .cont-count { font-family: var(--sans); font-size: 16px; }
+    .countries { gap: 26px 36px; }
+    .country h4 { font-size: 18px; margin-bottom: 12px; }
+    .country h4 span:last-child { font-size: 15px; }
+    .chip { font-size: 16px; padding: 8px 15px; }
+    .chips { gap: 10px; }
+
+    /* footer */
+    footer { background: var(--deep); border-top: 0; color: #d9d0e8; }
+    footer .wrap { padding: 56px 0 60px; font-size: 16px; color: #d9d0e8; }
+    .foot-brand span:first-child { color: #fff; font-size: 18px; font-weight: 600; }
+    .foot-links a { color: #e6def2; }
+    .foot-links a:hover { color: #fff; }
+    .foot-links { font-size: 17px; gap: 10px 32px; }
+
+    /* document pages: purple title band + wide reading column */
+    .page-banner { background: var(--deep); color: #fff; padding: 80px 0 88px; }
+    .page-banner .wrap { width: min(1120px, calc(100% - 112px)); }
+    .page-banner h1 { font-family: var(--serif); font-weight: 700; font-size: 68px; line-height: 1.08; letter-spacing: -0.02em; color: #fff; margin: 0 0 22px; }
+    .page-banner .intro { font-size: 23px; line-height: 1.55; color: #ddd3ee; margin: 0; max-width: 900px; }
+    .page-banner .intro a { color: #fff; }
+    .page-banner .meta { font-size: 17px; color: #cfc3e4; margin: 22px 0 0; }
+    .page-banner .crumb { font-size: 17px; color: #cfc3e4; margin: 0 0 22px; }
+    .page-banner .crumb a { color: #e6def2; }
+    .doc { width: min(1120px, calc(100% - 112px)); padding: 80px 0 120px; }
+    .doc .panel-doc { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+    .doc h2 { font-family: var(--serif); font-size: 34px; margin: 60px 0 16px; letter-spacing: -0.005em; }
+    .doc h2:first-child { margin-top: 0; }
+    .doc p, .doc li { font-size: 20px; line-height: 1.75; }
+    .doc p { margin-bottom: 18px; }
+    .doc li { margin-bottom: 10px; }
+    .doc .cta { margin-top: 72px; padding: 36px 44px; border-radius: 16px; background: #f4f0fa; }
+    .doc .cta p { font-size: 21px; font-weight: 600; color: var(--ink); }
+
+    /* blog list */
+    .blog-main { padding: 88px 0 140px; }
+    .blog-main .wrap { width: min(1120px, calc(100% - 112px)); }
+    .post-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 48px; padding: 52px 56px; border-radius: 20px; border: 1px solid #e4deee; box-shadow: 0 20px 44px -32px rgba(43,30,66,.3); }
+    .post-list .meta { font-size: 17px; color: #5b5566; padding-top: 10px; border-top: 3px solid var(--purple); align-self: start; }
+    .post-list h2 { font-family: var(--serif); font-size: 40px; line-height: 1.15; margin: 0 0 18px; }
+    .post-list p { font-size: 20px; line-height: 1.7; margin: 0 0 24px; }
+    .post-more { display: inline-flex; align-items: center; font-size: 18px; font-weight: 600; color: var(--purple); text-decoration: none; }
+    .post-more:hover { text-decoration: underline; }
+
+    /* 404 */
+    .notfound { text-align: left; padding: 0; }
+    main.notfound { background: var(--deep); width: 100%; max-width: none; }
+    .notfound .wrap { padding: 120px 0 150px; }
+    .notfound h1 { font-family: var(--serif); font-size: 84px; color: #fff; margin-bottom: 22px; }
+    .notfound p { font-size: 23px; color: #ddd3ee; }
+    .notfound .btn-primary { background: #fff; color: var(--deep); border-color: #fff; }
+    .notfound .btn-primary:hover { background: #efe9f7; }
+    .notfound .nf-links { font-size: 18px; }
+    .notfound .nf-links a { color: #fff; margin: 0 18px 0 0; }
+
+    @media (max-width: 1000px) {
+      .lower-grid { grid-template-columns: 1fr; }
+      .continents { grid-template-columns: 1fr; }
+      .post-list li { grid-template-columns: 1fr; gap: 20px; }
+      .post-list .meta { border-top: 0; padding-top: 0; }
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .wrap, .doc, .page-banner .wrap, .blog-main .wrap { width: calc(100% - 40px); }
+      .nav .wrap { height: auto; min-height: 76px; padding: 12px 0; }
+      .brand { font-size: 20px; }
+      .brand .logo { width: 38px; height: 38px; }
+      .nav-links { gap: 8px 20px; font-size: 16px; }
+      .page-head { padding: 48px 0 120px; }
+      .page-head h1 { font-size: 46px; }
+      .page-head .lead { font-size: 19px; }
+      .block { margin-top: -80px; padding-bottom: 56px; }
+      .left, .right { padding: 20px; }
+      .card { padding: 30px 22px 32px; }
+      .card h2 { font-size: 28px; }
+      .continent { padding: 22px 18px 24px; }
+      .cont-name { font-size: 25px; }
+      .page-banner { padding: 48px 0 52px; }
+      .page-banner h1 { font-size: 40px; }
+      .page-banner .intro { font-size: 19px; }
+      .doc { padding: 44px 0 72px; }
+      .doc h2 { font-size: 27px; margin-top: 40px; }
+      .doc p, .doc li { font-size: 18px; }
+      .doc .cta { padding: 24px 22px; margin-top: 44px; }
+      .blog-main { padding: 44px 0 72px; }
+      .post-list li { padding: 28px 22px; }
+      .post-list h2 { font-size: 28px; }
+      .post-list p { font-size: 18px; }
+      .notfound .wrap { padding: 72px 0 88px; }
+      .notfound h1 { font-size: 46px; }
+      .notfound p { font-size: 19px; }
+      footer .wrap { padding: 40px 0 44px; }
+    }
+
+    /* grand fix v2 */
+    .post-list li { grid-template-columns: minmax(0, 1fr) 220px; }
+    .post-list li > h2, .post-list li > p:not(.meta), .post-list li > div { grid-column: 1; }
+    .post-list li > .meta { grid-column: 2; grid-row: 1 / span 4; }
+    .page-banner .intro { max-width: 1040px; }
+    @media (max-width: 1000px) {
+      .post-list li { grid-template-columns: 1fr; }
+      .post-list li > .meta { grid-column: 1; grid-row: auto; order: -1; }
+    }
+  
+    /* bank pages */
+    .doc h3 { font-family: var(--serif); font-size: 24px; margin: 34px 0 10px; color: var(--ink); }
+    .doc .bank-table { overflow-x: auto; margin: 8px 0 22px; border: 1px solid #e4deee; border-radius: 12px; }
+    .doc .bank-table table { width: 100%; border-collapse: collapse; }
+    .doc .bank-table th { text-align: left; font-size: 16px; color: var(--purple-dark); background: #f4f1f8; padding: 12px 18px; font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .doc .bank-table td { padding: 12px 18px; border-bottom: 1px solid var(--line-soft); font-size: 17px; line-height: 1.55; vertical-align: top; }
+    .doc .bank-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .doc .bank-table tr:last-child td { border-bottom: 0; }
+    .doc .note { margin: 24px 0 8px; padding: 18px 24px; background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 10px; }
+    .doc .note p { margin: 0; }
+    .doc .note p + p { margin-top: 10px; }
+    .doc .related { margin-top: 40px; }
+    @media (max-width: 720px) {
+      .doc h3 { font-size: 21px; margin-top: 28px; }
+      .doc .bank-table th, .doc .bank-table td { padding: 10px 12px; font-size: 15.5px; }
+      .doc .note { padding: 14px 16px; }
+    }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span>
+        Statement Converter
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/banks/">Banks</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Converter</a> › <a href="/banks/">Banks</a> › Axis Bank</p>
+      <h1>Axis Bank statement to Excel</h1>
+      <p class="intro">How to get an Axis Bank statement as a PDF, and how to convert that PDF bank statement to Excel or CSV with <a href="/">Statement Converter</a>.</p>
+    </div>
+  </div>
+
+  <main class="doc">
+    <article class="panel-doc">
+      <h2>Download an Axis Bank statement as a PDF</h2>
+      <p>Axis Bank says Internet Banking can view account details and download statements. The bank's savings-account help describes choosing the account, duration, and format, then getting the statement. Axis says statements for the past 3 years can be accessed through internet and mobile banking.</p>
+      <h3>In Internet Banking</h3>
+      <ol>
+        <li>Log in to Axis Bank Internet Banking.</li>
+        <li>Go to <strong>Accounts</strong>, then <strong>View Detailed Statement</strong>.</li>
+        <li>Select the account and the duration, and choose PDF if a format list is shown.</li>
+        <li>Click <strong>Get Statement</strong> and save the file.</li>
+      </ol>
+      <p>In the Axis mobile app, open the account and choose View Statement or Email Statement. Axis e-statements sent by email can be password protected. If the PDF asks for a password, save an unlocked copy before converting.</p>
+      <p>Use the PDF that Axis Bank provides rather than a photo or scan of a paper statement. The converter reads text from the PDF, and a scan may not contain text it can read.</p>
+
+      <h2>Can Axis Bank export a spreadsheet itself?</h2>
+      <p>If Axis offers a spreadsheet or CSV for the period you need and that file is enough, you can use it. Convert the PDF when the PDF is the file you have, or when you want this converter's Excel workbook.</p>
+
+      <h2>Convert the Axis Bank PDF with gotempt</h2>
+      <ol>
+        <li>Open the <a href="/">bank statement converter on gotempt.com</a>.</li>
+        <li>Drop the Axis Bank PDF on the page, or click <strong>Choose PDF</strong> and select it.</li>
+        <li>Click <strong>Convert to Excel</strong>.</li>
+        <li>Look through the transactions on the page. Each row has a date, description, debit, credit, and balance.</li>
+        <li>Check the rows against the PDF, using the points below.</li>
+        <li>Download the result as an Excel workbook (.xlsx) or a CSV file.</li>
+      </ol>
+      <p>The PDF is read in your browser and is not uploaded to a server.</p>
+
+      <h2>What the file contains</h2>
+      <p>The output has one row per transaction and five columns:</p>
+      <div class="bank-table">
+        <table>
+          <thead><tr><th>Column</th><th>What it holds</th></tr></thead>
+          <tbody>
+            <tr><td>Date</td><td>The transaction date as printed on the statement.</td></tr>
+            <tr><td>Description</td><td>The transaction text, such as the merchant, payee, or transfer note.</td></tr>
+            <tr><td>Debit</td><td>Money going out of the account. Blank on rows where money came in.</td></tr>
+            <tr><td>Credit</td><td>Money coming into the account. Blank on rows where money went out.</td></tr>
+            <tr><td>Balance</td><td>The running balance after the transaction, when the statement shows one.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the Excel file, dates are stored as dates and amounts as numbers, so you can sort the rows and add up the debit and credit columns. The CSV file holds the same rows as plain text.</p>
+
+      <h2>What to check after converting</h2>
+      <p>Go through the rows with the PDF open next to them before you use the file for bookkeeping, a loan application, or anything else that depends on the figures.</p>
+      <ul>
+        <li><strong>Dates.</strong> Each date should match the PDF, and the rows should be in the same order as the statement.</li>
+        <li><strong>Descriptions.</strong> The text should be complete. Watch for a long description that was cut short, or two neighbouring transactions that were merged into one row.</li>
+        <li><strong>Debit and credit.</strong> Money out belongs in Debit and money in belongs in Credit. Check a few rows of each kind, and check that refunds and transfers are on the side the statement puts them.</li>
+        <li><strong>Balance.</strong> Where the statement shows a running balance, each balance should equal the previous balance minus the debit or plus the credit. The last balance should match the closing balance on the statement.</li>
+        <li><strong>Totals.</strong> If the statement shows opening and closing balances, compare them with the figures under Statement checks on the converter page.</li>
+        <li><strong>Row count.</strong> Count the transactions on the PDF and compare with the number of rows. A missing row is easy to overlook when the balances still happen to line up.</li>
+      </ul>
+
+      <h2>About Axis Bank statements and this converter</h2>
+      <div class="note">
+        <p>Axis Bank is one of the banks listed on the homepage. Listed banks are planned coverage, not confirmed support. Statement layouts differ between banks and account types, and a layout the converter does not recognize may give incomplete results or no transactions. If that happens, the page says so instead of giving you an empty file.</p>
+        <p>Statement Converter is not affiliated with, endorsed by, or connected to Axis Bank.</p>
+      </div>
+
+      <p class="related">For the general steps, see <a href="/blog/how-to-convert-pdf-bank-statement-to-excel/">How to convert a PDF bank statement to Excel</a>. You can also read <a href="/banks/chase/">Chase statement to Excel</a>, <a href="/banks/bank-of-america/">Bank of America statement to Excel</a>, <a href="/banks/wells-fargo/">Wells Fargo statement to Excel</a>, browse <a href="/banks/">all bank pages</a>, or go back to the <a href="/">converter homepage</a>.</p>
+
+      <div class="cta">
+        <p>Have a Axis Bank statement PDF to convert?</p>
+        <a class="btn btn-primary" href="/">Open the converter</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-brand">
+        <span>Statement Converter · gotempt.com</span>
+        <span>Check the extracted transactions against the original PDF before use.</span>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Converter</a>
+        <a href="/banks/">Banks</a>
+        <a href="/blog/">Blog</a>
+        <a href="/blog/how-to-convert-pdf-bank-statement-to-excel/">How to convert</a>
+        <a href="/about/">About</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/js/cf-analytics.js" defer></script>
+</body>
+</html>

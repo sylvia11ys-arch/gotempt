@@ -7,10 +7,11 @@
 - Checks: after conversion, the page compares extracted totals with the statement's opening and closing balances when the statement shows them.
 - Privacy: the PDF is processed in the user's browser and is not uploaded to a server.
 - Price: free.
-- Limitation: statement layouts differ between banks. The banks listed on the page, grouped by continent, are planned coverage, not confirmed support. Extracted rows should be checked against the original PDF before use.
+- Limitation: statement layouts differ between banks. The banks listed on the page have dedicated conversion pages. Extracted rows should be checked against the original PDF before use.
 
 Pages:
 - https://gotempt.com/ — converter
+- https://gotempt.com/banks/ — bank statement converter pages
 - https://gotempt.com/blog/ — blog
 - https://gotempt.com/blog/how-to-convert-pdf-bank-statement-to-excel/ — how to convert a PDF bank statement to Excel
 - https://gotempt.com/about/ — about
